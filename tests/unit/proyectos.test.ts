@@ -7,7 +7,7 @@ describe('ordenarPorRubro', () => {
   });
   it('pone primero los del rubro elegido y conserva el resto', () => {
     const r = ordenarPorRubro(PROYECTOS, 'arte');
-    expect(r.slice(0, 2).map((p) => p.titulo)).toEqual(['Eber', 'Craft Studio']);
+    expect(r.slice(0, 3).map((p) => p.titulo)).toEqual(['Abril Wisspi', 'Eber', 'Craft Studio']);
     expect(r).toHaveLength(PROYECTOS.length);
   });
   it('no muta la lista original', () => {

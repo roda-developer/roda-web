@@ -13,12 +13,15 @@ const WEBS = {
   unik: 'https://unik-kappa.vercel.app',
   tmd: 'https://themagicalduo.com',
   newave: 'https://newave-suplementos.vercel.app',
+  abril: 'https://abruwisspi.giulianadiroccodev.workers.dev',
 };
 
 // Ajustes por web: cuánto esperar a que cargue y cuánto bajar entre capturas (en pantallas).
 // pantallas: en vez de bajar a ciegas, cada captura puede ser una sección (por su texto) o otra página (ruta).
 // movil / bajarMovil: qué página y a qué altura (px) se captura en el celu.
 const AJUSTES = {
+  // Abril Wisspi: las categorías de la home y la página de Afiches (la web navega con #)
+  abril: { espera: 6000, pantallas: [{ seccion: 'Tocá una para entrar' }, { ruta: '/#/c/afiches' }] },
   // MUDA traba el scroll en la sección "Estética": más abajo sale siempre la misma pantalla.
   muda: { saltos: [1.2] },
   fidalgo: { espera: 9000 },

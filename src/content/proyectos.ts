@@ -60,6 +60,20 @@ export const PROYECTOS_ADMIN: ProyectoAdmin[] = Object.entries(desdeAdmin).map((
 // Están escritos a partir de cada repo; nada de lo que dice es inventado, pero puede faltar contexto.
 const PROYECTOS_CODIGO: Proyecto[] = [
   {
+    slug: 'abril',
+    titulo: 'Abril Wisspi',
+    rubro: 'arte',
+    logline: 'Gráfica, fotografía y UX/UI, en un solo lugar.',
+    genero: 'Portfolio',
+    anio: 2026,
+    rol: 'Diseño y desarrollo',
+    url: 'https://abruwisspi.giulianadiroccodev.workers.dev',
+    cliente: 'Diseñadora de comunicación visual, fotógrafa y diseñadora UX/UI.',
+    desafio: 'Tiene afiches, libros, discos, cartas, papelería y fotos, y necesitaba mostrarlos ordenados sin que su trabajo perdiera fuerza.',
+    solucion: ['Un portfolio en rosa y carmesí, con su retrato en trama de puntos, sus trabajos agrupados en siete categorías y una página para cada una.'],
+    destacados: ['Siete categorías, cada una con su propia página', 'Las piezas impresas, en papel, sobre la portada', 'Retrato en trama de puntos y textura de grano'],
+  },
+  {
     slug: 'newave',
     creditosAfiche: 'Roda {presenta} Newave {una tienda de} suplementos deportivos {con} catálogo por categorías {y} carrito de compras {diseño y desarrollo} Facundo Thibaut',
     titulo: 'Newave',
@@ -72,7 +86,7 @@ const PROYECTOS_CODIGO: Proyecto[] = [
     cliente: 'Tienda de suplementos deportivos.',
     desafio: 'Necesitaba vender online productos de muchas marcas, con una tienda ordenada y fácil de comprar.',
     solucion: ['Una tienda con catálogo por categorías, una página para cada producto, buscador y carrito.'],
-    destacados: ['Seis categorías para encontrar rápido cada producto', 'Los más vendidos en la portada', 'Buscador, cuenta de usuario y carrito'],
+    destacados: ['Cinco categorías para encontrar rápido cada producto', 'Los más vendidos en la portada', 'Buscador, cuenta de usuario y carrito'],
     testimonios: [
       {
         texto: 'Los chicos entendieron super bien lo que buscábamos, e hicieron todo muy rápido. Cada cosa que le pedíamos que la cambien, lo hacían sin problema. Hasta que no le dijimos que estaba perfecto no terminaron de trabajar!',
@@ -238,7 +252,7 @@ export function proyectoSiguiente(slug: string, idioma: 'es' | 'en' | 'pt' = 'es
 }
 
 /** El orden en que se muestran los trabajos (el de la cartelera de /proyectos); los cargados desde el admin van primero */
-export const ORDEN_TRABAJOS = ['craft', 'eber', 'emme', 'muda', 'tmd', 'newave', 'unik', 'fidalgo'];
+export const ORDEN_TRABAJOS = ['abril', 'craft', 'eber', 'emme', 'muda', 'tmd', 'newave', 'unik', 'fidalgo'];
 export const enOrden = (proyectos: Proyecto[]) =>
   [...proyectos].sort((a, b) => ORDEN_TRABAJOS.indexOf(a.slug) - ORDEN_TRABAJOS.indexOf(b.slug));
 
@@ -246,7 +260,7 @@ export const enOrden = (proyectos: Proyecto[]) =>
 /** Las webs de "Probá una" en la home, en este orden. Si se suma una, también va en frame-src (public/_headers) */
 export const WEBS_PROBAR = ['eber', 'craft', 'emme'];
 
-export const ORDEN_GALERIA = ['craft', 'eber', 'emme', 'muda', 'tmd', 'newave', 'unik', 'fidalgo'];
+export const ORDEN_GALERIA = ['abril', 'craft', 'eber', 'emme', 'muda', 'tmd', 'newave', 'unik', 'fidalgo'];
 
 /** Un testimonio con el proyecto del que habla: su web reemplaza a la foto de la persona */
 export type TestimonioDe = Testimonio & { slug: string; marca: string };

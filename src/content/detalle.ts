@@ -44,12 +44,13 @@ const armar = (slug: string, colores: string[], fuente1: string, fuente2: string
 });
 
 const DETALLES: Record<string, Detalle> = {
+  abril: armar('abril', ['#F6D3DA', '#B00F34', '#2B030C', '#FF4FA3', '#FDEEF1'], 'Archivo Condensed Black', 'Archivo'),
   eber: armar('eber', ['#0A0A0C', '#F2333F', '#FFB400', '#1F7AEC', '#FFFFFF'], 'Inter', 'Space Mono'),
   craft: armar('craft', ['#FEFAF9', '#A52F18', '#000000'], 'Instrument Serif', 'Instrument Sans'),
   emme: armar('emme', ['#FF0000', '#050505', '#F5F5F5'], 'Inter', 'Italianno'),
   tmd: armar('tmd', ['#8C2A42', '#E07A5F', '#3D6E5E', '#2E2620', '#FBF8F3'], 'Playfair Display', 'Inter'),
   muda: armar('muda', ['#8B2535', '#14100E', '#C4825A', '#F0EAD8', '#FFFFFF'], 'Cormorant Garamond', 'DM Mono'),
-  newave: armar('newave', ['#0A0A0B', '#CAA959', '#E5E7EB', '#FFFFFF'], 'Outfit Extra Bold', 'Outfit Regular'),
+  newave: armar('newave', ['#171717', '#1C86C8', '#F4F4F4', '#FFFFFF'], 'Outfit Bold', 'Outfit Regular'),
   unik: armar('unik', ['#3A2372', '#FAD600', '#A0A0A0', '#F3F3F3'], 'Be Vietnam Pro', 'Playfair Display'),
   fidalgo: armar('fidalgo', ['#111317', '#E8E6DD', '#F4F3EF', '#FFFFFF'], 'Outfit', 'Plus Jakarta Sans', false),
 };

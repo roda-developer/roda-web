@@ -11,6 +11,15 @@ export type TextosProyecto = Pick<Proyecto, 'logline' | 'genero' | 'rol' | 'clie
 
 export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> = {
   en: {
+    abril: {
+      logline: 'Graphic design, photography and UX/UI, in one place.',
+      genero: 'Portfolio',
+      rol: 'Design and development',
+      cliente: 'Visual communication designer, photographer and UX/UI designer.',
+      desafio: 'She has posters, books, records, card games, stationery and photos, and needed to show them in order without her work losing strength.',
+      solucion: ['A portfolio in pink and crimson, with her halftone portrait, her work grouped into seven categories and a page for each one.'],
+      destacados: ['Seven categories, each with its own page', 'Her printed pieces, on paper, right on the home page', 'Halftone portrait and grain texture'],
+    },
     newave: {
       logline: 'Energy. Strength. Results.',
       genero: 'Online store',
@@ -18,7 +27,7 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
       cliente: 'A sports supplement store.',
       desafio: 'It needed to sell products from many brands online, with a store that was tidy and easy to buy from.',
       solucion: ['A store with a catalog by category, a page for each product, search and a cart.'],
-      destacados: ['Six categories to find each product fast', 'Best sellers on the home page', 'Search, user accounts and cart'],
+      destacados: ['Five categories to find each product fast', 'Best sellers on the home page', 'Search, user accounts and cart'],
       testimonios: [
         {
           texto: 'They understood exactly what we were looking for and did everything really fast. Whatever we asked them to change, they changed it without a problem. They didn’t stop working until we told them it was perfect!',
@@ -118,6 +127,15 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
     },
   },
   pt: {
+    abril: {
+      logline: 'Design gráfico, fotografia e UX/UI, em um só lugar.',
+      genero: 'Portfólio',
+      rol: 'Design e desenvolvimento',
+      cliente: 'Designer de comunicação visual, fotógrafa e designer UX/UI.',
+      desafio: 'Tem cartazes, livros, discos, cartas, papelaria e fotos, e precisava mostrá-los organizados sem que o trabalho perdesse força.',
+      solucion: ['Um portfólio em rosa e carmim, com seu retrato em retícula, os trabalhos agrupados em sete categorias e uma página para cada uma.'],
+      destacados: ['Sete categorias, cada uma com sua própria página', 'As peças impressas, em papel, logo na capa', 'Retrato em retícula e textura de grão'],
+    },
     newave: {
       logline: 'Energia. Força. Resultados.',
       genero: 'Loja online',
@@ -125,7 +143,7 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
       cliente: 'Loja de suplementos esportivos.',
       desafio: 'Precisava vender online produtos de muitas marcas, com uma loja organizada e fácil de comprar.',
       solucion: ['Uma loja com catálogo por categorias, uma página para cada produto, busca e carrinho.'],
-      destacados: ['Seis categorias para achar rápido cada produto', 'Os mais vendidos na página inicial', 'Busca, conta de usuário e carrinho'],
+      destacados: ['Cinco categorias para achar rápido cada produto', 'Os mais vendidos na página inicial', 'Busca, conta de usuário e carrinho'],
       testimonios: [
         {
           texto: 'Eles entenderam super bem o que a gente queria e fizeram tudo muito rápido. Tudo o que pedíamos para mudar, eles mudavam sem problema. Não pararam de trabalhar até a gente dizer que estava perfeito!',
