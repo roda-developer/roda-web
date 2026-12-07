@@ -109,6 +109,8 @@ const { inicio } = textos(idioma);
     :global(.js) .cabeza { position: absolute; inset: 0; z-index: 2; padding: 0; }
     /* La palabra apoyada justo en el borde de abajo y los datos arriba de ella (los ubica el script) */
     :global(.js) .palabra { position: absolute; left: 2vw; right: 2vw; bottom: 0; will-change: transform; }
+    /* La caja de las letras es más alta que lo que se ve y tapaba el botón Hablemos: no recibe el mouse */
+    :global(.js) .palabra { pointer-events: none; }
     :global(.js) .datos { position: absolute; left: 0; right: 0; top: 40svh; padding-inline: var(--margen); }
     @media (min-width: 768px) {
       /* La ficha arranca justo donde arranca el trazo de la D */

@@ -277,3 +277,7 @@ html.con-cursor :is(input:not([type="radio"]):not([type="checkbox"]), textarea, 
 .cursor-roda.apretado .cursor-pixel { transform: scale(0.7); }
 .cursor-roda.sobre.apretado .cursor-anillo { transform: scale(0.82); }
 @media (prefers-reduced-motion: reduce) { .cursor-pixel, .cursor-anillo { transition: opacity 120ms ease; } }
+
+/* Sin barra de scroll en toda la web (se sigue bajando con la rueda, el trackpad o el dedo) */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }

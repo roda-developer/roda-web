@@ -33,7 +33,7 @@ const RITMO = [
 <Base titulo={metas.proyectos.titulo} descripcion={metas.proyectos.descripcion}>
   <Nav enHome={false} actual="proyectos" />
   <main class="relative z-10">
-    <!-- La sala: la palabra gigante arriba y la fila de afiches que pasa de costado mientras bajás (en celu, uno abajo del otro) -->
+    <!-- La sala: la palabra gigante arriba y la cinta de proyectos que pasa sola de costado -->
     <section class="sala" data-sala aria-labelledby="proyectos-titulo">
       <header class="encabezado">
         <h1 id="proyectos-titulo" class="palabra font-titulo" data-revelar>
@@ -43,29 +43,36 @@ const RITMO = [
         <p class="bajada" data-revelar="4">{t.bajada}</p>
       </header>
 
-      <div class="ventana">
-        <ul class="fila" data-fila>
-          {cartelera.map((p, i) => {
-            const { Afiche, quad } = aficheDe(p.slug);
-            const { mockup } = capturas(p.slug);
-            const r = RITMO[i % RITMO.length];
-            return (
-              <li class:list={['obra', mockup ? 'obra-mockup' : quad && 'obra-quad']} style={`--alto: ${r.alto}; --baja: ${r.baja}`}>
-                <a href={ruta(idioma, 'proyectos', p.slug)} class="obra-link" aria-label={`${p.titulo}: ${p.logline}`}>
-                  <span class="afiche vt-afiche" style={`--vt: ${nombreVt(p.slug)}`}>
-                    {mockup
-                      ? <Image src={mockup} alt="" widths={[480, 800, 1136]} sizes="(min-width: 768px) 34vw, 100vw" quality={84} loading={i < 2 ? 'eager' : 'lazy'} class="foto-mockup" />
-                      : <Afiche slug={p.slug} />}
-                  </span>
-                  <span class="ficha">
-                    <span class="ficha-titulo">{p.titulo}</span>
-                    <span class="ficha-dato">{p.genero} · {p.anio}</span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+      <!-- La cinta: los proyectos pasan solos, despacio y sin fin. Van dos veces seguidas para que no se note el empalme;
+           la copia no se lee ni se tabula. Se frena con el mouse encima o con el foco adentro -->
+      <div class="ventana" data-ventana>
+        <div class="cinta" data-cinta style={`--dur: ${cartelera.length * 7}s`}>
+          {[false, true].map((copia) => (
+            <ul class="fila" aria-hidden={copia ? 'true' : undefined}>
+              {cartelera.map((p, i) => {
+                const { Afiche, quad } = aficheDe(p.slug);
+                const { mockup } = capturas(p.slug);
+                const r = RITMO[i % RITMO.length];
+                return (
+                  <li class:list={['obra', mockup ? 'obra-mockup' : quad && 'obra-quad']} style={`--alto: ${r.alto}; --baja: ${r.baja}`}>
+                    <a href={ruta(idioma, 'proyectos', p.slug)} class="obra-link" aria-label={`${p.titulo}: ${p.logline}`} tabindex={copia ? -1 : undefined}>
+                      {/* Solo la primera vuelta viaja al caso (View Transitions): dos con el mismo nombre la rompen */}
+                      <span class:list={['afiche', { 'vt-afiche': !copia }]} style={copia ? undefined : `--vt: ${nombreVt(p.slug)}`}>
+                        {mockup
+                          ? <Image src={mockup} alt="" widths={[480, 800, 1136]} sizes="(min-width: 768px) 34vw, 75vw" quality={84} loading={!copia && i < 3 ? 'eager' : 'lazy'} class="foto-mockup" />
+                          : <Afiche slug={p.slug} />}
+                      </span>
+                      <span class="ficha">
+                        <span class="ficha-titulo">{p.titulo}</span>
+                        <span class="ficha-dato">{p.genero} · {p.anio}</span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -95,22 +102,40 @@ const RITMO = [
   .palabra { font-weight: 800; font-size: clamp(5rem, 16vw, 14rem); line-height: 0.8; letter-spacing: 0; }
   .bajada { max-width: 34ch; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.4; }
 
-  /* La fila: en celu, uno abajo del otro a todo el ancho */
-  .ventana { margin-top: 3rem; }
-  .fila { display: grid; gap: 2.75rem; padding-inline: var(--margen); }
+  /* La cinta: una fila escalonada, con afiches de distintos tamaños, que pasa sola de derecha a izquierda.
+     En compu, el alto de la fila es lo que queda de pantalla debajo de la palabra. */
+  .ventana { --fila: clamp(300px, 56svh, 520px); --hueco: 1rem; margin-top: 3rem; overflow: hidden; }
+  @media (min-width: 768px) {
+    .ventana { --fila: max(220px, min(62vw, calc(100svh - 12.8vw - 19rem))); --hueco: clamp(1rem, 1.6vw, 1.5rem); margin-top: 2.5rem; }
+  }
+  .cinta { display: flex; width: max-content; animation: cinta var(--dur) linear infinite; }
+  /* Se frena para poder elegir uno */
+  .cinta:hover, .cinta:focus-within { animation-play-state: paused; }
+  /* Con JS la mueve el script (y se puede arrastrar): la animación de CSS queda solo de respaldo */
+  :global(.js) .cinta.manual { animation: none; will-change: transform; }
+  :global(.js) .ventana.manual { touch-action: pan-y; cursor: grab; user-select: none; }
+  :global(.js) .ventana.agarrada { cursor: grabbing; }
+  .ventana :global(img) { -webkit-user-drag: none; }
+  /* Cada vuelta mide lo mismo (el hueco va a la derecha de cada afiche, no entre ellos): correr -50% empalma justo */
+  @keyframes cinta { to { transform: translate3d(-50%, 0, 0); } }
+  .fila { display: flex; align-items: flex-start; padding-bottom: 1rem; }
+  .obra { flex: none; margin-top: calc(var(--fila) * var(--baja)); padding-right: var(--hueco); }
   .obra-link { display: flex; flex-direction: column; gap: 0.75rem; }
   .afiche {
     position: relative;
     display: block;
     container-type: inline-size;
     overflow: hidden;
+    height: calc(var(--fila) * var(--alto));
     aspect-ratio: 2 / 3;
     background: var(--color-tinta);
     transition: transform 250ms var(--ease-ui);
   }
-  .obra-quad .afiche { aspect-ratio: 4 / 5; }
-  /* El mockup va entero: la caja tiene su misma proporción, así nunca se corta */
-  .obra-mockup .afiche { aspect-ratio: 1136 / 1408; }
+  .obra-quad .afiche { aspect-ratio: 4 / 3; }
+  /* El mockup va entero: la caja tiene su misma proporción, así nunca se corta.
+     El ancho sale de la foto, no del texto de abajo: un texto largo se parte en dos renglones y no recorta el mockup */
+  .obra-mockup { width: calc(var(--fila) * var(--alto) * 1136 / 1408 + var(--hueco)); }
+  .obra-mockup .afiche { width: 100%; aspect-ratio: 1136 / 1408; }
   .afiche :global(.foto-mockup) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ficha { display: grid; gap: 0.15rem; }
   .ficha-titulo { font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
@@ -122,23 +147,12 @@ const RITMO = [
     .obra-link:hover:active .afiche { transform: translateY(-6px) scale(0.98); }
   }
 
-  /* En compu: una fila escalonada, con afiches de distintos tamaños, que se sale por los costados.
-     El alto de la fila es lo que queda de pantalla debajo de la palabra (así la sala entra entera al quedar fija). */
-  @media (min-width: 768px) {
-    .ventana { --fila: max(220px, min(62vw, calc(100svh - 12.8vw - 19rem))); margin-top: 2.5rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  /* Sin movimiento: la cinta queda quieta y se recorre a mano (sin la copia) */
+  @media (prefers-reduced-motion: reduce) {
+    .ventana { overflow-x: auto; scrollbar-width: none; }
     .ventana::-webkit-scrollbar { display: none; }
-    .fila { display: flex; align-items: flex-start; gap: clamp(1rem, 1.6vw, 1.5rem); width: max-content; padding-bottom: 1rem; }
-    .obra { margin-top: calc(var(--fila) * var(--baja)); }
-    .obra .afiche { height: calc(var(--fila) * var(--alto)); width: auto; }
-    .obra-quad .afiche { aspect-ratio: 4 / 3; }
-    /* El ancho sale de la foto, no del texto de abajo: un texto largo se parte en dos renglones y no recorta el mockup */
-    .obra-mockup { flex: none; width: calc(var(--fila) * var(--alto) * 1136 / 1408); }
-    .obra-mockup .afiche { width: 100%; aspect-ratio: 1136 / 1408; }
-  }
-  /* Con movimiento la fila la corre el scroll: la ventana deja de tener barra propia */
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .sala.corre { overflow-x: clip; }
-    .sala.corre .ventana { overflow: visible; }
+    .cinta { animation: none; }
+    .fila[aria-hidden] { display: none; }
   }
 
   .cierre { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; padding: clamp(5rem, 14svh, 9rem) 1.25rem 0; }
@@ -152,23 +166,80 @@ const RITMO = [
 </style>
 
 <script>
-  import { gsap, ScrollTrigger, movimientoPermitido } from '../motion/index';
+  import { movimientoPermitido } from '../motion/index';
 
-  // En compu, la sala se queda quieta mientras la fila pasa de costado: el scroll de arriba a abajo la mueve.
-  const sala = document.querySelector<HTMLElement>('[data-sala]');
-  const fila = document.querySelector<HTMLElement>('[data-fila]');
-  if (sala && fila && movimientoPermitido()) {
-    ScrollTrigger.matchMedia({
-      '(min-width: 768px)': () => {
-        sala.classList.add('corre');
-        const recorrido = () => Math.max(0, fila.scrollWidth - innerWidth);
-        const viaje = gsap.to(fila, {
-          x: () => -recorrido(),
-          ease: 'none',
-          scrollTrigger: { trigger: sala, start: 'top top', end: () => `+=${recorrido()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
-        });
-        return () => { viaje.scrollTrigger?.kill(); viaje.kill(); gsap.set(fila, { clearProps: 'transform' }); sala.classList.remove('corre'); };
-      },
+  // La cinta pasa sola y también se arrastra (mouse o dedo) o se corre con el trackpad de costado.
+  // Al soltarla sigue con el envión y vuelve de a poco a su paso. Con el mouse encima se frena.
+  const ventana = document.querySelector<HTMLElement>('[data-ventana]');
+  const cinta = document.querySelector<HTMLElement>('[data-cinta]');
+  if (ventana && cinta && movimientoPermitido()) {
+    ventana.classList.add('manual');
+    cinta.classList.add('manual');
+
+    const duracion = parseFloat(getComputedStyle(cinta).getPropertyValue('--dur')) || 60; // segundos por vuelta
+    let mitad = cinta.scrollWidth / 2;
+    let x = 0;
+    let vel = 0; // px por ms (negativo: hacia la izquierda)
+    let encima = false, foco = false, agarrada = false;
+    let inicioX = 0, ultimoX = 0, ultimoT = 0, recorrido = 0, id: number | null = null;
+    const paso = () => -mitad / (duracion * 1000);
+
+    new ResizeObserver(() => { mitad = cinta.scrollWidth / 2; }).observe(cinta);
+    ventana.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') encima = true; });
+    ventana.addEventListener('pointerleave', () => { encima = false; });
+    ventana.addEventListener('focusin', () => { foco = true; });
+    ventana.addEventListener('focusout', () => { foco = false; });
+
+    ventana.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      agarrada = true; id = e.pointerId; recorrido = 0;
+      inicioX = ultimoX = e.clientX; ultimoT = performance.now(); vel = 0;
     });
+    ventana.addEventListener('pointermove', (e) => {
+      if (!agarrada || e.pointerId !== id) return;
+      const ahora = performance.now();
+      const dx = e.clientX - ultimoX;
+      recorrido = Math.max(recorrido, Math.abs(e.clientX - inicioX));
+      // Recién cuando se nota el arrastre se toma el puntero: así un toque sigue siendo un click en el proyecto
+      if (recorrido > 6 && !ventana.hasPointerCapture(e.pointerId)) { ventana.setPointerCapture(e.pointerId); ventana.classList.add('agarrada'); }
+      x += dx;
+      const dt = Math.max(1, ahora - ultimoT);
+      vel = vel * 0.6 + (dx / dt) * 0.4;
+      ultimoX = e.clientX; ultimoT = ahora;
+    });
+    const soltar = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      agarrada = false; id = null;
+      ventana.classList.remove('agarrada');
+      if (performance.now() - ultimoT > 80) vel = 0; // si se quedó quieto antes de soltar, no hay envión
+      vel = Math.max(-3, Math.min(3, vel));
+    };
+    ventana.addEventListener('pointerup', soltar);
+    ventana.addEventListener('pointercancel', soltar);
+    // Si fue un arrastre, no es un click
+    ventana.addEventListener('click', (e) => { if (recorrido > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    ventana.addEventListener('dragstart', (e) => e.preventDefault());
+    // Trackpad o rueda de costado
+    ventana.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      x -= e.deltaX; vel = 0;
+    }, { passive: false });
+
+    let antes = performance.now();
+    const cuadro = (ahora: number) => {
+      const dt = Math.min(50, ahora - antes);
+      antes = ahora;
+      if (!agarrada) {
+        const objetivo = encima || foco ? 0 : paso();
+        // El envión se apaga de a poco hasta volver al paso de la cinta
+        vel += (objetivo - vel) * (1 - Math.exp(-dt / 450));
+        x += vel * dt;
+      }
+      if (mitad > 0) { x %= mitad; if (x > 0) x -= mitad; }
+      cinta.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      requestAnimationFrame(cuadro);
+    };
+    requestAnimationFrame(cuadro);
   }
 </script>
