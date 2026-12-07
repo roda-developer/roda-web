@@ -252,7 +252,7 @@ export function proyectoSiguiente(slug: string, idioma: 'es' | 'en' | 'pt' = 'es
 }
 
 /** El orden en que se muestran los trabajos (el de la cartelera de /proyectos); los cargados desde el admin van primero */
-export const ORDEN_TRABAJOS = ['abril', 'craft', 'eber', 'emme', 'muda', 'tmd', 'newave', 'unik', 'fidalgo'];
+export const ORDEN_TRABAJOS = ['emme', 'muda', 'abril', 'craft', 'eber', 'tmd', 'newave', 'unik', 'fidalgo'];
 export const enOrden = (proyectos: Proyecto[]) =>
   [...proyectos].sort((a, b) => ORDEN_TRABAJOS.indexOf(a.slug) - ORDEN_TRABAJOS.indexOf(b.slug));
 

@@ -5,17 +5,16 @@ import Motion from '../components/Motion.astro';
 import Nav from '../sections/Nav.astro';
 import Pie from '../components/Pie.astro';
 import Creativos from '../components/Creativos.astro';
-import { AFICHES, aficheDe, nombreVt } from '../components/afiches/mapa';
+import { aficheDe, nombreVt } from '../components/afiches/mapa';
 import { capturas } from '../content/capturas';
-import { proyectosEn } from '../content/proyectos';
+import { enOrden, proyectosEn } from '../content/proyectos';
 import { idiomaDe, ruta, textos } from '../i18n';
 const idioma = idiomaDe(Astro.currentLocale);
 const { proyectosPagina: t, metas, inicio } = textos(idioma);
 const PROYECTOS = proyectosEn(idioma);
 
-const orden = Object.keys(AFICHES);
-// Los cargados desde el admin no están en AFICHES: van primero, con el afiche genérico
-const cartelera = [...PROYECTOS].sort((a, b) => orden.indexOf(a.slug) - orden.indexOf(b.slug));
+// En el orden de ORDEN_TRABAJOS (content/proyectos.ts); los cargados desde el admin van primero
+const cartelera = enOrden(PROYECTOS);
 
 // La fila escalonada: cada afiche con su alto (parte del alto de la fila) y cuánto baja desde arriba.
 // Se repite cada ocho, así nunca quedan dos iguales al lado.
