@@ -11,7 +11,7 @@ export const loader: typeof ES.loader = {
 
 export const metas: typeof ES.metas = {
   inicio: { titulo: 'Roda — Estúdio web', descripcion: 'A Roda é Giuliana e Facundo, um estúdio de design e desenvolvimento web de Buenos Aires. Criamos e programamos cada site do zero.' },
-  precios: { titulo: 'Preços — Roda', descripcion: 'Landing US$ 300, Multipágina US$ 400, Loja US$ 550. Veja o que cada um inclui, sem letras miúdas.' },
+  precios: { titulo: 'Preços — Roda', descripcion: 'Landing US$ 400, Multipágina US$ 550, Loja US$ 750. Veja o que cada um inclui, sem letras miúdas.' },
   contacto: { titulo: 'Contato — Roda', descripcion: 'Conte o que você procura: uma landing, um site multipágina, uma loja online ou um sistema sob medida. Respondemos rapidinho.' },
   nosotros: { titulo: 'Sobre — Roda', descripcion: 'A Roda é Giuliana e Facundo: casal, sócios e desenvolvedores web de Buenos Aires.' },
   proyectos: { titulo: 'Projetos — Roda', descripcion: 'Sites que fizemos: MUDA, Emme Digital, Eber, Craft Studio, Fidalgo Select, Unik, The Magical Duo e Newave.' },
@@ -153,24 +153,24 @@ export const cierre: typeof ES.cierre = {
 export const planes: typeof ES.planes = {
   moneda: 'US$',
   lista: [
-    { id: 'landing', nombre: 'Landing', precio: 300, incluye: 'Uma página só. Ideal se você está começando ou lançando algo pontual.' },
-    { id: 'multiseccion', nombre: 'Multipágina', precio: 400, incluye: 'Até 5 páginas. Ideal se você tem vários serviços ou trabalhos para mostrar.' },
-    { id: 'tienda', nombre: 'Loja', precio: 550, incluye: 'Carrinho, meio de pagamento e painel para seus produtos. Ideal se você vende produtos.' },
+    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Uma página só. Ideal se você está começando ou lançando algo pontual.' },
+    { id: 'multiseccion', nombre: 'Multipágina', precio: 550, incluye: 'Até 5 páginas. Ideal se você tem vários serviços ou trabalhos para mostrar.' },
+    { id: 'tienda', nombre: 'Loja', precio: 750, incluye: 'Carrinho, meio de pagamento e painel para seus produtos. Ideal se você vende produtos.' },
   ],
-  todas: ['Design próprio', 'Ajustes sem limite sobre o combinado', 'No ar em 1 a 4 semanas', 'Manutenção opcional a partir de US$ 20/mês'],
+  todas: ['Design próprio', 'Ajustes sem limite sobre o combinado', 'No ar em 1 a 4 semanas', 'Manutenção opcional a partir de US$ 27/mês'],
   verTodo: 'Ver o que cada plano inclui',
   adicionales: {
     rotulo: 'Adicionais',
     titulo: 'Adicione o que precisar',
     lista: [
-      { nombre: 'Painel próprio', detalle: 'Você sobe seus projetos, produtos e novidades sem depender de ninguém', nota: 'Para Landing e Multipágina. Na Loja já vem incluído.', precio: 150 },
-      { nombre: 'Agendamentos', detalle: 'Reservam sozinhos, a qualquer hora', precio: 100 },
-      { nombre: 'Outro idioma', detalle: 'Seu site também em inglês ou espanhol, ou no que você precisar', nota: 'Preço por idioma. Inclui os textos do site; os produtos de uma Loja são traduzidos à parte.', precio: 80 },
+      { nombre: 'Painel próprio', detalle: 'Você sobe seus projetos, produtos e novidades sem depender de ninguém', nota: 'Para Landing e Multipágina. Na Loja já vem incluído.', precio: 200 },
+      { nombre: 'Agendamentos', detalle: 'Reservam sozinhos, a qualquer hora', precio: 135 },
+      { nombre: 'Outro idioma', detalle: 'Seu site também em inglês ou espanhol, ou no que você precisar', nota: 'Preço por idioma. Inclui os textos do site; os produtos de uma Loja são traduzidos à parte.', precio: 110 },
       {
         nombre: 'Envios automáticos',
         detalle: 'O cliente calcula o frete pelo CEP e a etiqueta é gerada sozinha quando ele paga.',
         nota: 'Para a Loja. Integra com os Correios ou a plataforma de envios do seu país (Correios/Melhor Envio, Correo Argentino, Andreani etc.). O frete de cada envio é pago pelo comprador ao finalizar a compra. A conta na plataforma de envios fica no seu nome e precisa de saldo para comprar as etiquetas.',
-        precio: 200,
+        precio: 270,
       },
     ],
   },
@@ -205,9 +205,9 @@ export const preciosPagina: typeof ES.preciosPagina = {
   },
   precio: 'Preço: {moneda} {precio}',
   fichas: {
-    landing: { ideal: 'Ideal se você está começando ou lançando algo pontual.', clave: ['1 página'], mantenimiento: 20 },
-    multiseccion: { ideal: 'Ideal se você tem vários serviços ou trabalhos para mostrar.', clave: ['Até 5 páginas', 'Página extra US$ 30'], mantenimiento: 25 },
-    tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Meio de pagamento', 'Painel para cadastrar seus produtos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 35 },
+    landing: { ideal: 'Ideal se você está começando ou lançando algo pontual.', clave: ['1 página'], mantenimiento: 27 },
+    multiseccion: { ideal: 'Ideal se você tem vários serviços ou trabalhos para mostrar.', clave: ['Até 5 páginas', 'Página extra US$ 40'], mantenimiento: 34 },
+    tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Meio de pagamento', 'Painel para cadastrar seus produtos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 48 },
   },
   mantenimiento: {
     linea: 'Manutenção opcional: US$ {precio}/mês',

@@ -11,7 +11,7 @@ export const loader: typeof ES.loader = {
 
 export const metas: typeof ES.metas = {
   inicio: { titulo: 'Roda — Web studio', descripcion: 'Roda is Giuliana and Facundo, a web design and development studio from Buenos Aires. We design and code every website from scratch.' },
-  precios: { titulo: 'Pricing — Roda', descripcion: 'Landing page US$ 300, Multi-page site US$ 400, Online store US$ 550. See what each one includes, no fine print.' },
+  precios: { titulo: 'Pricing — Roda', descripcion: 'Landing page US$ 400, Multi-page site US$ 550, Online store US$ 750. See what each one includes, no fine print.' },
   contacto: { titulo: 'Contact — Roda', descripcion: 'Tell us what you need: a landing page, a multi-page site, an online store or a custom system. We’ll get back to you soon.' },
   nosotros: { titulo: 'About — Roda', descripcion: 'Roda is Giuliana and Facundo: partners in life and work, web developers from Buenos Aires.' },
   proyectos: { titulo: 'Work — Roda', descripcion: 'Websites we made: MUDA, Emme Digital, Eber, Craft Studio, Fidalgo Select, Unik, The Magical Duo and Newave.' },
@@ -153,24 +153,24 @@ export const cierre: typeof ES.cierre = {
 export const planes: typeof ES.planes = {
   moneda: 'US$',
   lista: [
-    { id: 'landing', nombre: 'Landing', precio: 300, incluye: 'A single page. Ideal if you’re starting out or launching something specific.' },
-    { id: 'multiseccion', nombre: 'Multi-page', precio: 400, incluye: 'Up to 5 pages. Ideal if you have several services or projects to show.' },
-    { id: 'tienda', nombre: 'Store', precio: 550, incluye: 'Cart, payment gateway and a dashboard for your products. Ideal if you sell products.' },
+    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'A single page. Ideal if you’re starting out or launching something specific.' },
+    { id: 'multiseccion', nombre: 'Multi-page', precio: 550, incluye: 'Up to 5 pages. Ideal if you have several services or projects to show.' },
+    { id: 'tienda', nombre: 'Store', precio: 750, incluye: 'Cart, payment gateway and a dashboard for your products. Ideal if you sell products.' },
   ],
-  todas: ['Original design', 'Unlimited changes within scope', 'Live in 1 to 4 weeks', 'Optional maintenance from US$ 20/month'],
+  todas: ['Original design', 'Unlimited changes within scope', 'Live in 1 to 4 weeks', 'Optional maintenance from US$ 27/month'],
   verTodo: 'See what each plan includes',
   adicionales: {
     rotulo: 'Add-ons',
     titulo: 'Add whatever you need',
     lista: [
-      { nombre: 'Your own dashboard', detalle: 'Upload your projects, products and news without depending on anyone', nota: 'For Landing and Multi-page. The Store already includes it.', precio: 150 },
-      { nombre: 'Bookings', detalle: 'People book on their own, at any time', precio: 100 },
-      { nombre: 'Another language', detalle: 'Your website in Spanish too, or whichever you need', nota: 'Price per language. Includes the website copy; a Store’s products are translated separately.', precio: 80 },
+      { nombre: 'Your own dashboard', detalle: 'Upload your projects, products and news without depending on anyone', nota: 'For Landing and Multi-page. The Store already includes it.', precio: 200 },
+      { nombre: 'Bookings', detalle: 'People book on their own, at any time', precio: 135 },
+      { nombre: 'Another language', detalle: 'Your website in Spanish too, or whichever you need', nota: 'Price per language. Includes the website copy; a Store’s products are translated separately.', precio: 110 },
       {
         nombre: 'Automatic shipping',
         detalle: 'Customers calculate shipping with their postal code, and the label is created on its own when they pay.',
         nota: 'For the Store. It connects with your country’s postal service or shipping platform (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Each shipment is paid by the buyer at checkout. The shipping platform account is in your name and needs credit to buy the labels.',
-        precio: 200,
+        precio: 270,
       },
     ],
   },
@@ -205,9 +205,9 @@ export const preciosPagina: typeof ES.preciosPagina = {
   },
   precio: 'Price: {moneda} {precio}',
   fichas: {
-    landing: { ideal: 'Ideal if you’re starting out or launching something specific.', clave: ['1 page'], mantenimiento: 20 },
-    multiseccion: { ideal: 'Ideal if you have several services or projects to show.', clave: ['Up to 5 pages', 'Extra page US$ 30'], mantenimiento: 25 },
-    tienda: { ideal: 'Ideal if you sell products.', clave: ['Cart', 'Payment gateway', 'Dashboard to manage your products'], detalle: 'In the dashboard you manage your products, prices, photos, sizes or colors and stock. We teach you how: we test it with sample products and you add the real ones.', mantenimiento: 35 },
+    landing: { ideal: 'Ideal if you’re starting out or launching something specific.', clave: ['1 page'], mantenimiento: 27 },
+    multiseccion: { ideal: 'Ideal if you have several services or projects to show.', clave: ['Up to 5 pages', 'Extra page US$ 40'], mantenimiento: 34 },
+    tienda: { ideal: 'Ideal if you sell products.', clave: ['Cart', 'Payment gateway', 'Dashboard to manage your products'], detalle: 'In the dashboard you manage your products, prices, photos, sizes or colors and stock. We teach you how: we test it with sample products and you add the real ones.', mantenimiento: 48 },
   },
   mantenimiento: {
     linea: 'Optional maintenance: US$ {precio}/month',

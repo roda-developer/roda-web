@@ -11,7 +11,7 @@ export const loader = {
 /** Títulos y descripciones de cada página (lo que ve Google y lo que aparece al compartir el link) */
 export const metas = {
   inicio: { titulo: 'Roda — Estudio web', descripcion: 'Roda es Giuliana y Facundo, un estudio de diseño y desarrollo web de Buenos Aires. Diseñamos y programamos cada web desde cero.' },
-  precios: { titulo: 'Precios — Roda', descripcion: 'Landing US$ 300, Multisección US$ 400, Tienda US$ 550. Mirá qué trae cada una, sin letra chica.' },
+  precios: { titulo: 'Precios — Roda', descripcion: 'Landing US$ 400, Multisección US$ 550, Tienda US$ 750. Mirá qué trae cada una, sin letra chica.' },
   contacto: { titulo: 'Contacto — Roda', descripcion: 'Contanos qué buscás: una landing, una web multisección, una tienda online o un sistema a medida. Te respondemos enseguida.' },
   nosotros: { titulo: 'Nosotros — Roda', descripcion: 'Roda es Giuliana y Facundo: pareja, socios y desarrolladores web de Buenos Aires.' },
   proyectos: { titulo: 'Proyectos — Roda', descripcion: 'Webs que hicimos: MUDA, Emme Digital, Eber, Craft Studio, Fidalgo Select, Unik, The Magical Duo y Newave.' },
@@ -166,24 +166,24 @@ export const planes = {
   moneda: 'US$',
   /** incluye: la línea corta de la home, alineada con la lista de /precios (que tienen el detalle completo) */
   lista: [
-    { id: 'landing', nombre: 'Landing', precio: 300, incluye: 'Una sola página. Ideal si estás arrancando o lanzás algo puntual.' },
-    { id: 'multiseccion', nombre: 'Multisección', precio: 400, incluye: 'Hasta 5 páginas. Ideal si tenés varios servicios o trabajos para mostrar.' },
-    { id: 'tienda', nombre: 'Tienda', precio: 550, incluye: 'Carrito, pasarela de pagos y panel para tus productos. Ideal si vendés productos.' },
+    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Una sola página. Ideal si estás arrancando o lanzás algo puntual.' },
+    { id: 'multiseccion', nombre: 'Multisección', precio: 550, incluye: 'Hasta 5 páginas. Ideal si tenés varios servicios o trabajos para mostrar.' },
+    { id: 'tienda', nombre: 'Tienda', precio: 750, incluye: 'Carrito, pasarela de pagos y panel para tus productos. Ideal si vendés productos.' },
   ],
-  todas: ['Diseño propio', 'Cambios sin límite sobre lo acordado', 'Online en 1 a 4 semanas', 'Mantenimiento opcional desde US$ 20/mes'],
+  todas: ['Diseño propio', 'Cambios sin límite sobre lo acordado', 'Online en 1 a 4 semanas', 'Mantenimiento opcional desde US$ 27/mes'],
   verTodo: 'Ver qué incluye cada plan',
   adicionales: {
     rotulo: 'Adicionales',
     titulo: 'Sumale lo que necesites',
     lista: [
-      { nombre: 'Panel propio', detalle: 'Subís tus proyectos, productos y novedades sin depender de nadie', nota: 'Para Landing y Multisección. En Tienda ya viene incluido.', precio: 150 },
-      { nombre: 'Turnos y reservas', detalle: 'Te reservan solos, a cualquier hora', precio: 100 },
-      { nombre: 'Otro idioma', detalle: 'Tu web también en inglés, o el que necesites', nota: 'Precio por cada idioma. Incluye los textos de la web; los productos de una Tienda se traducen aparte.', precio: 80 },
+      { nombre: 'Panel propio', detalle: 'Subís tus proyectos, productos y novedades sin depender de nadie', nota: 'Para Landing y Multisección. En Tienda ya viene incluido.', precio: 200 },
+      { nombre: 'Turnos y reservas', detalle: 'Te reservan solos, a cualquier hora', precio: 135 },
+      { nombre: 'Otro idioma', detalle: 'Tu web también en inglés, o el que necesites', nota: 'Precio por cada idioma. Incluye los textos de la web; los productos de una Tienda se traducen aparte.', precio: 110 },
       {
         nombre: 'Envíos automáticos',
         detalle: 'El cliente calcula el envío con su código postal y la etiqueta se genera sola cuando paga.',
         nota: 'Para Tienda. Se integra con el correo o la plataforma de envíos de tu país (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Cada envío lo paga el comprador al finalizar la compra. La cuenta en la plataforma de envíos va a tu nombre y necesita saldo para comprar las etiquetas.',
-        precio: 200,
+        precio: 270,
       },
     ],
   },
@@ -224,9 +224,9 @@ export const preciosPagina = {
   precio: 'Precio: {moneda} {precio}',
   /** Lo que define cada plan: va siempre a la vista en su franja */
   fichas: {
-    landing: { ideal: 'Ideal si estás arrancando o lanzás algo puntual.', clave: ['1 página'], mantenimiento: 20 },
-    multiseccion: { ideal: 'Ideal si tenés varios servicios o trabajos para mostrar.', clave: ['Hasta 5 páginas', 'Página extra US$ 30'], mantenimiento: 25 },
-    tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Pasarela de pagos', 'Panel para cargar tus productos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 35 },
+    landing: { ideal: 'Ideal si estás arrancando o lanzás algo puntual.', clave: ['1 página'], mantenimiento: 27 },
+    multiseccion: { ideal: 'Ideal si tenés varios servicios o trabajos para mostrar.', clave: ['Hasta 5 páginas', 'Página extra US$ 40'], mantenimiento: 34 },
+    tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Pasarela de pagos', 'Panel para cargar tus productos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 48 },
   },
   /** El mantenimiento: opcional, por mes, con tope de cambios. PENDIENTE (Giuli/Facu): confirmar el tope de 4 cambios. */
   mantenimiento: {
