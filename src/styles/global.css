@@ -40,6 +40,10 @@ body {
   overflow-x: clip;
 }
 
+/* Las fotos no reciben el mouse: así Chrome no pone su botón de Gemini/Lens encima.
+   Los clics y arrastres los toma el link o el contenedor de cada foto. */
+img, video, picture { pointer-events: none; -webkit-user-drag: none; }
+
 ::selection {
   background: var(--color-tinta);
   color: var(--color-papel);
