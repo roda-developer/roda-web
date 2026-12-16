@@ -58,8 +58,7 @@ const lista = planes.lista;
   .texto { max-width: 32ch; font-size: 1.0625rem; line-height: 1.45; color: color-mix(in oklab, var(--color-tinta) 82%, var(--color-papel)); }
   /* A medida: el bloque en tinta, con el precio en rosa */
   .medida { background: var(--color-tinta); color: var(--color-papel); padding: clamp(1.5rem, 3vw, 2.5rem); margin-inline: -1.25rem; }
-  @media (min-width: 640px) { .medida { margin-inline: 0; grid-column: 1 / -1; } }
-  @media (min-width: 1100px) { .medida { grid-column: auto; } }
+  @media (min-width: 640px) { .medida { margin-inline: 0; } }
   .medida .precio { color: var(--color-tc-rosa); }
   .medida .texto { color: color-mix(in oklab, var(--color-papel) 86%, var(--color-tinta)); }
   .medida .cta { background: var(--color-papel); color: var(--color-tinta); margin-top: 0.5rem; }

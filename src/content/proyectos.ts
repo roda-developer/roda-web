@@ -67,7 +67,7 @@ const PROYECTOS_CODIGO: Proyecto[] = [
     genero: 'Portfolio',
     anio: 2026,
     rol: 'Diseño y desarrollo',
-    url: 'https://abruwisspi.giulianadiroccodev.workers.dev',
+    url: 'https://abrilwisspi.vercel.app',
     cliente: 'Diseñadora de comunicación visual, fotógrafa y diseñadora UX/UI.',
     desafio: 'Tiene afiches, libros, discos, cartas, papelería y fotos, y necesitaba mostrarlos ordenados sin que su trabajo perdiera fuerza.',
     solucion: ['Un portfolio en rosa y carmesí, con su retrato en trama de puntos, sus trabajos agrupados en siete categorías y una página para cada una.'],
@@ -205,7 +205,7 @@ const PROYECTOS_CODIGO: Proyecto[] = [
       },
       {
         texto: 'Buscábamos que el acceso a nuestro trabajo y el contacto por WhatsApp fuera directo y profesional. Facu y Giuli nos dieron una solución impecable que simplificó la llegada de nuevos clientes.',
-        destacado: 'Una solución impecable.',
+        destacado: 'Simplificó la llegada de nuevos clientes.',
         nombre: 'Iara Robles',
         rol: 'Unik — Directora Creativa',
       },
@@ -258,7 +258,7 @@ export const enOrden = (proyectos: Proyecto[]) =>
 
 /** El orden de la galería de la home: primero las que mejor se ven en una captura */
 /** Las webs de "Probá una" en la home, en este orden. Si se suma una, también va en frame-src (public/_headers) */
-export const WEBS_PROBAR = ['eber', 'craft', 'emme'];
+export const WEBS_PROBAR = ['abril', 'eber', 'craft', 'emme'];
 
 export const ORDEN_GALERIA = ['abril', 'craft', 'eber', 'emme', 'muda', 'tmd', 'newave', 'unik', 'fidalgo'];
 
@@ -270,9 +270,16 @@ export const testimoniosDe = (p: Proyecto): TestimonioDe[] => (p.testimonios ?? 
 
 const puesto = (slug: string) => (ORDEN_GALERIA.includes(slug) ? ORDEN_GALERIA.indexOf(slug) : 99);
 
-/** Un testimonio por marca en un idioma, en el orden de la galería (las webs que mejor se ven primero) */
+/**
+ * Los testimonios de la home arrancan por los que cuentan qué cambió para el cliente (Unik: "cambió cómo nos ven
+ * los clientes"; Newave: "no terminaron hasta que estuvo perfecto"). El resto sigue el orden de la galería.
+ */
+const PRIMEROS_TESTIMONIOS = ['unik', 'newave'];
+const puestoTestimonio = (slug: string) => (PRIMEROS_TESTIMONIOS.includes(slug) ? PRIMEROS_TESTIMONIOS.indexOf(slug) - 100 : puesto(slug));
+
+/** Un testimonio por marca en un idioma */
 export function testimoniosEn(idioma: 'es' | 'en' | 'pt'): TestimonioDe[] {
   return [...proyectosEn(idioma)]
-    .sort((a, b) => puesto(a.slug) - puesto(b.slug))
+    .sort((a, b) => puestoTestimonio(a.slug) - puestoTestimonio(b.slug))
     .flatMap((p) => testimoniosDe(p).slice(0, 1));
 }

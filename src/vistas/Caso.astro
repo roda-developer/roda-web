@@ -12,6 +12,7 @@ import { proyectosEn, proyectoSiguiente, testimoniosDe } from '../content/proyec
 import { capturas } from '../content/capturas';
 import { aficheDe, nombreVt } from '../components/afiches/mapa';
 import { idiomaDe, rellenar, ruta, textos } from '../i18n';
+import { WHATSAPP } from '../content/contacto';
 
 // La ruta (src/pages/…/[slug].astro) pasa el slug; los textos salen del idioma de la dirección
 const idioma = idiomaDe(Astro.currentLocale);
@@ -120,11 +121,20 @@ const ficha: [string, string | number | undefined][] = [
 
     {p.testimonios?.length && (
       <div class="px-5 pb-24 md:px-12 md:pb-32">
-        <Criticas testimonios={testimoniosDe(p)} />
+        <Criticas testimonios={testimoniosDe(p)} titulo={t.secciones.resultado} />
       </div>
     )}
 
     </>)}
+
+    <!-- El cierre: con las ganas de recién, la invitación a escribir (el botón y, abajo, WhatsApp) -->
+    <section class="quiero px-5 pb-24 md:px-12" aria-labelledby="quiero-titulo" data-revelar>
+      <h2 id="quiero-titulo" class="font-titulo">{t.quiero.titulo}</h2>
+      <div class="quiero-acciones">
+        <a href={ruta(idioma, 'contacto')} class="cta">{t.quiero.cta}</a>
+        <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" class="quiero-wa">{t.quiero.whatsapp}</a>
+      </div>
+    </section>
 
     <!-- El siguiente: la portada entra con un barrido al aparecer y, al tocarla, viaja al afiche del próximo caso -->
     <a href={ruta(idioma, 'proyectos', siguiente.slug)} class="siguiente group block px-5 pb-24 md:px-12" data-siguiente data-vt={nombreVt(siguiente.slug)}>
@@ -143,6 +153,11 @@ const ficha: [string, string | number | undefined][] = [
 </Base>
 
 <style>
+  .quiero { display: grid; gap: 1.5rem; justify-items: start; }
+  .quiero h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 0.9; text-wrap: balance; }
+  .quiero-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+  .quiero-wa { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }
+
   .bloque {
     display: grid;
     gap: 1.25rem;
@@ -168,7 +183,7 @@ const ficha: [string, string | number | undefined][] = [
   .texto-grande { max-width: 38ch; font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; }
   .texto { max-width: 46ch; font-size: 1.25rem; line-height: 1.5; color: color-mix(in oklab, var(--color-tinta) 78%, transparent); }
   @media (min-width: 768px) { .texto { font-size: 1.5rem; } }
-  .celular { border-radius: 1.75rem; border: 6px solid var(--color-tinta); }
+  .celular { height: auto; object-fit: cover; border-radius: 1.75rem; border: 6px solid var(--color-tinta); }
   /* El afiche del caso: vertical o apaisado, como en /proyectos */
   .afiche-caso { position: relative; display: block; container-type: inline-size; overflow: hidden; aspect-ratio: 2 / 3; max-width: min(100%, 34rem); background: var(--color-tinta); }
   .afiche-caso.afiche-quad { aspect-ratio: 16 / 10; max-width: 100%; }

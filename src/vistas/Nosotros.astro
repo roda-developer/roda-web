@@ -57,7 +57,7 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
           return mockup && (
             <li data-revelar>
               <a href={ruta(idioma, 'proyectos', p.slug)} class="hecha">
-                <Image src={mockup} alt="" widths={[320, 480, 800]} sizes="(min-width: 768px) 24vw, 45vw" quality={84} loading="lazy" />
+                <Image src={mockup} alt="" widths={[320, 480, 800]} sizes="(min-width: 1024px) 24vw, (min-width: 768px) 48vw, 45vw" quality={84} loading="lazy" />
                 <span>{p.titulo}</span>
               </a>
             </li>

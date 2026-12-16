@@ -66,6 +66,7 @@ export const proyectosPagina: typeof ES.proyectosPagina = {
   verEnVivo: 'Ver no ar',
   otraPestana: '(abre em outra aba)',
   siguiente: 'Próximo projeto',
+  quiero: { titulo: 'Quer um assim para a sua marca?', cta: 'Vamos falar', whatsapp: 'ou fale com a gente no WhatsApp' },
   volverAtras: 'Voltar',
   enCelular: '(No celular)',
   portadaDe: 'Página inicial do site da {titulo}',
@@ -154,11 +155,11 @@ export const planes: typeof ES.planes = {
   moneda: 'US$',
   desde: 'A partir de',
   lista: [
-    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Uma página só. Ideal se você está começando ou lançando algo pontual.' },
-    { id: 'multiseccion', nombre: 'Multipágina', precio: 550, incluye: 'Até 5 páginas. Ideal se você tem vários serviços ou trabalhos para mostrar.' },
-    { id: 'tienda', nombre: 'Loja', precio: 850, desde: 650, incluye: 'Carrinho, meio de pagamento e painel para seus produtos. Do zero, ou na Shopify ou na Nuvemshop.' },
+    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Uma página só, que você percorre rolando: quem você é, o que faz e como falar com você. Ideal se você está começando ou lançando algo pontual.' },
+    { id: 'multiseccion', nombre: 'Multipágina', precio: 550, incluye: 'Um site com menu e até 5 páginas. Por exemplo: Início, Serviços, Trabalhos, Sobre e Contato. Ideal se você tem vários serviços ou trabalhos para mostrar.' },
+    { id: 'tienda', nombre: 'Loja', precio: 850, desde: 650, incluye: 'As pessoas escolhem, pagam online e você cadastra os produtos num painel. Do zero, ou na Shopify ou na Nuvemshop.' },
   ],
-  todas: ['Design próprio', 'Ajustes sem limite sobre o combinado', 'No ar em 1 a 4 semanas', 'Manutenção opcional a partir de US$ 27/mês'],
+  todas: ['Design próprio', 'Ajustes sem limite sobre o combinado', 'No ar em 1 a 2 semanas (Loja, 2 a 4)', 'Manutenção opcional a partir de US$ 27/mês'],
   verTodo: 'Ver o que cada plano inclui',
   adicionales: {
     rotulo: 'Adicionais',
@@ -226,14 +227,16 @@ export const preciosPagina: typeof ES.preciosPagina = {
   },
   precio: 'Preço: {moneda} {precio}',
   fichas: {
-    landing: { ideal: 'Ideal se você está começando ou lançando algo pontual.', clave: ['1 página'], mantenimiento: 27 },
-    multiseccion: { ideal: 'Ideal se você tem vários serviços ou trabalhos para mostrar.', clave: ['Até 5 páginas', 'Página extra US$ 40'], mantenimiento: 34 },
-    tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Meio de pagamento', 'Painel para cadastrar seus produtos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 48 },
+    landing: { ideal: 'Ideal se você está começando ou lançando algo pontual.', clave: ['1 página que você percorre rolando'], mantenimiento: 27 },
+    multiseccion: { ideal: 'Ideal se você tem vários serviços ou trabalhos para mostrar.', clave: ['Até 5 páginas com menu', 'Página extra US$ 40'], mantenimiento: 34 },
+    tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Pagamento online', 'Painel para cadastrar seus produtos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 48 },
   },
   tienda: {
     opciones: 'Três formas de fazer',
     verMas: 'O que inclui',
     cerrar: 'Fechar',
+    /** El mensaje que llega por WhatsApp desde el modal: ya dice qué tienda eligió */
+    mensaje: 'Oi! Tenho interesse na loja: {nombre}.',
     propia: {
       id: 'propia', nombre: 'Do zero', precio: 850,
       ideal: 'Ideal se você quer algo que as plataformas não fazem, sem pagar o plano de uma.',
@@ -252,9 +255,9 @@ export const preciosPagina: typeof ES.preciosPagina = {
       ['Ajustes', 'Sem limite sobre o combinado'],
       ['Entrega', 'Em 1 a 2 semanas (Loja, 2 a 4)'],
       ['Garantia', '30 dias de correções depois de publicar'],
-      ['Hospedagem', 'Grátis na maioria dos casos'],
-      ['Google', 'Indexação e SEO técnico'],
-      ['Tudo no seu nome', 'Domínio, hospedagem e site'],
+      ['Onde seu site fica', 'Grátis na maioria dos casos'],
+      ['Google', 'Deixamos pronto para o Google encontrar'],
+      ['Tudo no seu nome', 'O endereço (seu .com), onde ele fica e o site'],
     ],
     aviso: 'Sem letras miúdas.',
   },
@@ -289,6 +292,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
     titulo: 'Vamos fazer o seu?',
     texto: 'Conte sobre a sua marca e a gente diz qual combina com você.',
     cta: 'Vamos falar',
+    whatsapp: 'ou fale com a gente no WhatsApp',
   },
 };
 
@@ -337,8 +341,8 @@ export const contactoPagina: typeof ES.contactoPagina = {
     whatsapp: 'Quer conversar agora? Abra o WhatsApp',
   },
   errorEnvio: 'Não conseguimos enviar. Tente de novo daqui a pouco: seus dados continuam preenchidos.',
-  directo: 'Prefere escrever direto?',
-  directoCta: 'Abrir WhatsApp',
+  directo: 'Prefere WhatsApp?',
+  directoCta: 'Fale direto com a gente',
   lineas: {
     hola: 'Oi, Roda! Sou {nombre}{marca}.',
     holaMarca: ', da {marca}',
@@ -423,5 +427,5 @@ export const inicio: typeof ES.inicio = {
     proceso: 'Escutamos, mostramos como vai ficar antes de fazer, fazemos e publicamos. Alterações sem limite dentro do combinado.',
     verDetalle: 'Ver o que cada um inclui',
   },
-  final: { titulo: 'Vamos fazer o seu?', cta: 'Vamos falar' },
+  final: { titulo: 'Vamos fazer o seu?', cta: 'Vamos falar', whatsapp: 'ou fale com a gente no WhatsApp' },
 };

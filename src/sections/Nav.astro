@@ -37,7 +37,7 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
             <Marca />
           </span>
         ) : (
-          <a href={ruta(idioma, 'inicio')} class="inline-flex min-h-11 items-center text-[1.35rem] sm:text-[1.5rem] md:text-[1.75rem]" aria-label={ui.volverInicio}>
+          <a href={ruta(idioma, 'inicio')} class="inline-flex min-h-11 min-w-11 justify-center items-center text-[1.35rem] sm:text-[1.5rem] md:text-[1.75rem]" aria-label={ui.volverInicio}>
             <Marca />
           </a>
         )}
@@ -262,7 +262,7 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   }
   /* Subtítulos: el botón es la banderita + la sigla del idioma */
   .boton-cc {
-    min-height: 2.75rem; align-items: center; gap: 0.4rem; padding: 0 0.25rem;
+    min-height: 2.75rem; min-width: 2.75rem; justify-content: center; align-items: center; gap: 0.4rem; padding: 0 0.25rem;
     color: currentColor; background: transparent; border: 0; cursor: pointer; touch-action: manipulation;
     opacity: 0.85; transition: opacity 200ms ease, transform 160ms var(--ease-ui);
   }

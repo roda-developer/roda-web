@@ -72,6 +72,8 @@ export const proyectosPagina = {
   verEnVivo: 'Ver en vivo',
   otraPestana: '(se abre en otra pestaña)',
   siguiente: 'Siguiente proyecto',
+  /** El cierre de cada caso: la invitación a escribir, antes del siguiente */
+  quiero: { titulo: '¿Querés una así para tu marca?', cta: 'Hablemos', whatsapp: 'o escribinos por WhatsApp' },
   volverAtras: 'Volver',
   enCelular: '(En el celular)',
   portadaDe: 'Portada de la web de {titulo}',
@@ -168,11 +170,11 @@ export const planes = {
   desde: 'Desde',
   /** incluye: la línea corta de la home, alineada con la lista de /precios (que tienen el detalle completo) */
   lista: [
-    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Una sola página. Ideal si estás arrancando o lanzás algo puntual.' },
-    { id: 'multiseccion', nombre: 'Multisección', precio: 550, incluye: 'Hasta 5 páginas. Ideal si tenés varios servicios o trabajos para mostrar.' },
-    { id: 'tienda', nombre: 'Tienda', precio: 850, desde: 650, incluye: 'Carrito, pasarela de pagos y panel para tus productos. Desde cero, o en Shopify o Tiendanube.' },
+    { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Una sola página que se recorre bajando: quién sos, qué hacés y cómo contactarte. Ideal si estás arrancando o lanzás algo puntual.' },
+    { id: 'multiseccion', nombre: 'Multisección', precio: 550, incluye: 'Una web con menú y hasta 5 páginas. Por ejemplo: Inicio, Servicios, Trabajos, Nosotros y Contacto. Ideal si tenés varios servicios o trabajos para mostrar.' },
+    { id: 'tienda', nombre: 'Tienda', precio: 850, desde: 650, incluye: 'La gente elige, paga online y vos cargás los productos desde un panel. Desde cero, o en Shopify o Tiendanube.' },
   ],
-  todas: ['Diseño propio', 'Cambios sin límite sobre lo acordado', 'Online en 1 a 4 semanas', 'Mantenimiento opcional desde US$ 27/mes'],
+  todas: ['Diseño propio', 'Cambios sin límite sobre lo acordado', 'Online en 1 a 2 semanas (Tienda, 2 a 4)', 'Mantenimiento opcional desde US$ 27/mes'],
   verTodo: 'Ver qué incluye cada plan',
   adicionales: {
     rotulo: 'Adicionales',
@@ -250,15 +252,17 @@ export const preciosPagina = {
   precio: 'Precio: {moneda} {precio}',
   /** Lo que define cada plan: va siempre a la vista en su franja */
   fichas: {
-    landing: { ideal: 'Ideal si estás arrancando o lanzás algo puntual.', clave: ['1 página'], mantenimiento: 27 },
-    multiseccion: { ideal: 'Ideal si tenés varios servicios o trabajos para mostrar.', clave: ['Hasta 5 páginas', 'Página extra US$ 40'], mantenimiento: 34 },
-    tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Pasarela de pagos', 'Panel para cargar tus productos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 48 },
+    landing: { ideal: 'Ideal si estás arrancando o lanzás algo puntual.', clave: ['1 página que se recorre bajando'], mantenimiento: 27 },
+    multiseccion: { ideal: 'Ideal si tenés varios servicios o trabajos para mostrar.', clave: ['Hasta 5 páginas con menú', 'Página extra US$ 40'], mantenimiento: 34 },
+    tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Cobro online', 'Panel para cargar tus productos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 48 },
   },
   /** Tienda: tres formas de hacerla (desde cero, Shopify o Tiendanube). Cada una se explica en un modal. */
   tienda: {
     opciones: 'Tres formas de hacerla',
     verMas: 'Qué incluye',
     cerrar: 'Cerrar',
+    /** El mensaje que llega por WhatsApp desde el modal: ya dice qué tienda eligió */
+    mensaje: 'Hola! Me interesa la tienda: {nombre}.',
     propia: {
       id: 'propia', nombre: 'Desde cero', precio: 850,
       ideal: 'Ideal si querés algo que las plataformas no hacen, sin pagar el plan de una.',
@@ -279,9 +283,9 @@ export const preciosPagina = {
       ['Cambios', 'Sin límite sobre lo acordado'],
       ['Entrega', 'En 1 a 2 semanas (Tienda, 2 a 4)'],
       ['Garantía', '30 días de arreglos después de publicarla'],
-      ['Hosting', 'Gratis en la mayoría de los casos'],
-      ['Google', 'Indexación y SEO técnico'],
-      ['Todo a tu nombre', 'Dominio, hosting y web'],
+      ['Dónde vive tu web', 'Gratis en la mayoría de los casos'],
+      ['Google', 'La preparamos para que Google la encuentre'],
+      ['Todo a tu nombre', 'La dirección (tu .com), el lugar donde vive y la web'],
     ],
     aviso: 'Sin letra chica.',
   },
@@ -321,6 +325,7 @@ export const preciosPagina = {
     titulo: '¿Hacemos la tuya?',
     texto: 'Contanos de tu marca y te decimos cuál te conviene.',
     cta: 'Hablemos',
+    whatsapp: 'o escribinos por WhatsApp',
   },
 };
 
@@ -374,8 +379,8 @@ export const contactoPagina = {
     whatsapp: '¿Querés hablar ya? Abrí WhatsApp',
   },
   errorEnvio: 'No pudimos enviarlo. Probá de nuevo en un ratito: tus datos quedan cargados.',
-  directo: '¿Preferís escribir directo?',
-  directoCta: 'Abrir WhatsApp',
+  directo: '¿Preferís WhatsApp?',
+  directoCta: 'Escribinos directo',
   /** Cómo llega el mensaje (WhatsApp y el resumen para Cal.com). Los mails a Roda van siempre en español. */
   lineas: {
     hola: '¡Hola Roda! Soy {nombre}{marca}.',
@@ -474,5 +479,5 @@ export const inicio = {
     proceso: 'Te escuchamos, te mostramos cómo va a quedar antes de hacerla, la hacemos y la publicamos. Cambios sin límite sobre lo acordado.',
     verDetalle: 'Ver qué incluye cada una',
   },
-  final: { titulo: '¿Hacemos la tuya?', cta: 'Hablemos' },
+  final: { titulo: '¿Hacemos la tuya?', cta: 'Hablemos', whatsapp: 'o escribinos por WhatsApp' },
 };

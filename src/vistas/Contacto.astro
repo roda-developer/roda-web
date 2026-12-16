@@ -26,6 +26,12 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
       <p class="mt-5 max-w-[40ch] text-lg leading-snug text-tinta md:text-xl" data-revelar="4">{t.bajada}</p>
     </header>
 
+    <!-- WhatsApp arriba, a la vista antes del formulario: quien llega desde Instagram prefiere escribir ahí -->
+    <p class="mt-5 px-5 text-lg text-tinta md:px-12" data-directo data-revelar="5">
+      {t.directo}{' '}
+      <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" class="underline underline-offset-4">{t.directoCta}</a>
+    </p>
+
     <!-- El formulario: casi todo se toca en vez de escribirse. Se envía al mail de Roda con Web3Forms -->
     <div class="contacto-cuerpo mt-14 px-5 pb-8 md:px-12">
     <form class="formulario" data-formulario data-whatsapp={WHATSAPP} data-clave={WEB3FORMS} novalidate>
@@ -108,10 +114,7 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
       </div>
     </div>
 
-    <p class="mx-5 mt-10 mb-16 border-t border-tinta/15 pt-3 text-tinta md:mx-12" data-directo>
-      {t.directo}{' '}
-      <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" class="enlace text-tinta underline underline-offset-4">{t.directoCta}</a>
-    </p>
+    <div class="mb-16"></div>
   </main>
   <Pie corto />
   <Motion />

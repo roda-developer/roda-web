@@ -1,13 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import { capturas } from '../content/capturas';
-import { proyectosEn } from '../content/proyectos';
+import { proyectosEn, testimoniosDe } from '../content/proyectos';
 import Base from '../layouts/Base.astro';
 import Motion from '../components/Motion.astro';
 import Nav from '../sections/Nav.astro';
 import Pie from '../components/Pie.astro';
 import Volver from '../components/Volver.astro';
+import Criticas from '../components/Criticas.astro';
 import { idiomaDe, rellenar, ruta, textos } from '../i18n';
+import { WHATSAPP } from '../content/contacto';
 const idioma = idiomaDe(Astro.currentLocale);
 const { planes, preciosPagina: t, metas } = textos(idioma);
 const contacto = ruta(idioma, 'contacto');
@@ -21,6 +23,11 @@ type Opcion = { id: string; nombre: string; precio: number; ideal: string; clave
 const opcionesTienda: Opcion[] = [...planes.plataformas, { ...t.fichas.tienda, ...t.tienda.propia }];
 // Los montos en dólares dentro de un texto se marcan para que el interruptor de pesos los convierta
 const conUsd = (texto: string) => texto.split(/(US\$ \d+)/);
+// Las clientas hablan justo donde se decide (mucha gente entra directo a /precios): todos los comentarios,
+// empezando por el de Iara (Unik), que cuenta qué le cambió al negocio: "simplificó la llegada de nuevos clientes"
+const ORDEN_VOCES = ['Iara Robles', 'Agustín Marchetta', 'Camila Grondona', 'Macarena López'];
+const voces = proyectosEn(idioma).flatMap((x) => testimoniosDe(x))
+  .sort((a, b) => (ORDEN_VOCES.indexOf(a.nombre) + 1 || 99) - (ORDEN_VOCES.indexOf(b.nombre) + 1 || 99));
 const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup = slug ? capturas(slug).mockup : null; const titulo = proyectosEn(idiomaDe(Astro.currentLocale)).find((x) => x.slug === slug)?.titulo; return mockup && titulo ? { mockup, titulo } : null; };
 ---
 <Base titulo={metas.precios.titulo} descripcion={metas.precios.descripcion}>
@@ -136,12 +143,16 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
             {o.enlace && <a href={o.enlace.url} target="_blank" rel="noopener noreferrer" class="enlace-plan">{o.enlace.texto}</a>}
             <div class="fila-accion">
               <a href={`${contacto}?plan=tienda`} class="cta">{t.pedir}<span class="sr-only"> ({o.nombre})</span></a>
+              <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(rellenar(t.tienda.mensaje, { nombre: o.nombre }))}`} target="_blank" rel="noopener" class="enlace-wa">{t.final.whatsapp}</a>
               <p class="mantenimiento">{t.mantenimiento.linea.split('US$ {precio}').map((parte, k) => (k === 0 ? parte : <><span data-usd-texto={o.mantenimiento}>US$ {o.mantenimiento}</span>{parte}</>))}</p>
             </div>
           </div>
         </dialog>
       ))}
     </section>
+
+    <!-- Las clientas, pegadas a los planes: el mismo bloque de la home, con todos los comentarios -->
+    {voces.length > 0 && <div class="voces px-5 md:px-12"><Criticas testimonios={voces} /></div>}
 
     <!-- Todas incluyen: lo que trae cualquiera de las webs, en un paso de tono del papel -->
     <section class="creditos mt-24 md:mt-32" aria-labelledby="precios-creditos">
@@ -195,7 +206,10 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
       <div>
         <h2 id="precios-final" class="font-titulo text-[clamp(3rem,13vw,9rem)] leading-[0.9] tracking-[-0.01em]" data-revelar>{t.final.titulo}</h2>
         <p class="mt-6 max-w-[34ch] text-xl text-tinta/70 md:text-2xl" data-revelar="4">{t.final.texto}</p>
-        <a href={contacto} class="cta mt-10" data-revelar="6">{t.final.cta}</a>
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2" data-revelar="6">
+          <a href={contacto} class="cta">{t.final.cta}</a>
+          <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" class="enlace-wa">{t.final.whatsapp}</a>
+        </div>
       </div>
     </section>
   </main>
@@ -204,6 +218,8 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
 </Base>
 
 <style>
+  /* WhatsApp como los links de texto de la web: subrayado, al lado del botón */
+  .enlace-wa { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }
   /* ── La lista: una franja por nivel, separadas por un paso de tono (sin líneas ni sombras) ── */
   .lista { display: grid; margin-inline: -1.25rem; }
   @media (min-width: 768px) { .lista { margin-inline: -3rem; } }
@@ -279,6 +295,8 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
   .medida-precio { color: var(--color-tc-rosa); font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1; }
   .medida-cta { background: var(--color-papel); color: var(--color-tinta); }
 
+  .voces { margin-top: clamp(4rem, 10vw, 7rem); }
+
   /* ── Todas incluyen: un paso de tono del papel (el rosa queda para Más es más y Nosotros) ── */
   .creditos { background: color-mix(in oklab, var(--color-papel) 82%, #cfc8ba); color: var(--color-tinta); padding: 4.5rem 1.25rem; }
   .creditos h2 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 0.9; }
@@ -287,6 +305,7 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
   /* Si sobra uno solo en la última fila, va al medio */
   @media (min-width: 768px) { .credito:last-child:nth-child(3n + 1) { grid-column: 2; } }
   .credito dt { font-style: italic; font-size: 0.875rem; opacity: 0.75; }
+  .credito dd { text-wrap: balance; }
   .credito dd { margin-top: 0.25rem; font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.25; }
   .aviso { margin-top: 3rem; text-align: center; font-style: italic; }
 

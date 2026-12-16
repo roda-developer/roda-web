@@ -120,7 +120,7 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
         },
         {
           texto: 'We wanted access to our work and contact over WhatsApp to be direct and professional. Facu and Giuli gave us a flawless solution that made it easier for new clients to reach us.',
-          destacado: 'A flawless solution.',
+          destacado: 'It made it easier for new clients to reach us.',
           rol: 'Unik — Creative Director',
         },
       ],
@@ -236,7 +236,7 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
         },
         {
           texto: 'Queríamos que o acesso ao nosso trabalho e o contato por WhatsApp fossem diretos e profissionais. Facu e Giuli nos deram uma solução impecável, que facilitou a chegada de novos clientes.',
-          destacado: 'Uma solução impecável.',
+          destacado: 'Facilitou a chegada de novos clientes.',
           rol: 'Unik — Diretora Criativa',
         },
       ],

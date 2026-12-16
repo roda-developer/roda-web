@@ -1,7 +1,9 @@
 ---
 /**
- * El final: la pregunta grande en una sola línea y el botón. La obra ya se vio arriba (Trabajos), acá no se repite.
+ * El final: la pregunta grande en una sola línea, el botón (Hablemos) y, abajo,
+ * el link a WhatsApp, que es donde vive quien llega desde Instagram. La obra ya se vio arriba (Trabajos), acá no se repite.
  */
+import { WHATSAPP } from '../content/contacto';
 import { idiomaDe, ruta, textos } from '../i18n';
 const idioma = idiomaDe(Astro.currentLocale);
 const { inicio } = textos(idioma);
@@ -9,14 +11,20 @@ const { inicio } = textos(idioma);
 <section class="final" aria-labelledby="final-titulo">
   <div class="cierre">
     <h2 id="final-titulo" class="font-titulo" data-revelar>{inicio.final.titulo}</h2>
-    <a href={ruta(idioma, 'contacto')} class="cta" data-revelar="3">{inicio.final.cta}</a>
+    <div class="botones" data-revelar="3">
+      <a href={ruta(idioma, 'contacto')} class="cta">{inicio.final.cta}</a>
+      <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" class="enlace-wa">{inicio.final.whatsapp}</a>
+    </div>
   </div>
 </section>
 
 <style>
   .final { padding-top: clamp(6rem, 16svh, 11rem); }
-  /* La pregunta en una sola línea, a lo ancho, y el botón grande abajo */
+  /* La pregunta en una sola línea, a lo ancho, el botón grande y el link a WhatsApp abajo */
   .cierre { display: grid; gap: clamp(1.5rem, 4svh, 2.5rem); justify-items: center; text-align: center; padding: 0 1.25rem; }
   .cierre h2 { font-size: min(15.6vw, 15rem); line-height: 0.88; white-space: nowrap; }
-  .cierre .cta { min-height: 4rem; padding-inline: 2.5rem; font-size: 1.25rem; }
+  .botones { display: grid; justify-items: center; gap: 0.75rem; }
+  .botones .cta { min-height: 4rem; padding-inline: 2.5rem; font-size: 1.25rem; }
+  /* WhatsApp como los links de texto de la web: subrayado, debajo del botón */
+  .enlace-wa { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }
 </style>

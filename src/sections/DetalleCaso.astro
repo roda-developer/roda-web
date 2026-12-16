@@ -76,6 +76,8 @@ const frase = p.testimonios?.[0];
 
   {frase && (
     <section class="frase" data-revelar>
+      <!-- Lo que ganó el cliente, con sus palabras (nada inventado) -->
+      <h2 class="frase-rotulo">{t.secciones.resultado}</h2>
       <blockquote class="frase-cita font-titulo">“{frase.destacado ?? frase.texto}”</blockquote>
       <p>{frase.nombre}, {p.titulo}</p>
     </section>
@@ -110,7 +112,7 @@ const frase = p.testimonios?.[0];
 
   /* Los celulares: chicos y todos iguales */
   .celulares { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pieza); align-items: start; justify-items: center; padding-block: clamp(2rem, 6vw, 6rem); }
-  .celulares :global(.celular) { display: block; width: 100%; max-width: 14rem; height: auto; border: 5px solid var(--color-tinta); border-radius: 1.5rem; }
+  .celulares :global(.celular) { display: block; width: 100%; max-width: 14rem; height: auto; object-fit: cover; border: 5px solid var(--color-tinta); border-radius: 1.5rem; }
   .celulares :global(.solo-compu) { display: none; }
   @media (min-width: 768px) {
     .celulares { grid-template-columns: repeat(3, auto); justify-content: center; gap: clamp(2rem, 5vw, 5rem); }
@@ -146,6 +148,7 @@ const frase = p.testimonios?.[0];
   .frase { display: grid; gap: 1.25rem; }
   .frase-cita { margin: 0; max-width: 18ch; font-size: clamp(2.6rem, 6.5vw, 6rem); line-height: 0.95; }
   .frase p { font-size: 1.0625rem; }
+  .frase-rotulo { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; }
 </style>
 
 <script>
