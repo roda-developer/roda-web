@@ -11,7 +11,7 @@ export const loader: typeof ES.loader = {
 
 export const metas: typeof ES.metas = {
   inicio: { titulo: 'Roda — Estúdio web', descripcion: 'A Roda é Giuliana e Facundo, um estúdio de design e desenvolvimento web de Buenos Aires. Criamos e programamos cada site do zero.' },
-  precios: { titulo: 'Preços — Roda', descripcion: 'Landing US$ 400, Multipágina US$ 550, Loja US$ 750. Veja o que cada um inclui, sem letras miúdas.' },
+  precios: { titulo: 'Preços — Roda', descripcion: 'Landing US$ 400, Multipágina US$ 550, Loja a partir de US$ 650. Veja o que cada um inclui, sem letras miúdas.' },
   contacto: { titulo: 'Contato — Roda', descripcion: 'Conte o que você procura: uma landing, um site multipágina, uma loja online ou um sistema sob medida. Respondemos rapidinho.' },
   nosotros: { titulo: 'Sobre — Roda', descripcion: 'A Roda é Giuliana e Facundo: casal, sócios e desenvolvedores web de Buenos Aires.' },
   proyectos: { titulo: 'Projetos — Roda', descripcion: 'Sites que fizemos: MUDA, Emme Digital, Eber, Craft Studio, Fidalgo Select, Unik, The Magical Duo e Newave.' },
@@ -152,10 +152,11 @@ export const cierre: typeof ES.cierre = {
 
 export const planes: typeof ES.planes = {
   moneda: 'US$',
+  desde: 'A partir de',
   lista: [
     { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Uma página só. Ideal se você está começando ou lançando algo pontual.' },
     { id: 'multiseccion', nombre: 'Multipágina', precio: 550, incluye: 'Até 5 páginas. Ideal se você tem vários serviços ou trabalhos para mostrar.' },
-    { id: 'tienda', nombre: 'Loja', precio: 750, incluye: 'Carrinho, meio de pagamento e painel para seus produtos. Ideal se você vende produtos.' },
+    { id: 'tienda', nombre: 'Loja', precio: 850, desde: 650, incluye: 'Carrinho, meio de pagamento e painel para seus produtos. Do zero, ou na Shopify ou na Nuvemshop.' },
   ],
   todas: ['Design próprio', 'Ajustes sem limite sobre o combinado', 'No ar em 1 a 4 semanas', 'Manutenção opcional a partir de US$ 27/mês'],
   verTodo: 'Ver o que cada plano inclui',
@@ -169,11 +170,31 @@ export const planes: typeof ES.planes = {
       {
         nombre: 'Envios automáticos',
         detalle: 'O cliente calcula o frete pelo CEP e a etiqueta é gerada sozinha quando ele paga.',
-        nota: 'Para a Loja. Integra com os Correios ou a plataforma de envios do seu país (Correios/Melhor Envio, Correo Argentino, Andreani etc.). O frete de cada envio é pago pelo comprador ao finalizar a compra. A conta na plataforma de envios fica no seu nome e precisa de saldo para comprar as etiquetas.',
+        nota: 'Para a Loja do zero. Integra com os Correios ou a plataforma de envios do seu país (Correios/Melhor Envio, Correo Argentino, Andreani etc.). O frete de cada envio é pago pelo comprador ao finalizar a compra. A conta na plataforma de envios fica no seu nome e precisa de saldo para comprar as etiquetas.',
         precio: 270,
       },
     ],
   },
+  plataformas: [
+    {
+      id: 'shopify', nombre: 'Shopify', precio: 650,
+      ideal: 'Ideal se você quer vender também fora do Brasil e crescer com o tempo.',
+      clave: ['Design próprio, feito com código', 'Painel da Shopify para seus produtos'],
+      detalle: 'Sua loja na Shopify com um design feito para a sua marca, não um modelo pronto. A gente te ensina a usar o painel.',
+      aviso: 'Não inclui o plano da Shopify, que você paga à parte, no seu nome.',
+      enlace: { texto: 'Ver planos da Shopify', url: 'https://www.shopify.com/br/precos' },
+      mantenimiento: 40,
+    },
+    {
+      id: 'tiendanube', nombre: 'Nuvemshop', precio: 650,
+      ideal: 'Ideal se você vende no Brasil e quer pagar tudo em reais.',
+      clave: ['Design próprio, feito com código', 'Painel da Nuvemshop para seus produtos'],
+      detalle: 'Se você já vende na Nuvemshop, não precisa mudar: redesenhamos a sua loja e ficam seus produtos, clientes e pedidos.',
+      aviso: 'Não inclui o plano da Nuvemshop, que você paga à parte, no seu nome. Para o design próprio é preciso um plano com acesso ao código.',
+      enlace: { texto: 'Ver planos da Nuvemshop', url: 'https://www.nuvemshop.com.br/planos-e-precos' },
+      mantenimiento: 40,
+    },
+  ],
   aMedida: {
     rotulo: 'Sob medida',
     titulo: 'O seu não cabe em nenhum plano?',
@@ -209,6 +230,16 @@ export const preciosPagina: typeof ES.preciosPagina = {
     multiseccion: { ideal: 'Ideal se você tem vários serviços ou trabalhos para mostrar.', clave: ['Até 5 páginas', 'Página extra US$ 40'], mantenimiento: 34 },
     tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Meio de pagamento', 'Painel para cadastrar seus produtos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 48 },
   },
+  tienda: {
+    opciones: 'Três formas de fazer',
+    verMas: 'O que inclui',
+    cerrar: 'Fechar',
+    propia: {
+      id: 'propia', nombre: 'Do zero', precio: 850,
+      ideal: 'Ideal se você quer algo que as plataformas não fazem, sem pagar o plano de uma.',
+      aviso: 'Usa uma hospedagem paga no seu nome, normalmente entre US$ 5 e US$ 20 por mês conforme o tráfego.',
+    },
+  },
   mantenimiento: {
     linea: 'Manutenção opcional: US$ {precio}/mês',
   },
@@ -239,7 +270,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
   pedir: 'Quero este',
   ejemplo: 'Por exemplo, {titulo}',
   preguntas: [
-    { p: 'Tenho que pagar algo por mês?', r: ['Em geral, não. Você paga o seu site uma vez só. A hospedagem, na maioria dos casos, é grátis, e o domínio (suamarca.com) se renova uma vez por ano, no seu nome.', 'A exceção são as lojas com banco de dados e pagamentos online: usam uma hospedagem paga, no seu nome, que você paga direto ao provedor (normalmente entre US$ 5 e US$ 20 por mês, conforme o tráfego). Avisamos antes de começar.', 'Se você quiser que a gente continue atualizando o seu site, existe uma manutenção mensal totalmente opcional: Landing US$ 20, Multipágina US$ 25 e Loja US$ 35, com até 4 ajustes por mês. Sem fidelidade: cancela quando quiser.'] },
+    { p: 'Tenho que pagar algo por mês?', r: ['Em geral, não. Você paga o seu site uma vez só. A hospedagem, na maioria dos casos, é grátis, e o domínio (suamarca.com) se renova uma vez por ano, no seu nome.', 'A exceção são as lojas com banco de dados e pagamentos online: usam uma hospedagem paga, no seu nome, que você paga direto ao provedor (normalmente entre US$ 5 e US$ 20 por mês, conforme o tráfego). Avisamos antes de começar.', 'Se você escolher uma loja na Shopify ou na Nuvemshop, o plano da plataforma você paga direto a elas, no seu nome.', 'Se você quiser que a gente continue atualizando o seu site, existe uma manutenção mensal totalmente opcional: Landing US$ 27, Multipágina US$ 34 e Loja US$ 48, com até 4 ajustes por mês. Sem fidelidade: cancela quando quiser.'] },
     { p: 'Como é o pagamento?', r: ['Metade no início e a outra metade quando entregamos o site. Em dólares ou o equivalente em reais.'] },
     { p: 'E se eu não gostar de como ficou?', r: ['A gente muda. Não tem limite de rodadas de ajustes sobre o que combinamos: trabalhamos até ficar perfeito para você.', 'Se você quiser incluir algo novo (uma seção, uma página ou uma função que não estava prevista), a gente orça à parte antes de fazer.'] },
     { p: 'Preciso ter os textos e as fotos?', r: ['O ideal é que sim: ninguém conta a sua marca melhor do que você. Se não tiver, podemos usar imagens da internet e escrever os textos com inteligência artificial.', 'Numa Loja, as fotos dos produtos precisam ser suas: a fotografia não está incluída.'] },

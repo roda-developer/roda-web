@@ -11,7 +11,7 @@ export const loader: typeof ES.loader = {
 
 export const metas: typeof ES.metas = {
   inicio: { titulo: 'Roda — Web studio', descripcion: 'Roda is Giuliana and Facundo, a web design and development studio from Buenos Aires. We design and code every website from scratch.' },
-  precios: { titulo: 'Pricing — Roda', descripcion: 'Landing page US$ 400, Multi-page site US$ 550, Online store US$ 750. See what each one includes, no fine print.' },
+  precios: { titulo: 'Pricing — Roda', descripcion: 'Landing page US$ 400, Multi-page site US$ 550, Online store from US$ 650. See what each one includes, no fine print.' },
   contacto: { titulo: 'Contact — Roda', descripcion: 'Tell us what you need: a landing page, a multi-page site, an online store or a custom system. We’ll get back to you soon.' },
   nosotros: { titulo: 'About — Roda', descripcion: 'Roda is Giuliana and Facundo: partners in life and work, web developers from Buenos Aires.' },
   proyectos: { titulo: 'Work — Roda', descripcion: 'Websites we made: MUDA, Emme Digital, Eber, Craft Studio, Fidalgo Select, Unik, The Magical Duo and Newave.' },
@@ -152,10 +152,11 @@ export const cierre: typeof ES.cierre = {
 
 export const planes: typeof ES.planes = {
   moneda: 'US$',
+  desde: 'From',
   lista: [
     { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'A single page. Ideal if you’re starting out or launching something specific.' },
     { id: 'multiseccion', nombre: 'Multi-page', precio: 550, incluye: 'Up to 5 pages. Ideal if you have several services or projects to show.' },
-    { id: 'tienda', nombre: 'Store', precio: 750, incluye: 'Cart, payment gateway and a dashboard for your products. Ideal if you sell products.' },
+    { id: 'tienda', nombre: 'Store', precio: 850, desde: 650, incluye: 'Cart, payment gateway and a dashboard for your products. From scratch, or on Shopify or Tiendanube.' },
   ],
   todas: ['Original design', 'Unlimited changes within scope', 'Live in 1 to 4 weeks', 'Optional maintenance from US$ 27/month'],
   verTodo: 'See what each plan includes',
@@ -169,11 +170,31 @@ export const planes: typeof ES.planes = {
       {
         nombre: 'Automatic shipping',
         detalle: 'Customers calculate shipping with their postal code, and the label is created on its own when they pay.',
-        nota: 'For the Store. It connects with your country’s postal service or shipping platform (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Each shipment is paid by the buyer at checkout. The shipping platform account is in your name and needs credit to buy the labels.',
+        nota: 'For a Store from scratch. It connects with your country’s postal service or shipping platform (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Each shipment is paid by the buyer at checkout. The shipping platform account is in your name and needs credit to buy the labels.',
         precio: 270,
       },
     ],
   },
+  plataformas: [
+    {
+      id: 'shopify', nombre: 'Shopify', precio: 650,
+      ideal: 'Ideal if you want to sell internationally and grow over time.',
+      clave: ['Custom design, built with code', 'Shopify dashboard for your products'],
+      detalle: 'Your Shopify store with a design made for your brand, not a template. We teach you how to use the dashboard.',
+      aviso: 'Doesn’t include the Shopify plan, which you pay separately, in your name.',
+      enlace: { texto: 'See Shopify plans', url: 'https://www.shopify.com/pricing' },
+      mantenimiento: 40,
+    },
+    {
+      id: 'tiendanube', nombre: 'Tiendanube', precio: 650,
+      ideal: 'Ideal if you sell in Latin America and want to pay in local currency.',
+      clave: ['Custom design, built with code', 'Tiendanube dashboard for your products'],
+      detalle: 'If you already sell on Tiendanube, you don’t have to move: we redesign your store and keep your products, customers and orders.',
+      aviso: 'Doesn’t include the Tiendanube plan, which you pay separately, in your name. A custom design needs a plan with code access.',
+      enlace: { texto: 'See Tiendanube plans', url: 'https://www.tiendanube.com/planes-y-precios' },
+      mantenimiento: 40,
+    },
+  ],
   aMedida: {
     rotulo: 'Custom',
     titulo: 'Doesn’t fit any plan?',
@@ -209,6 +230,16 @@ export const preciosPagina: typeof ES.preciosPagina = {
     multiseccion: { ideal: 'Ideal if you have several services or projects to show.', clave: ['Up to 5 pages', 'Extra page US$ 40'], mantenimiento: 34 },
     tienda: { ideal: 'Ideal if you sell products.', clave: ['Cart', 'Payment gateway', 'Dashboard to manage your products'], detalle: 'In the dashboard you manage your products, prices, photos, sizes or colors and stock. We teach you how: we test it with sample products and you add the real ones.', mantenimiento: 48 },
   },
+  tienda: {
+    opciones: 'Three ways to build it',
+    verMas: 'What’s included',
+    cerrar: 'Close',
+    propia: {
+      id: 'propia', nombre: 'From scratch', precio: 850,
+      ideal: 'Ideal if you want something platforms can’t do, without paying for one.',
+      aviso: 'It uses paid hosting in your name, usually between US$ 5 and US$ 20 a month depending on traffic.',
+    },
+  },
   mantenimiento: {
     linea: 'Optional maintenance: US$ {precio}/month',
   },
@@ -239,7 +270,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
   pedir: 'I want this one',
   ejemplo: 'For example, {titulo}',
   preguntas: [
-    { p: 'Do I have to pay anything monthly?', r: ['Usually not. You pay for your website once. Hosting is free in most cases, and the domain (yourbrand.com) renews once a year, in your name.', 'The exception is stores with a database and online payments: they use paid hosting, in your name, that you pay the provider directly (usually between US$ 5 and US$ 20 a month, depending on traffic). We let you know before we start.', 'If you’d like us to keep updating your website, there’s a fully optional monthly maintenance: Landing US$ 20, Multi-page US$ 25 and Store US$ 35, with up to 4 changes a month. No commitment: cancel whenever you want.'] },
+    { p: 'Do I have to pay anything monthly?', r: ['Usually not. You pay for your website once. Hosting is free in most cases, and the domain (yourbrand.com) renews once a year, in your name.', 'The exception is stores with a database and online payments: they use paid hosting, in your name, that you pay the provider directly (usually between US$ 5 and US$ 20 a month, depending on traffic). We let you know before we start.', 'If you choose a store on Shopify or Tiendanube, you pay the platform’s plan yourself, in your name, directly to them.', 'If you’d like us to keep updating your website, there’s a fully optional monthly maintenance: Landing US$ 27, Multi-page US$ 34 and Store US$ 48, with up to 4 changes a month. No commitment: cancel whenever you want.'] },
     { p: 'How do I pay?', r: ['Half when we start and the other half when we deliver your website. In US dollars, by international transfer or the method we agree on.'] },
     { p: 'What if I don’t like how it looks?', r: ['We change it. There’s no limit on rounds of changes within what we agreed: we work until it’s perfect for you.', 'If you want to add something new (a section, a page or a feature that wasn’t planned), we quote it separately before doing it.'] },
     { p: 'Do I need to have the copy and photos?', r: ['Ideally, yes: nobody tells your brand’s story better than you. If you don’t have them, we can use images from the internet and write the copy with artificial intelligence.', 'For a Store, product photos need to be yours: photography isn’t included.'] },

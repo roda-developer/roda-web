@@ -20,7 +20,7 @@ const lista = planes.lista;
     {lista.map((p, i) => (
       <article class="nivel" data-revelar={String(4 + i * 2)}>
         <h3 class="font-titulo">{p.nombre}</h3>
-        <p class="precio">{planes.moneda} {p.precio}</p>
+        <p class="precio">{'desde' in p && p.desde ? `${planes.desde} ${planes.moneda} ${p.desde}` : `${planes.moneda} ${p.precio}`}</p>
         <p class="texto">{p.incluye}</p>
         <a href={`${ruta(idioma, 'precios')}#${p.id}`} class="enlace">{niveles.verDetalle}</a>
       </article>

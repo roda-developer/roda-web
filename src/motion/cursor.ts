@@ -21,6 +21,18 @@ export const iniciarCursor = () => {
   document.body.appendChild(cursor);
   document.documentElement.classList.add('con-cursor');
 
+  // Los modales (<dialog>) se abren en la capa superior del navegador, por encima de cualquier z-index.
+  // Para que el cursor no quede debajo, también va a esa capa como popover, y cada vez que se abre un
+  // modal se vuelve a subir: en la capa superior queda arriba el último que entró.
+  if ('showPopover' in cursor) {
+    cursor.popover = 'manual';
+    const subir = () => { try { if (cursor.matches(':popover-open')) cursor.hidePopover(); cursor.showPopover(); } catch {} };
+    subir();
+    new MutationObserver((cambios) => {
+      if (cambios.some((c) => (c.target as Element).matches?.('dialog[open]'))) subir();
+    }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+  }
+
   let x = -100, y = -100, cx = -100, cy = -100, cuadro = 0, visto = false, espera = 0;
   // Si el mouse no se mueve, el píxel se esconde (al lado de un texto parecía un punto)
   const moverse = () => { clearTimeout(espera); cursor.classList.remove('parado'); espera = window.setTimeout(() => cursor.classList.add('parado'), 900); };

@@ -261,13 +261,15 @@ html.scrolleando .tira, html.scrolleando .cartelera, html.scrolleando .etiquetas
 main:focus { outline: none; }
 
 /* ── El cursor de Roda (src/motion/cursor.ts): solo con mouse ─────────── */
-html.con-cursor, html.con-cursor * { cursor: none !important; }
+html.con-cursor, html.con-cursor *, html.con-cursor ::backdrop { cursor: none !important; }
 html.con-cursor :is(input:not([type="radio"]):not([type="checkbox"]), textarea, [contenteditable="true"]) { cursor: text !important; }
 .cursor-roda {
   position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
   /* En modo diferencia: blanco sobre papel se ve tinta, y sobre una foto oscura se ve claro */
   mix-blend-mode: difference; opacity: 0; transition: opacity 200ms ease;
 }
+/* Como popover (para quedar arriba de los modales): sin la caja, el fondo ni el centrado que trae el navegador */
+.cursor-roda[popover] { inset: 0 auto auto 0; margin: 0; padding: 0; border: 0; background: none; overflow: visible; width: 0; height: 0; color: inherit; }
 .cursor-roda.visible { opacity: 1; }
 .cursor-roda.escribiendo, .cursor-roda.escondido { opacity: 0; }
 .cursor-pixel, .cursor-anillo { position: absolute; display: block; transition: transform 220ms var(--ease-ui), opacity 160ms ease; }

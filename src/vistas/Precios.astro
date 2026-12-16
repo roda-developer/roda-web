@@ -15,6 +15,12 @@ const contacto = ruta(idioma, 'contacto');
 const { moneda, adicionales, aMedida } = planes;
 // Una web real de cada plan, para que se vea qué estás comprando
 const EJEMPLOS: Record<string, string> = { landing: 'eber', multiseccion: 'craft', tienda: 'newave', 'a-medida': 'fidalgo' };
+// La Tienda se puede hacer de tres formas: en Shopify, en Tiendanube o desde cero. Van de la más barata a la más cara
+// y cada una se explica en su modal (lo que trae, lo que no incluye y el link a los planes de la plataforma).
+type Opcion = { id: string; nombre: string; precio: number; ideal: string; clave: string[]; detalle?: string; aviso?: string; enlace?: { texto: string; url: string }; mantenimiento: number };
+const opcionesTienda: Opcion[] = [...planes.plataformas, { ...t.fichas.tienda, ...t.tienda.propia }];
+// Los montos en dólares dentro de un texto se marcan para que el interruptor de pesos los convierta
+const conUsd = (texto: string) => texto.split(/(US\$ \d+)/);
 const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup = slug ? capturas(slug).mockup : null; const titulo = proyectosEn(idiomaDe(Astro.currentLocale)).find((x) => x.slug === slug)?.titulo; return mockup && titulo ? { mockup, titulo } : null; };
 ---
 <Base titulo={metas.precios.titulo} descripcion={metas.precios.descripcion}>
@@ -47,6 +53,35 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
       <ul class="lista mt-10">
         {planes.lista.map((p) => {
           const ficha = t.fichas[p.id as keyof typeof t.fichas];
+          const desde = 'desde' in p && p.desde ? p.desde : p.precio;
+          if (p.id === 'tienda') return (
+            <li id={p.id} class="fila vt-plan" style={`--vt: plan-${p.id}`} data-revelar>
+              <div class="fila-cabeza">
+                <h3 class="fila-nombre font-titulo">{p.nombre}</h3>
+                {ejemploDe(p.id) && <figure class="ejemplo"><Image src={ejemploDe(p.id)!.mockup} alt="" widths={[320, 480]} sizes="11rem" quality={84} loading="lazy" /><figcaption>{rellenar(t.ejemplo, { titulo: ejemploDe(p.id)!.titulo })}</figcaption></figure>}
+              </div>
+              <div class="fila-info">
+                <p class="ideal">{ficha.ideal}</p>
+                <p class="opciones-titulo">{t.tienda.opciones}</p>
+                <ul class="opciones">
+                  {opcionesTienda.map((o) => (
+                    <li>
+                      <button type="button" class="opcion" data-abrir={`modal-${o.id}`} aria-haspopup="dialog">
+                        <span class="opcion-linea"><span class="opcion-nombre">{o.nombre}</span><span class="opcion-precio"><span data-usd-texto={o.precio}>{moneda} {o.precio}</span></span></span>
+                        <span class="opcion-ideal">{o.ideal}</span>
+                        <span class="opcion-mas">{t.tienda.verMas}<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="fila-precio">
+                <p class="desde">{planes.desde}</p>
+                <p data-precio-usd={desde}><span class="sr-only">{planes.desde} {rellenar(t.precio, { moneda, precio: desde })}</span><span class="precio-moneda" aria-hidden="true">{moneda}</span><span class="precio-num" aria-hidden="true">{desde}</span></p>
+                <p class="hoy" data-hoy={desde} hidden></p>
+              </div>
+            </li>
+          );
           return (
             <li id={p.id} class="fila vt-plan" style={`--vt: plan-${p.id}`} data-revelar>
               <div class="fila-cabeza">
@@ -85,6 +120,27 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
         </li>
       </ul>
 
+      <!-- Un modal por cada forma de hacer la Tienda: sale desde la opción que tocaste y vuelve a ella al cerrar -->
+      {opcionesTienda.map((o) => (
+        <dialog id={`modal-${o.id}`} class="modal" aria-labelledby={`modal-${o.id}-titulo`} data-lenis-prevent>
+          <div class="modal-caja">
+            <div class="modal-cabeza">
+              <h3 id={`modal-${o.id}-titulo`} class="modal-nombre font-titulo" tabindex="-1" autofocus>{o.nombre}</h3>
+              <button type="button" class="modal-cerrar" data-cerrar aria-label={t.tienda.cerrar}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></button>
+            </div>
+            <p class="modal-precio"><span data-usd-texto={o.precio}>{moneda} {o.precio}</span></p>
+            <p class="ideal">{o.ideal}</p>
+            <ul class="modal-claves">{o.clave.map((c) => <li>{conUsd(c).map((parte) => (/^US\$ \d+$/.test(parte) ? <span data-usd-texto={parte.slice(4)}>{parte}</span> : parte))}</li>)}</ul>
+            {o.detalle && <p class="detalle-plan">{o.detalle}</p>}
+            {o.aviso && <p class="aviso-plan">{conUsd(o.aviso).map((parte) => (/^US\$ \d+$/.test(parte) ? <span data-usd-texto={parte.slice(4)}>{parte}</span> : parte))}</p>}
+            {o.enlace && <a href={o.enlace.url} target="_blank" rel="noopener noreferrer" class="enlace-plan">{o.enlace.texto}</a>}
+            <div class="fila-accion">
+              <a href={`${contacto}?plan=tienda`} class="cta">{t.pedir}<span class="sr-only"> ({o.nombre})</span></a>
+              <p class="mantenimiento">{t.mantenimiento.linea.split('US$ {precio}').map((parte, k) => (k === 0 ? parte : <><span data-usd-texto={o.mantenimiento}>US$ {o.mantenimiento}</span>{parte}</>))}</p>
+            </div>
+          </div>
+        </dialog>
+      ))}
     </section>
 
     <!-- Todas incluyen: lo que trae cualquiera de las webs, en un paso de tono del papel -->
@@ -173,6 +229,47 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
   .ideal { font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.4; font-weight: 600; }
   .claves { font-size: 1.0625rem; line-height: 1.45; }
   .detalle-plan { font-size: 0.875rem; line-height: 1.45; color: color-mix(in oklab, var(--color-tinta) 75%, var(--color-papel)); }
+  /* ── Tienda: las tres formas de hacerla, como renglones que se tocan y abren su modal ── */
+  .desde { font-family: var(--font-texto); font-weight: 600; font-size: 0.875rem; line-height: 1; margin-bottom: 0.35rem; }
+  .opciones-titulo { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+  .opciones { display: grid; border-top: 1px solid color-mix(in oklab, var(--color-tinta) 22%, transparent); }
+  .opciones li { border-bottom: 1px solid color-mix(in oklab, var(--color-tinta) 22%, transparent); }
+  .opcion { display: grid; gap: 0.3rem; width: 100%; padding: 1rem 0; text-align: left; cursor: pointer; transition: transform 160ms var(--ease-ui); }
+  .opcion:active { transform: scale(0.98); }
+  .opcion:focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 4px; }
+  .opcion-linea { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .opcion-nombre { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; }
+  .opcion-precio { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .opcion-ideal { max-width: 46ch; line-height: 1.4; color: color-mix(in oklab, var(--color-tinta) 78%, var(--color-papel)); }
+  .opcion-mas { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .opcion-mas svg { transition: transform 200ms var(--ease-ui); }
+  @media (hover: hover) { .opcion:hover .opcion-mas svg { transform: rotate(90deg); } }
+
+  /* ── El modal: en celu sube desde abajo; en compu sale desde la opción tocada (el origen lo pone el script) ── */
+  .modal { margin: auto auto 0; width: 100%; max-width: 100%; max-height: 88svh; padding: 0; border: 0; background: var(--color-papel); color: var(--color-tinta); overflow: auto; overscroll-behavior: contain;
+    opacity: 0; transform: translateY(1.5rem); transition: opacity 200ms ease-out, transform 280ms var(--ease-ui); }
+  .modal.abierto { opacity: 1; transform: none; }
+  .modal.cerrando { transition-duration: 160ms, 180ms; transition-timing-function: ease-in, ease-in; }
+  .modal::backdrop { background: rgb(20 18 16 / 0.5); opacity: 0; transition: opacity 200ms ease-out; }
+  .modal.abierto::backdrop { opacity: 1; }
+  @media (min-width: 768px) {
+    .modal { margin: auto; max-width: 36rem; max-height: 85svh; transform: scale(0.96); transform-origin: var(--origen, 50% 50%); }
+    .modal.abierto { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .modal, .modal::backdrop { transition: none; transform: none; } }
+  :global(html:has(.modal[open])) { overflow: hidden; }
+  .modal-caja { display: grid; gap: 0.9rem; padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) { .modal-caja { padding: 2.25rem; } }
+  .modal-cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .modal-nombre { font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 0.9; outline: none; }
+  .modal-cerrar { flex-shrink: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid color-mix(in oklab, var(--color-tinta) 30%, transparent); border-radius: 999px; cursor: pointer; transition: transform 160ms var(--ease-ui); }
+  .modal-cerrar:active { transform: scale(0.94); }
+  .modal-cerrar:focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 3px; }
+  .modal-precio { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .modal-claves { display: grid; gap: 0.35rem; padding-left: 1.1rem; list-style: disc; font-size: 1.0625rem; line-height: 1.4; }
+  /* Lo que no incluye: chico, pero a la vista, con el link a los planes oficiales */
+  .aviso-plan { font-size: 0.875rem; line-height: 1.45; }
+  .enlace-plan { justify-self: start; display: inline-flex; min-height: 2.75rem; margin-block: -0.6rem; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .fila-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
   .mantenimiento { font-size: 0.875rem; line-height: 1.35; }
 
@@ -226,6 +323,40 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
   @media (prefers-reduced-motion: reduce) { .signo { transition: none; } }
 </style>
 <script>
+  // ── Modales de la Tienda ─────────────────────────────────────────────────────────
+  // Salen desde la opción tocada (en compu, el origen de la escala es ese renglón) y al cerrar vuelven:
+  // primero corre la animación de salida y recién después se cierra el diálogo (el foco vuelve solo a la opción).
+  // Esc y tocar afuera también cierran. Si se vuelve a abrir mientras se cierra, se cancela el cierre.
+  const SALIDA = 180;
+  const cierres = new WeakMap<HTMLDialogElement, number>();
+  const cerrarModal = (d: HTMLDialogElement) => {
+    if (!d.open || d.classList.contains('cerrando')) return;
+    d.classList.add('cerrando');
+    d.classList.remove('abierto');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cierres.set(d, window.setTimeout(() => { d.classList.remove('cerrando'); d.close(); }, quieto ? 0 : SALIDA));
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((boton) => {
+    const d = document.getElementById(boton.dataset.abrir ?? '') as HTMLDialogElement | null;
+    if (!d) return;
+    boton.addEventListener('click', () => {
+      window.clearTimeout(cierres.get(d));
+      d.classList.remove('cerrando');
+      if (!d.open) {
+        d.showModal();
+        // El origen: el centro de la opción tocada, medido desde la esquina del modal ya ubicado
+        const r = boton.getBoundingClientRect(), m = d.getBoundingClientRect();
+        d.style.setProperty('--origen', `${r.left + r.width / 2 - m.left}px ${r.top + r.height / 2 - m.top}px`);
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('abierto')));
+    });
+  });
+  document.querySelectorAll<HTMLDialogElement>('dialog.modal').forEach((d) => {
+    d.addEventListener('cancel', (e) => { e.preventDefault(); cerrarModal(d); });
+    d.addEventListener('click', (e) => { if (e.target === d) cerrarModal(d); });
+    d.querySelector('[data-cerrar]')?.addEventListener('click', () => cerrarModal(d));
+  });
+
   // ── Cuánto sale hoy en moneda local ─────────────────────────────────────────────
   // El precio real es en dólares y no cambia. Con el interruptor, la moneda local reemplaza a los dólares en toda la página
   // y el precio fijo en dólares queda chico debajo de cada plan y adicional.

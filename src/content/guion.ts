@@ -11,7 +11,7 @@ export const loader = {
 /** Títulos y descripciones de cada página (lo que ve Google y lo que aparece al compartir el link) */
 export const metas = {
   inicio: { titulo: 'Roda — Estudio web', descripcion: 'Roda es Giuliana y Facundo, un estudio de diseño y desarrollo web de Buenos Aires. Diseñamos y programamos cada web desde cero.' },
-  precios: { titulo: 'Precios — Roda', descripcion: 'Landing US$ 400, Multisección US$ 550, Tienda US$ 750. Mirá qué trae cada una, sin letra chica.' },
+  precios: { titulo: 'Precios — Roda', descripcion: 'Landing US$ 400, Multisección US$ 550, Tienda desde US$ 650. Mirá qué trae cada una, sin letra chica.' },
   contacto: { titulo: 'Contacto — Roda', descripcion: 'Contanos qué buscás: una landing, una web multisección, una tienda online o un sistema a medida. Te respondemos enseguida.' },
   nosotros: { titulo: 'Nosotros — Roda', descripcion: 'Roda es Giuliana y Facundo: pareja, socios y desarrolladores web de Buenos Aires.' },
   proyectos: { titulo: 'Proyectos — Roda', descripcion: 'Webs que hicimos: MUDA, Emme Digital, Eber, Craft Studio, Fidalgo Select, Unik, The Magical Duo y Newave.' },
@@ -164,11 +164,13 @@ export const cierre = {
 
 export const planes = {
   moneda: 'US$',
+  /** Para los planes con varias opciones (Tienda): «Desde US$ 550» */
+  desde: 'Desde',
   /** incluye: la línea corta de la home, alineada con la lista de /precios (que tienen el detalle completo) */
   lista: [
     { id: 'landing', nombre: 'Landing', precio: 400, incluye: 'Una sola página. Ideal si estás arrancando o lanzás algo puntual.' },
     { id: 'multiseccion', nombre: 'Multisección', precio: 550, incluye: 'Hasta 5 páginas. Ideal si tenés varios servicios o trabajos para mostrar.' },
-    { id: 'tienda', nombre: 'Tienda', precio: 750, incluye: 'Carrito, pasarela de pagos y panel para tus productos. Ideal si vendés productos.' },
+    { id: 'tienda', nombre: 'Tienda', precio: 850, desde: 650, incluye: 'Carrito, pasarela de pagos y panel para tus productos. Desde cero, o en Shopify o Tiendanube.' },
   ],
   todas: ['Diseño propio', 'Cambios sin límite sobre lo acordado', 'Online en 1 a 4 semanas', 'Mantenimiento opcional desde US$ 27/mes'],
   verTodo: 'Ver qué incluye cada plan',
@@ -182,11 +184,35 @@ export const planes = {
       {
         nombre: 'Envíos automáticos',
         detalle: 'El cliente calcula el envío con su código postal y la etiqueta se genera sola cuando paga.',
-        nota: 'Para Tienda. Se integra con el correo o la plataforma de envíos de tu país (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Cada envío lo paga el comprador al finalizar la compra. La cuenta en la plataforma de envíos va a tu nombre y necesita saldo para comprar las etiquetas.',
+        nota: 'Para Tienda desde cero. Se integra con el correo o la plataforma de envíos de tu país (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Cada envío lo paga el comprador al finalizar la compra. La cuenta en la plataforma de envíos va a tu nombre y necesita saldo para comprar las etiquetas.',
         precio: 270,
       },
     ],
   },
+  /**
+   * Tiendas sobre Shopify o Tiendanube: solo con diseño propio hecho con código, nunca una plantilla configurada.
+   * El plan de la plataforma lo paga el cliente aparte: no mostramos cifras porque cambian, solo el link a sus planes.
+   */
+  plataformas: [
+    {
+      id: 'shopify', nombre: 'Shopify', precio: 650,
+      ideal: 'Ideal si querés vender también fuera de Argentina y crecer con el tiempo.',
+      clave: ['Diseño propio, hecho con código', 'Panel de Shopify para tus productos'],
+      detalle: 'Tu tienda en Shopify con un diseño hecho para tu marca, no una plantilla. Te enseñamos a usar el panel.',
+      aviso: 'No incluye el plan de Shopify, que pagás aparte a tu nombre.',
+      enlace: { texto: 'Ver planes de Shopify', url: 'https://www.shopify.com/ar/precios' },
+      mantenimiento: 40,
+    },
+    {
+      id: 'tiendanube', nombre: 'Tiendanube', precio: 650,
+      ideal: 'Ideal si vendés en Argentina y querés pagar todo en pesos.',
+      clave: ['Diseño propio, hecho con código', 'Panel de Tiendanube para tus productos'],
+      detalle: 'Si ya vendés en Tiendanube, no te mudás: rediseñamos tu tienda y quedan tus productos, clientes y pedidos.',
+      aviso: 'No incluye el plan de Tiendanube, que pagás aparte a tu nombre. Para el diseño propio hace falta un plan con acceso al código.',
+      enlace: { texto: 'Ver planes de Tiendanube', url: 'https://www.tiendanube.com/planes-y-precios' },
+      mantenimiento: 40,
+    },
+  ],
   /** A medida: el primero de la lista de /precios, en tinta. Los ejemplos van en el texto (sin opciones para elegir). */
   aMedida: {
     rotulo: 'A medida',
@@ -228,6 +254,17 @@ export const preciosPagina = {
     multiseccion: { ideal: 'Ideal si tenés varios servicios o trabajos para mostrar.', clave: ['Hasta 5 páginas', 'Página extra US$ 40'], mantenimiento: 34 },
     tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Pasarela de pagos', 'Panel para cargar tus productos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 48 },
   },
+  /** Tienda: tres formas de hacerla (desde cero, Shopify o Tiendanube). Cada una se explica en un modal. */
+  tienda: {
+    opciones: 'Tres formas de hacerla',
+    verMas: 'Qué incluye',
+    cerrar: 'Cerrar',
+    propia: {
+      id: 'propia', nombre: 'Desde cero', precio: 850,
+      ideal: 'Ideal si querés algo que las plataformas no hacen, sin pagar el plan de una.',
+      aviso: 'Usa un hosting pago a tu nombre, normalmente entre US$ 5 y US$ 20 por mes según el tráfico.',
+    },
+  },
   /** El mantenimiento: opcional, por mes, con tope de cambios. PENDIENTE (Giuli/Facu): confirmar el tope de 4 cambios. */
   mantenimiento: {
     linea: 'Mantenimiento opcional: US$ {precio}/mes',
@@ -265,7 +302,7 @@ export const preciosPagina = {
   pedir: 'Quiero esta',
   ejemplo: 'Por ejemplo, {titulo}',
   preguntas: [
-    { p: '¿Tengo que pagar algo por mes?', r: ['En general, no. Pagás tu web una sola vez. El hosting, en la mayoría de los casos, es gratis, y el dominio (tumarca.com) se renueva una vez por año, a tu nombre.', 'La excepción son las tiendas con base de datos y pagos online: usan un hosting pago, a tu nombre, que le pagás directo al proveedor (normalmente entre US$ 5 y US$ 20 por mes, según el tráfico). Te lo avisamos antes de arrancar.', 'Si querés que sigamos actualizando tu web, hay un mantenimiento mensual totalmente opcional: Landing US$ 20, Multisección US$ 25 y Tienda US$ 35, con hasta 4 cambios por mes. Sin permanencia: lo das de baja cuando quieras.'] },
+    { p: '¿Tengo que pagar algo por mes?', r: ['En general, no. Pagás tu web una sola vez. El hosting, en la mayoría de los casos, es gratis, y el dominio (tumarca.com) se renueva una vez por año, a tu nombre.', 'La excepción son las tiendas con base de datos y pagos online: usan un hosting pago, a tu nombre, que le pagás directo al proveedor (normalmente entre US$ 5 y US$ 20 por mes, según el tráfico). Te lo avisamos antes de arrancar.', 'Si elegís una tienda en Shopify o Tiendanube, el plan de la plataforma lo pagás vos, a tu nombre, directo a ellos.', 'Si querés que sigamos actualizando tu web, hay un mantenimiento mensual totalmente opcional: Landing US$ 27, Multisección US$ 34 y Tienda US$ 48, con hasta 4 cambios por mes. Sin permanencia: lo das de baja cuando quieras.'] },
     { p: '¿Cómo se paga?', r: ['La mitad al arrancar y la otra mitad cuando te entregamos la web. En dólares o su equivalente en pesos.'] },
     { p: '¿Y si no me gusta cómo queda?', r: ['La cambiamos. No hay un límite de rondas de cambios sobre lo que acordamos: trabajamos hasta que quede perfecta para vos.', 'Si querés sumar algo nuevo (una sección, una página o una función que no estaba), te lo presupuestamos aparte antes de hacerlo.'] },
     { p: '¿Tengo que tener los textos y las fotos?', r: ['Lo ideal es que sí: nadie cuenta tu marca mejor que vos. Si no los tenés, podemos usar imágenes de internet y escribir los textos con inteligencia artificial.', 'En una Tienda, las fotos de los productos tienen que ser tuyas: la fotografía no está incluida.'] },
