@@ -10,6 +10,8 @@
   --color-tc-azul: #2b4bff;
   --color-tc-verde: #00c46a;
   --color-tc-rosa: #ff6fd8;
+  /* El papel un toque más hondo: separa una sección de sus vecinas (las filas impares de /precios, los comentarios) */
+  --color-papel-hondo: color-mix(in oklab, #f3f2ee 88%, #cfc8ba);
 
   /* Títulos: condensada de cartel, en mayúscula. El texto corrido sigue en Inter Tight */
   --font-titulo: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;

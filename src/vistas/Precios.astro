@@ -227,7 +227,7 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: baseline;
     padding: 2.25rem 1.25rem; scroll-margin-top: 6rem;
   }
-  .fila:nth-child(odd) { background: color-mix(in oklab, var(--color-papel) 88%, #cfc8ba); }
+  .fila:nth-child(odd) { background: var(--color-papel-hondo); }
   @media (min-width: 768px) { .fila { padding-inline: 3rem; } }
   .fila-nombre { font-size: clamp(2.6rem, 7vw, 5.5rem); line-height: 0.86; }
   .ejemplo { width: min(44vw, 11rem); margin: 1rem 0 0; }
@@ -295,7 +295,8 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
   .medida-precio { color: var(--color-tc-rosa); font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1; }
   .medida-cta { background: var(--color-papel); color: var(--color-tinta); }
 
-  .voces { margin-top: clamp(4rem, 10vw, 7rem); }
+  /* Los comentarios en papel hondo, de borde a borde, para separarlos de los planes y de lo que sigue */
+  .voces { margin-top: clamp(4rem, 10vw, 7rem); padding-block: clamp(4rem, 10svh, 6.5rem); background: var(--color-papel-hondo); }
 
   /* ── Todas incluyen: un paso de tono del papel (el rosa queda para Más es más y Nosotros) ── */
   .creditos { background: color-mix(in oklab, var(--color-papel) 82%, #cfc8ba); color: var(--color-tinta); padding: 4.5rem 1.25rem; }

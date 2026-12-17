@@ -160,6 +160,10 @@ const bordes = partes.map((parte) => ({ antes: /^\s/.test(parte), despues: /\s$/
     /* El bloque no toma toques (mientras no se ve taparía el botón del hero); sus partes sí, cuando aparecen */
     :global(.js) .estudio { position: absolute; z-index: 3; left: var(--margen); right: var(--margen); top: calc(13svh + 42svh + 1.5rem); padding: 0; pointer-events: none; }
     :global(.js) .estudio > * { pointer-events: auto; }
+    /* En celu el bloque va apoyado abajo (en pantallas bajas no entraba) y el video ocupa lo que queda arriba (lo mide el script) */
+    @media (max-width: 767px) {
+      :global(.js) .estudio { top: auto; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+    }
     @media (min-width: 768px) {
       :global(.js) .marco { left: var(--margen); right: var(--margen); top: 13svh; height: 54svh; }
       :global(.js) .estudio { top: auto; bottom: 6svh; }
@@ -246,6 +250,7 @@ const bordes = partes.map((parte) => ({ antes: /^\s/.test(parte), despues: /\s$/
     const leer = [...portal.querySelectorAll<HTMLElement>('[data-leer]')];
     const clavesEstudio = [...portal.querySelectorAll<HTMLElement>('.clave')];
     const partesEstudio = [...portal.querySelectorAll<HTMLElement>('.estudio > *')];
+    const bloqueEstudio = portal.querySelector<HTMLElement>('.estudio')!;
 
     // Posición dentro de la escena con offset (no lo cambian los transform, así se puede medir en cualquier momento)
     const posicion = (el: HTMLElement) => {
@@ -278,6 +283,12 @@ const bordes = partes.map((parte) => ({ antes: /^\s/.test(parte), despues: /\s$/
     let m = { x: 0, y: 0, s: 1, mx: 0, my: 0, radio: 0 };
     const medir = () => {
       acomodar();
+      // En celu: el video, entre su borde de arriba y el bloque de abajo (con aire), entre el 24 % y el 42 % de la pantalla
+      if (innerWidth < 768) {
+        const alto = escena.clientHeight;
+        const libre = bloqueEstudio.offsetTop - marco.offsetTop - 24;
+        marco.style.height = `${Math.round(Math.min(alto * 0.42, Math.max(alto * 0.24, libre)))}px`;
+      } else marco.style.height = '';
       const a = posicion(anillo);
       const borde = parseFloat(getComputedStyle(anillo).borderTopWidth);
       const hueco = anillo.offsetWidth - borde * 2 - 1;

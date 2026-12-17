@@ -25,6 +25,7 @@ const lista = planes.lista;
         <a href={`${ruta(idioma, 'precios')}#${p.id}`} class="enlace">{niveles.verDetalle}</a>
       </article>
     ))}
+    <a href={ruta(idioma, 'precios')} class="enlace enlace-celu">{niveles.verDetalle}</a>
     <article class="nivel medida" data-revelar="10">
       <h3 class="font-titulo">{aMedida.rotulo}</h3>
       <p class="precio">{aMedida.precio}</p>
@@ -69,4 +70,20 @@ const lista = planes.lista;
   .datos dt { font-size: 1.0625rem; font-weight: 600; }
   .datos dd { margin: 0.25rem 0 0; max-width: 32ch; line-height: 1.45; color: color-mix(in oklab, var(--color-tinta) 82%, var(--color-papel)); }
   .enlace { display: inline-flex; min-height: 2.75rem; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+  .enlace-celu { display: none; }
+  /* En celu, los planes como una lista de precios: nombre y precio en un renglón, sin el texto (está en /precios)
+     y un solo link al final; lo que vale para todas, de a dos */
+  @media (max-width: 639px) {
+    .fila { gap: 0; }
+    .nivel:not(.medida) { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 1rem; padding-block: 1.1rem; border-top: 1px solid color-mix(in oklab, var(--color-tinta) 15%, transparent); }
+    .nivel:not(.medida) h3 { font-size: 2.25rem; }
+    .nivel:not(.medida) .precio { font-size: 1.25rem; }
+    .nivel:not(.medida) .texto, .nivel:not(.medida) .enlace { display: none; }
+    .enlace-celu { display: inline-flex; justify-self: start; margin: 0.25rem 0 2rem; }
+    .medida { gap: 0.6rem; }
+    .medida h3 { font-size: 2.25rem; }
+    .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+    .datos dt { font-size: 0.9375rem; }
+    .datos dd { font-size: 0.875rem; }
+  }
 </style>

@@ -33,7 +33,7 @@ const testimonios = testimoniosEn(idiomaDe(Astro.currentLocale));
 </Base>
 
 <style>
-  /* Los mismos márgenes que el resto de las secciones de la home */
-  .testimonios { padding: clamp(6rem, 16svh, 11rem) 1.25rem 0; }
+  /* Los mismos márgenes que el resto de las secciones de la home, en papel hondo para separarla de sus vecinas */
+  .testimonios { margin-top: clamp(6rem, 16svh, 11rem); padding: clamp(4rem, 10svh, 6.5rem) 1.25rem; background: var(--color-papel-hondo); }
   @media (min-width: 768px) { .testimonios { padding-inline: clamp(1.5rem, 3.5vw, 3rem); } }
 </style>

@@ -90,22 +90,22 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
     <div id="menu-movil" class="menu-movil md:hidden" inert>
       <div class="space-y-6 pt-8">
         <div class="flex flex-col space-y-4">
-          <a href={ruta(idioma, 'proyectos')} aria-current={aqui('proyectos')} class="link-movil group inline-flex min-h-11 items-baseline gap-3 text-3xl font-titulo font-bold tracking-tight">
+          <a href={ruta(idioma, 'proyectos')} aria-current={aqui('proyectos')} style="--i: 0" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
             <span class="enlace-movil">{nav.proyectos}</span>
           </a>
-          <a href={ruta(idioma, 'nosotros')} aria-current={aqui('nosotros')} class="link-movil group inline-flex min-h-11 items-baseline gap-3 text-3xl font-titulo font-bold tracking-tight">
+          <a href={ruta(idioma, 'nosotros')} aria-current={aqui('nosotros')} style="--i: 1" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
             <span class="enlace-movil">{nav.nosotros}</span>
           </a>
-          <a href={ruta(idioma, 'precios')} aria-current={aqui('precios')} class="link-movil group inline-flex min-h-11 items-baseline gap-3 text-3xl font-titulo font-bold tracking-tight">
+          <a href={ruta(idioma, 'precios')} aria-current={aqui('precios')} style="--i: 2" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
             <span class="enlace-movil">{nav.precios}</span>
           </a>
-          <a href={ruta(idioma, 'contacto')} aria-current={aqui('contacto')} class="link-movil group inline-flex min-h-11 items-baseline gap-3 text-3xl font-titulo font-bold tracking-tight">
+          <a href={ruta(idioma, 'contacto')} aria-current={aqui('contacto')} style="--i: 3" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
             <span class="enlace-movil">({nav.atajo})</span>
           </a>
         </div>
       </div>
 
-      <div class="border-t border-tinta/10 pt-6 flex items-center justify-between mono text-tinta/70">
+      <div class="pie-movil border-t border-papel/15 pt-6 flex items-center justify-between mono text-papel/70">
         <span>{ui.estudio}</span>
         <span>{ui.desde}</span>
       </div>
@@ -146,14 +146,13 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   }
 
   /* Cuando el menú móvil está abierto, la barra superior se mimetiza con el fondo sólido del menú */
+  /* Con el menú abierto, la barra se vuelve transparente y clara: el círculo oscuro del menú se ve pasar por detrás */
   .nav.menu-abierto {
-    background-color: var(--color-papel) !important;
+    background-color: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow: none !important;
-  }
-  .nav.sobre-oscuro.menu-abierto {
-    background-color: var(--color-negro) !important;
+    color: var(--color-papel) !important;
   }
 
   /* Al bajar se esconde; al subir vuelve */
@@ -218,24 +217,38 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
     flex-direction: column;
     justify-content: space-between;
     padding: 6.5rem 1.5rem 2.5rem;
-    background-color: var(--color-papel);
-    color: var(--color-tinta);
-    opacity: 0;
+    background-color: var(--color-tinta);
+    color: var(--color-papel);
+    /* Se abre como la O de Roda: un círculo que nace en el botón (--mx, --my los pone el script) y cubre la pantalla.
+       Al cerrar, el círculo vuelve al botón más rápido */
+    --mx: calc(100% - 2.5rem);
+    --my: 2.5rem;
+    clip-path: circle(0px at var(--mx) var(--my));
     visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity 220ms var(--ease-ui), transform 220ms var(--ease-ui), visibility 220ms;
+    transition: clip-path 360ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 360ms;
     pointer-events: none;
     overscroll-behavior: contain;
   }
-  .menu-movil.sobre-oscuro {
-    background-color: var(--color-negro);
-    color: var(--color-papel);
-  }
+  .menu-movil.sobre-oscuro { background-color: var(--color-negro); }
+  .link-movil { font-size: clamp(3rem, 15vw, 4.25rem); line-height: 0.95; }
   .menu-movil.abierto {
-    opacity: 1;
+    clip-path: circle(150vmax at var(--mx) var(--my));
     visibility: visible;
-    transform: translateY(0);
+    transition: clip-path 600ms cubic-bezier(0.45, 0, 0.15, 1), visibility 0s;
     pointer-events: auto;
+  }
+  /* Los links suben uno por uno desde atrás de su renglón, mientras el círculo se abre; el pie llega al final */
+  .link-movil { overflow: clip; padding-block: 0.12em; margin-block: -0.12em; }
+  .enlace-movil { display: inline-block; transform: translateY(110%); transition: transform 200ms var(--ease-ui); }
+  .menu-movil.abierto .enlace-movil { transform: translateY(0); transition: transform 650ms var(--ease-cine) calc(260ms + var(--i) * 60ms); }
+  .pie-movil { opacity: 0; transition: opacity 150ms ease-out; }
+  .menu-movil.abierto .pie-movil { opacity: 1; transition: opacity 400ms ease-out 560ms; }
+  /* Sin movimiento: aparece y se va con un fundido, todo en su lugar */
+  @media (prefers-reduced-motion: reduce) {
+    .menu-movil, .menu-movil.abierto { clip-path: none; opacity: 0; transition: opacity 150ms ease-out, visibility 0s linear 150ms; }
+    .menu-movil.abierto { opacity: 1; transition: opacity 150ms ease-out, visibility 0s; }
+    .enlace-movil, .menu-movil.abierto .enlace-movil { transform: none; transition: none; }
+    .pie-movil, .menu-movil.abierto .pie-movil { opacity: 1; transition: none; }
   }
 
   /* Animación de entrada y toque de los links móviles */
@@ -362,6 +375,12 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   if (nav && botonHamburguesa && menuMovil) {
     const toggleMenu = (abrir?: boolean) => {
       const nuevoEstado = typeof abrir === 'boolean' ? abrir : !nav.classList.contains('menu-abierto');
+      // El círculo del menú nace en el centro del botón
+      if (nuevoEstado) {
+        const b = botonHamburguesa.getBoundingClientRect();
+        menuMovil.style.setProperty('--mx', `${b.left + b.width / 2}px`);
+        menuMovil.style.setProperty('--my', `${b.top + b.height / 2}px`);
+      }
       nav.classList.toggle('menu-abierto', nuevoEstado);
       menuMovil.classList.toggle('abierto', nuevoEstado);
       botonHamburguesa.setAttribute('aria-expanded', String(nuevoEstado));
