@@ -452,8 +452,14 @@ export const inicio = {
     verTrabajos: 'Ver trabajos',
   },
   estudio: {
-    titulo: 'Estudio',
-    texto: 'Somos Giuli y Facu. Diseñamos y programamos cada web desde cero, y si nos escribís, te contestamos nosotros.',
+    titulo: '¿Tenés un negocio o un emprendimiento?',
+    /** La respuesta (\n = salto de renglón en compu): cada {n} es una palabra que, al pasar el mouse o tocarla, muestra su nota abajo */
+    frase: 'Una web es mucho más que algo lindo.\nEs {0}, {1} y {2}.',
+    claves: [
+      { palabra: 'confianza', nota: 'Te toman en serio desde el primer clic.' },
+      { palabra: 'practicidad', nota: 'Encuentran todo sin tener que escribirte.' },
+      { palabra: 'personalidad', nota: 'Se ve como tu marca, no como cualquiera.' },
+    ],
     cta: 'Quiénes somos',
     foto: 'Giuliana y Facundo, abrazados y sonriendo, con un árbol detrás',
     /** Para lectores de pantalla: lo que pasa en el video del banner */

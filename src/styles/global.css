@@ -115,6 +115,18 @@ html.scrolleando .tira, html.scrolleando .cartelera, html.scrolleando .etiquetas
   from { opacity: 0; transform: translateY(24px); }
 }
 
+/* Los títulos con efecto (motion/titulos.ts): esperan ocultos hasta que les toca */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-titulo]:not(.t-listo) { opacity: 0; }
+}
+.t-pal { display: inline-block; white-space: nowrap; }
+.t-dentro, .t-letra { display: inline-block; }
+/* La máscara: la palabra se recorta en su renglón, con lugar para tildes y colas */
+.t-mascara .t-pal { overflow: clip; padding: 0.14em 0.04em 0.1em; margin: -0.14em -0.04em -0.1em; }
+/* Mientras se decodifica: la letra real ocupa su lugar invisible y encima va un signo en rosa */
+.t-cifrada { position: relative; color: transparent; }
+.t-cifrada::after { content: attr(data-signo); position: absolute; left: 0; top: 0; color: var(--color-tc-rosa); }
+
 .cta {
   display: inline-flex;
   align-items: center;
@@ -282,6 +294,8 @@ html.con-cursor :is(input:not([type="radio"]):not([type="checkbox"]), textarea, 
 .cursor-roda.sobre .cursor-anillo { opacity: 1; transform: scale(1); }
 .cursor-roda.apretado .cursor-pixel { transform: scale(0.7); }
 .cursor-roda.sobre.apretado .cursor-anillo { transform: scale(0.82); }
+.cursor-roda.sobre.chico .cursor-anillo { transform: scale(0.5); }
+.cursor-roda.sobre.chico.apretado .cursor-anillo { transform: scale(0.42); }
 @media (prefers-reduced-motion: reduce) { .cursor-pixel, .cursor-anillo { transition: opacity 120ms ease; } }
 
 /* Sin barra de scroll en toda la web (se sigue bajando con la rueda, el trackpad o el dedo) */

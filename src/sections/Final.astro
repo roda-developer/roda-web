@@ -10,7 +10,7 @@ const { inicio } = textos(idioma);
 ---
 <section class="final" aria-labelledby="final-titulo">
   <div class="cierre">
-    <h2 id="final-titulo" class="font-titulo" data-revelar>{inicio.final.titulo}</h2>
+    <h2 data-titulo="codigo" id="final-titulo" class="font-titulo">{inicio.final.titulo}</h2>
     <div class="botones" data-revelar="3">
       <a href={ruta(idioma, 'contacto')} class="cta">{inicio.final.cta}</a>
       <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener" class="enlace-wa">{inicio.final.whatsapp}</a>

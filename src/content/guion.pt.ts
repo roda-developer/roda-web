@@ -402,8 +402,13 @@ export const inicio: typeof ES.inicio = {
     verTrabajos: 'Ver trabalhos',
   },
   estudio: {
-    titulo: 'Estúdio',
-    texto: 'Somos Giuli e Facu. Criamos e programamos cada site do zero, e quando você escreve, somos nós que respondemos.',
+    titulo: 'Você tem um negócio ou um empreendimento?',
+    frase: 'Um site é muito mais do que algo bonito.\nÉ {0}, {1} e {2}.',
+    claves: [
+      { palabra: 'confiança', nota: 'Te levam a sério desde o primeiro clique.' },
+      { palabra: 'praticidade', nota: 'Encontram tudo sem precisar te escrever.' },
+      { palabra: 'personalidade', nota: 'Parece a sua marca, e não qualquer uma.' },
+    ],
     cta: 'Quem somos',
     foto: 'Giuliana e Facundo, abraçados e sorrindo, com uma árvore atrás',
     video: 'Uma pessoa feita de pixels trabalha na mesa, monta um site e termina escrevendo Roda',

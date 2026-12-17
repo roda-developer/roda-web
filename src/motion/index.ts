@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { F } from './timecode';
+import { iniciarTitulos } from './titulos';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,6 +49,7 @@ export function iniciarMotion() {
     gsap.ticker.add((t) => lenis?.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     revelarTodo();
+    iniciarTitulos();
     // Las fuentes y las islas cambian alturas: recalcular posiciones cuando todo asentó.
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh());

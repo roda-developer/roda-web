@@ -20,7 +20,7 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
       <p class="mono flex items-baseline gap-4">
         <Volver />
       </p>
-      <h1 class="mt-8 font-titulo [text-wrap:balance] text-[clamp(2.6rem,8vw,5.2rem)] leading-[0.92] tracking-[-0.01em]" data-revelar>
+      <h1 class="mt-8 font-titulo [text-wrap:balance] text-[clamp(2.6rem,8vw,5.2rem)] leading-[0.92] tracking-[-0.01em]" data-titulo="codigo">
         <span>{t.titulo[0]}</span> {t.titulo[1]}
       </h1>
       <p class="mt-5 max-w-[40ch] text-lg leading-snug text-tinta md:text-xl" data-revelar="4">{t.bajada}</p>
@@ -91,7 +91,7 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
 
     <!-- Qué pasa después: baja la ansiedad de mandar algo sin saber qué sigue -->
     <aside class="despues" aria-labelledby="despues-titulo" data-despues>
-      <h2 id="despues-titulo" class="font-titulo">{t.despues.titulo}</h2>
+      <h2 data-titulo="estirar" id="despues-titulo" class="font-titulo">{t.despues.titulo}</h2>
       <ol class="mt-5">
         {t.despues.pasos.map((paso) => (
           <li>{paso}</li>

@@ -1,6 +1,7 @@
 /**
  * El cursor de Roda: un píxel de tinta (el cuadradito del video) que sigue al mouse con un poco de inercia.
  * Sobre links y botones se convierte en la O del logo (un anillo); al apretar se achica un poco.
+ * Sobre una palabra que se toca dentro de un texto ([data-cursor="chico"]), el anillo es más chico.
  * En los campos de texto vuelve el cursor de siempre, para escribir.
  * Solo con mouse: en celulares y pantallas táctiles no existe. Sin movimiento, sigue al mouse sin demora.
  * Se mueve con transform (nada de top/left) y se dibuja en modo diferencia, así se ve sobre fotos claras y oscuras.
@@ -55,6 +56,8 @@ export const iniciarCursor = () => {
     // Donde la propia imagen dibuja la O (los retratos de Nosotros), el cursor se va para no duplicarla
     cursor.classList.toggle('escondido', !!el?.closest?.('[data-sin-cursor]'));
     cursor.classList.toggle('sobre', !sobreTexto && !!el?.closest?.(INTERACTIVO));
+    // Sobre palabras dentro de un texto, el anillo es más chico (el grande tapaba la palabra)
+    cursor.classList.toggle('chico', !!el?.closest?.('[data-cursor="chico"]'));
     if (!cuadro) cuadro = requestAnimationFrame(pintar);
   }, { passive: true });
   addEventListener('pointerdown', () => cursor.classList.add('apretado'), { passive: true });

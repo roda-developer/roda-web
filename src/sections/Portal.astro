@@ -10,6 +10,14 @@
 import { idiomaDe, ruta, textos } from '../i18n';
 const idioma = idiomaDe(Astro.currentLocale);
 const { inicio } = textos(idioma);
+// La respuesta, partida en texto y palabras que se tocan ({0}, {1}, {2})
+const partes = inicio.estudio.frase.split(/\{(\d)\}/);
+// Palabra por palabra: la pregunta sube y la respuesta se enciende con el scroll
+const palabrasPregunta = inicio.estudio.titulo.split(' ');
+// Cada tramo de la respuesta, en renglones (\n) y palabras: [renglón][palabra]
+const tramos = partes.map((parte) => parte.split('\n').map((renglon) => renglon.split(/\s+/).filter(Boolean)));
+// Los espacios de los bordes de cada tramo (antes y después de cada palabra que se toca)
+const bordes = partes.map((parte) => ({ antes: /^\s/.test(parte), despues: /\s$/.test(parte) }));
 ---
 <section class="portal" data-portal aria-labelledby="portal-titulo">
   <div class="escena">
@@ -39,8 +47,17 @@ const { inicio } = textos(idioma);
       <video class="marco-video" poster="/videos/roda-escritorio.jpg?v=7" muted loop playsinline preload="none" aria-label={inicio.estudio.video} data-video-estudio data-celu="/videos/roda-escritorio-celu.mp4?v=1" data-compu="/videos/roda-escritorio.mp4?v=7"></video>
     </div>
     <div class="estudio" id="estudio">
-      <h2 class="font-titulo">{inicio.estudio.titulo}</h2>
-      <p>{inicio.estudio.texto}</p>
+      <h2 class="font-titulo t-mascara" aria-label={inicio.estudio.titulo}>{palabrasPregunta.map((w, i) => [i ? ' ' : '', <span class="t-pal" aria-hidden="true"><span class="t-dentro" data-subir>{w}</span></span>])}</h2>
+      <div class="respuesta" data-respuesta>
+        <p>{partes.map((parte, i) => i % 2 === 0 ? [
+          bordes[i].antes ? ' ' : '',
+          tramos[i].map((renglon, j) => [j ? [' ', <br />] : '', renglon.map((w, k) => [k ? ' ' : '', <span data-leer>{w}</span>])]),
+          bordes[i].despues ? ' ' : '',
+        ] : (
+          <button type="button" class="clave" data-cursor="chico" data-leer data-clave={inicio.estudio.claves[Number(parte)].nota} aria-pressed="false">{inicio.estudio.claves[Number(parte)].palabra}</button>
+        ))}</p>
+        <p class="nota" aria-live="polite"><span data-nota></span></p>
+      </div>
       <a href={ruta(idioma, 'nosotros')} class="cta">{inicio.estudio.cta}</a>
     </div>
   </div>
@@ -94,11 +111,25 @@ const { inicio } = textos(idioma);
   @media (min-width: 768px) { .marco { margin-inline: 0; } }
   .marco-video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .estudio { display: grid; gap: 1.25rem; justify-items: start; padding-block: 2.5rem 4rem; }
-  .estudio h2 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; }
-  .estudio p { max-width: 38ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
+  .estudio h2 { max-width: 16ch; font-size: clamp(3.25rem, 5.2vw, 5rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .respuesta p { max-width: 46ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
   @media (min-width: 1024px) {
-    .estudio { grid-template-columns: auto 1fr auto; align-items: end; column-gap: clamp(2rem, 4vw, 4rem); }
+    .estudio { grid-template-columns: 1fr auto; align-items: end; column-gap: clamp(2rem, 4vw, 4rem); }
+    .estudio h2 { grid-column: 1 / -1; max-width: none; line-height: 1; }
   }
+
+  /* Las tres palabras: un subrayado punteado rosa (el del video) avisa que se pueden tocar; activas, el subrayado se llena */
+  .clave { position: relative; font: inherit; color: inherit; padding: 0; background: none; border: 0; cursor: pointer; }
+  /* El subrayado es una línea aparte: así se puede dibujar de izquierda a derecha al final del scroll (--trazo) */
+  .clave::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.1em; border-bottom: 0.12em dotted var(--color-tc-rosa); transform: scaleX(var(--trazo, 1)); transform-origin: left center; }
+  .clave:hover::after, .clave[aria-pressed='true']::after { border-bottom-style: solid; }
+  .clave:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+  /* La nota de cada palabra: una línea chica debajo, siempre en el mismo lugar (el lugar queda guardado, así nada salta) */
+  .respuesta .nota { min-height: 1.5em; margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-gris); }
+  @media (max-width: 767px) { .respuesta .nota { min-height: 3em; } .respuesta br { display: none; } }
+  .nota span { display: inline-block; transition: opacity 180ms var(--ease-ui), transform 220ms var(--ease-ui); }
+  .nota span.oculta { opacity: 0; transform: translateY(6px); }
+  @media (prefers-reduced-motion: reduce) { .nota span { transition: none; transform: none; } }
 
   /* Con movimiento: la escena queda fija mientras la O se abre */
   @media (prefers-reduced-motion: no-preference) {
@@ -166,6 +197,39 @@ const { inicio } = textos(idioma);
     setInterval(tic, 15000);
   }
 
+  // Las palabras de la respuesta: al pasar el mouse, al enfocarlas o al tocarlas, su nota aparece abajo
+  const respuesta = portal?.querySelector<HTMLElement>('[data-respuesta]');
+  if (respuesta) {
+    const nota = respuesta.querySelector<HTMLElement>('[data-nota]')!;
+    const claves = [...respuesta.querySelectorAll<HTMLButtonElement>('[data-clave]')];
+    let activa: HTMLButtonElement | null = null, espera = 0;
+    nota.classList.add('oculta');
+    const mostrar = (clave: HTMLButtonElement | null) => {
+      if (clave === activa) return;
+      activa = clave;
+      claves.forEach((c) => c.setAttribute('aria-pressed', String(c === clave)));
+      clearTimeout(espera);
+      if (!clave) { nota.classList.add('oculta'); return; }
+      // Si ya había otra, la cambia sin esperar; si estaba vacía, entra desde abajo
+      const vacia = nota.classList.contains('oculta');
+      nota.textContent = clave.dataset.clave!;
+      if (vacia) { nota.classList.add('oculta'); void nota.offsetWidth; }
+      nota.classList.remove('oculta');
+    };
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    claves.forEach((c) => {
+      if (mouse) {
+        c.addEventListener('pointerenter', () => mostrar(c));
+        c.addEventListener('pointerleave', () => { espera = window.setTimeout(() => mostrar(null), 120); });
+      }
+      // Con teclado (con el dedo, el foco llega junto con el toque y lo maneja el clic)
+      c.addEventListener('focus', () => { if (c.matches(':focus-visible')) mostrar(c); });
+      c.addEventListener('blur', () => mostrar(null));
+      // Con el dedo: tocarla la muestra, tocarla de nuevo la esconde
+      c.addEventListener('click', () => { if (!mouse) mostrar(activa === c ? null : c); });
+    });
+  }
+
   if (portal && movimientoPermitido()) {
     const escena = portal.querySelector<HTMLElement>('.escena')!;
     const palabra = portal.querySelector<HTMLElement>('.palabra')!;
@@ -178,6 +242,9 @@ const { inicio } = textos(idioma);
     const atajos = document.querySelectorAll<HTMLElement>('[data-atajo-nav]');
     const marco = portal.querySelector<HTMLElement>('.marco')!;
     const video = portal.querySelector<HTMLVideoElement>('[data-video-estudio]');
+    const subir = [...portal.querySelectorAll<HTMLElement>('[data-subir]')];
+    const leer = [...portal.querySelectorAll<HTMLElement>('[data-leer]')];
+    const clavesEstudio = [...portal.querySelectorAll<HTMLElement>('.clave')];
     const partesEstudio = [...portal.querySelectorAll<HTMLElement>('.estudio > *')];
 
     // Posición dentro de la escena con offset (no lo cambian los transform, así se puede medir en cualquier momento)
@@ -262,14 +329,25 @@ const { inicio } = textos(idioma);
       }
       marco.style.transform = `translate(${m.x * r}px, ${m.y * r}px) scale(${escala})`;
       marco.style.clipPath = `inset(${m.my * r}px ${m.mx * r}px ${m.my * r}px ${m.mx * r}px round ${m.radio * r}px)`;
-      const inicioEstudio = Math.max(0.56, pTope + 0.16);
+      // Abajo del banner: la pregunta sube palabra por palabra, la respuesta aparece apagada y se enciende
+      // palabra por palabra mientras bajás, y al final se dibujan los subrayados rosas
+      const ini = Math.max(0.56, pTope + 0.16);
+      const fin = 0.94;
       partesEstudio.forEach((el, i) => {
-        const e = frena(tramo(p, inicioEstudio + i * 0.04, 0.14));
+        // La pregunta no se mueve entera (suben sus palabras); la respuesta y el botón entran un poco después
+        const e = i === 0 ? (p > ini ? 1 : 0) : frena(tramo(p, ini + 0.06 + i * 0.03, 0.12));
         el.style.opacity = String(e);
-        el.style.transform = `translateY(${24 * (1 - e)}px)`;
+        el.style.transform = i === 0 ? '' : `translateY(${24 * (1 - e)}px)`;
         // Mientras no se ve, no se puede tocar ni tabular
         el.style.visibility = e <= 0 ? 'hidden' : '';
       });
+      subir.forEach((el, i) => { el.style.transform = `translateY(${115 * (1 - frena(tramo(p, ini + i * 0.022, 0.12)))}%)`; });
+      const desdeLeer = ini + 0.1, hastaLeer = fin - 0.1;
+      leer.forEach((el, i) => {
+        const a = desdeLeer + ((hastaLeer - desdeLeer) * i) / leer.length;
+        el.style.opacity = String(0.16 + 0.84 * tramo(p, a, 0.05));
+      });
+      clavesEstudio.forEach((c, i) => c.style.setProperty('--trazo', String(frena(tramo(p, fin - 0.08 + i * 0.03, 0.06)))));
     };
 
     // Con la O cerrada, los píxeles de adentro se corren apenas hacia el lado contrario del mouse (una ventana con fondo)

@@ -16,7 +16,7 @@ const webs = WEBS_PROBAR.flatMap((slug) => proyectos.filter((p) => p.slug === sl
 ---
 <section class="probar" aria-labelledby="probar-titulo" data-probar>
   <div class="izq">
-    <h2 id="probar-titulo" class="titulo font-titulo" data-revelar>{t.titulo}</h2>
+    <h2 data-titulo="desorden" id="probar-titulo" class="titulo font-titulo">{t.titulo}</h2>
     <p class="bajada" data-revelar="2">{t.bajada}</p>
     <div class="marcas" role="group" aria-label={t.elegir}>
       {webs.map((w, i) => (

@@ -23,7 +23,7 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
     <!-- La apertura, como la de la home: el texto arriba y la palabra de borde a borde, apoyada abajo -->
     <section class="apertura" aria-labelledby="sobre-titulo">
       <p class="bajada" data-revelar="2">{t.bajada}</p>
-      <h1 id="sobre-titulo" class="palabra font-titulo" data-revelar>{t.grande}</h1>
+      <h1 id="sobre-titulo" class="palabra font-titulo" data-titulo="o">{t.grande}</h1>
     </section>
 
     <!-- La foto se abre desde un círculo al bajar, como la O de la home. Cada nombre, del lado donde está en la foto -->
@@ -42,13 +42,13 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
     </section>
 
     <section class="bloque" aria-labelledby="proceso-titulo">
-      <h2 id="proceso-titulo" class="etiqueta font-titulo" data-revelar>{t.proceso}</h2>
+      <h2 id="proceso-titulo" class="etiqueta font-titulo" data-titulo="palabras">{t.proceso}</h2>
       <p class="parrafo" data-revelar="2">{inicio.niveles.proceso}</p>
     </section>
 
     <section class="hechas" aria-labelledby="hechas-titulo">
       <div class="bloque bloque-sin-aire">
-        <h2 id="hechas-titulo" class="etiqueta font-titulo" data-revelar>{t.hicimos.titulo}</h2>
+        <h2 id="hechas-titulo" class="etiqueta font-titulo" data-titulo="palabras">{t.hicimos.titulo}</h2>
         <p class="parrafo" data-revelar="2">{rellenar(t.hicimos.texto, { n: proyectos.length }).replace(/:$/, '.')}</p>
       </div>
       <ul class="hechas-fila">

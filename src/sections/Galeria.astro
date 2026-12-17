@@ -27,7 +27,7 @@ const lista = [...proyectosEn(idioma)].filter((p) => pixelDe(p.slug)).sort((a, b
 });
 ---
 <section id="trabajos" class="galeria" aria-labelledby="galeria-titulo" data-galeria>
-  <h2 id="galeria-titulo" class="titulo font-titulo" data-revelar>{inicio.trabajos.titulo}</h2>
+  <h2 id="galeria-titulo" class="titulo font-titulo" data-titulo="palabras">{inicio.trabajos.titulo}</h2>
   <div class="escenario" tabindex="0" aria-roledescription="carrusel" aria-label={inicio.trabajos.titulo}>
     <ul class="rack">
       {lista.map((p) => (

@@ -38,7 +38,7 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
       <p class="mono flex items-baseline gap-4">
         <Volver />
       </p>
-      <h1 class="mt-8 font-titulo [text-wrap:balance] text-[clamp(2.6rem,8vw,5.2rem)] leading-[0.92] tracking-[-0.01em]" data-revelar>
+      <h1 class="mt-8 font-titulo [text-wrap:balance] text-[clamp(2.6rem,8vw,5.2rem)] leading-[0.92] tracking-[-0.01em]" data-titulo="giro">
         <span>{t.titulo[0]}</span> {t.titulo[1]}
       </h1>
       <p class="mt-5 max-w-[34ch] text-lg leading-snug text-tinta/70 md:text-xl" data-revelar="4">{t.bajada}</p>
@@ -156,7 +156,7 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
 
     <!-- Todas incluyen: lo que trae cualquiera de las webs, en un paso de tono del papel -->
     <section class="creditos mt-24 md:mt-32" aria-labelledby="precios-creditos">
-      <h2 id="precios-creditos" class="font-titulo text-center">{t.creditos.titulo}</h2>
+      <h2 data-titulo="estirar" id="precios-creditos" class="font-titulo text-center">{t.creditos.titulo}</h2>
       <dl class="rollo">
         {t.creditos.lista.map(([rol, quien]) => (
           <div class="credito"><dt>{rol}</dt><dd>{quien}</dd></div>
@@ -204,7 +204,7 @@ const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup 
     <!-- El cierre: una pregunta y el botón -->
     <section class="mt-24 px-5 pb-16 md:mt-32 md:px-12" aria-labelledby="precios-final">
       <div>
-        <h2 id="precios-final" class="font-titulo text-[clamp(3rem,13vw,9rem)] leading-[0.9] tracking-[-0.01em]" data-revelar>{t.final.titulo}</h2>
+        <h2 data-titulo="codigo" id="precios-final" class="font-titulo text-[clamp(3rem,13vw,9rem)] leading-[0.9] tracking-[-0.01em]">{t.final.titulo}</h2>
         <p class="mt-6 max-w-[34ch] text-xl text-tinta/70 md:text-2xl" data-revelar="4">{t.final.texto}</p>
         <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2" data-revelar="6">
           <a href={contacto} class="cta">{t.final.cta}</a>

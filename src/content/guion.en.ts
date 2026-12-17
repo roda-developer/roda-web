@@ -403,8 +403,13 @@ export const inicio: typeof ES.inicio = {
     verTrabajos: 'See our work',
   },
   estudio: {
-    titulo: 'Studio',
-    texto: 'We’re Giuli and Facu. We design and code every website from scratch, and when you write to us, we’re the ones who answer.',
+    titulo: 'Do you have a business or a brand?',
+    frase: 'A website is much more than something pretty.\nIt’s {0}, {1} and {2}.',
+    claves: [
+      { palabra: 'trust', nota: 'People take you seriously from the first click.' },
+      { palabra: 'convenience', nota: 'They find everything without having to message you.' },
+      { palabra: 'personality', nota: 'It looks like your brand, not like anyone else.' },
+    ],
     cta: 'About us',
     foto: 'Giuliana and Facundo, hugging and smiling, with a tree behind them',
     video: 'A person made of pixels works at a desk, builds a website and ends up spelling Roda',
