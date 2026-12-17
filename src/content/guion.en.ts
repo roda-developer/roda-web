@@ -423,12 +423,6 @@ export const inicio: typeof ES.inicio = {
     abrir: 'Open the full website',
   },
   niveles: {
-    datos: [
-      { nombre: 'You talk to Giuli and Facu', texto: 'From the first message to launch, no middlemen.' },
-      { nombre: 'Unlimited changes', texto: 'Within what we agreed, until it looks the way you want.' },
-      { nombre: 'Half and half', texto: 'Half when we start and the rest when we deliver.' },
-      { nombre: 'Everything in your name', texto: 'The domain, the hosting and the website are yours.' },
-    ],
     titulo: 'What your website costs',
     proceso: 'We listen, show you how it will look before we build it, build it and publish it. Unlimited changes within what we agreed.',
     verDetalle: 'See what each one includes',

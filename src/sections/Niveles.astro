@@ -1,7 +1,7 @@
 ---
 /**
- * Cómo trabajamos y los planes de /precios, del más barato al más caro, con su precio a la vista.
- * Los planes como lista de precios (nombre y precio); A medida en tinta (a consulta), al lado en compu y abajo en celu.
+ * Cuánto sale: solo los planes y su precio, como una lista, y un único botón a /precios (ahí está qué trae cada uno).
+ * En compu, el título a la izquierda y la lista a la derecha; en celu, uno abajo del otro.
  */
 import { idiomaDe, ruta, textos } from '../i18n';
 const idioma = idiomaDe(Astro.currentLocale);
@@ -9,80 +9,38 @@ const { inicio, planes } = textos(idioma);
 const { niveles } = inicio;
 const { aMedida } = planes;
 // De la más barata a la más cara; A medida, al final
-const lista = planes.lista;
+const filas = [
+  ...planes.lista.map((p) => ({ nombre: p.nombre, precio: 'desde' in p && p.desde ? `${planes.desde} ${planes.moneda} ${p.desde}` : `${planes.moneda} ${p.precio}`, medida: false })),
+  { nombre: aMedida.rotulo, precio: aMedida.precio, medida: true },
+];
 ---
 <section class="niveles" aria-labelledby="niveles-titulo">
-  <div class="cabeza">
-    <h2 id="niveles-titulo" class="titulo font-titulo" data-titulo="giro">{niveles.titulo}</h2>
-    <p class="proceso" data-revelar="3">{niveles.proceso}</p>
+  <h2 id="niveles-titulo" class="titulo font-titulo" data-titulo="giro">{niveles.titulo}</h2>
+  <div class="lado">
+    <ul class="lista">
+      {filas.map((f, i) => (
+        <li class:list={['fila', { medida: f.medida }]} data-revelar={String(3 + i * 2)}>
+          <span class="nombre font-titulo">{f.nombre}</span>
+          <span class="precio">{f.precio}</span>
+        </li>
+      ))}
+    </ul>
+    <a href={ruta(idioma, 'precios')} class="cta" data-revelar="12">{niveles.verDetalle}</a>
   </div>
-  <div class="fila">
-    {lista.map((p, i) => (
-      <article class="nivel" data-revelar={String(4 + i * 2)}>
-        <h3 class="font-titulo">{p.nombre}</h3>
-        <p class="precio">{'desde' in p && p.desde ? `${planes.desde} ${planes.moneda} ${p.desde}` : `${planes.moneda} ${p.precio}`}</p>
-        <p class="texto">{p.incluye}</p>
-        <a href={`${ruta(idioma, 'precios')}#${p.id}`} class="enlace">{niveles.verDetalle}</a>
-      </article>
-    ))}
-    <a href={ruta(idioma, 'precios')} class="enlace enlace-unico">{niveles.verDetalle}</a>
-    <article class="nivel medida" data-revelar="10">
-      <h3 class="font-titulo">{aMedida.rotulo}</h3>
-      <p class="precio">{aMedida.precio}</p>
-      <p class="texto">{aMedida.corto}</p>
-      <a href={`${ruta(idioma, 'contacto')}?tipo=sistema`} class="cta">{inicio.final.cta}</a>
-    </article>
-  </div>
-  <dl class="datos">
-    {niveles.datos.map((d, i) => (
-      <div data-revelar={String(2 + i)}>
-        <dt>{d.nombre}</dt>
-        <dd>{d.texto}</dd>
-      </div>
-    ))}
-  </dl>
 </section>
 
 <style>
-  .niveles { padding: clamp(6rem, 16svh, 11rem) 1.25rem 0; }
+  .niveles { display: grid; gap: clamp(2rem, 5svh, 3rem); padding: clamp(6rem, 16svh, 11rem) 1.25rem 0; }
   @media (min-width: 768px) { .niveles { padding-inline: clamp(1.5rem, 3.5vw, 3rem); } }
-  .cabeza { display: grid; gap: 1.5rem; }
-  @media (min-width: 1024px) { .cabeza { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: clamp(2rem, 5vw, 5rem); } }
+  @media (min-width: 1024px) { .niveles { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; } }
   .titulo { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; }
-  .proceso { max-width: 44ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
-  /* Los planes como una lista de precios: nombre y precio en un renglón, sin el texto (está en /precios) y un solo link.
-     En compu, A medida va al lado, en su bloque */
-  .fila { display: grid; margin-top: clamp(3rem, 8svh, 5rem); }
-  @media (min-width: 900px) { .fila { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; } }
-  .nivel { display: grid; gap: 0.9rem; align-content: start; justify-items: start; }
-  .nivel:not(.medida) { grid-column: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 1rem; padding-block: 1.1rem; border-top: 1px solid color-mix(in oklab, var(--color-tinta) 15%, transparent); }
-  .nivel:not(.medida) .texto, .nivel:not(.medida) .enlace { display: none; }
-  .enlace-unico { grid-column: 1; justify-self: start; margin: 0.25rem 0 2rem; }
-  @media (min-width: 900px) { .medida { grid-column: 2; grid-row: 1 / span 4; } }
-  .nivel h3 { font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 0.9; }
-  .precio { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .texto { max-width: 32ch; font-size: 1.0625rem; line-height: 1.45; color: color-mix(in oklab, var(--color-tinta) 82%, var(--color-papel)); }
-  /* A medida: el bloque en tinta, con el precio en rosa */
-  .medida { background: var(--color-tinta); color: var(--color-papel); padding: clamp(1.5rem, 3vw, 2.5rem); margin-inline: -1.25rem; }
-  @media (min-width: 640px) { .medida { margin-inline: 0; } }
-  .medida .precio { color: var(--color-tc-rosa); }
-  .medida .texto { color: color-mix(in oklab, var(--color-papel) 86%, var(--color-tinta)); }
-  .medida .cta { background: var(--color-papel); color: var(--color-tinta); margin-top: 0.5rem; }
-  /* Lo que vale para todas: abajo de los planes, sin cajas */
-  .datos { display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 6svh, 4rem); }
-  @media (min-width: 640px) { .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
-  @media (min-width: 1100px) { .datos { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); } }
-  .datos dt { font-size: 1.0625rem; font-weight: 600; }
-  .datos dd { margin: 0.25rem 0 0; max-width: 32ch; line-height: 1.45; color: color-mix(in oklab, var(--color-tinta) 82%, var(--color-papel)); }
-  .enlace { display: inline-flex; min-height: 2.75rem; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
-  /* En celu, todo un poco más chico y lo que vale para todas, de a dos */
-  @media (max-width: 639px) {
-    .nivel:not(.medida) h3 { font-size: 2.25rem; }
-    .nivel:not(.medida) .precio { font-size: 1.25rem; }
-    .medida { gap: 0.6rem; }
-    .medida h3 { font-size: 2.25rem; }
-    .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
-    .datos dt { font-size: 0.9375rem; }
-    .datos dd { font-size: 0.875rem; }
-  }
+  .lado { display: grid; gap: 2rem; justify-items: start; }
+  .lista { width: 100%; }
+  /* Cada plan en un renglón: el nombre a la izquierda y el precio a la derecha */
+  .fila { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; border-top: 1px solid color-mix(in oklab, var(--color-tinta) 15%, transparent); }
+  .fila:last-child { border-bottom: 1px solid color-mix(in oklab, var(--color-tinta) 15%, transparent); }
+  .nombre { font-size: clamp(2.25rem, 4vw, 3.4rem); line-height: 0.9; }
+  .precio { font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* A medida: el precio («A consulta») en rosa, el único color de la lista */
+  .medida .precio { color: color-mix(in oklab, var(--color-tc-rosa) 70%, var(--color-tinta)); }
 </style>

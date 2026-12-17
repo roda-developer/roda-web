@@ -147,6 +147,8 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
 
   /* Cuando el menú móvil está abierto, la barra superior se mimetiza con el fondo sólido del menú */
   /* Con el menú abierto, la barra se vuelve transparente y clara: el círculo oscuro del menú se ve pasar por detrás */
+  /* Mientras el menú se cierra, la barra no desenfoca lo de atrás (recalcularlo en cada cuadro trababa el cierre) */
+  .nav.menu-cerrando { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   .nav.menu-abierto {
     background-color: transparent !important;
     backdrop-filter: none !important;
@@ -220,12 +222,14 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
     background-color: var(--color-tinta);
     color: var(--color-papel);
     /* Se abre como la O de Roda: un círculo que nace en el botón (--mx, --my los pone el script) y cubre la pantalla.
-       Al cerrar, el círculo vuelve al botón más rápido */
+       Se cierra con un fundido: achicar el círculo obligaba al celu a redibujar la página de atrás en cada cuadro
+       y, más abajo (videos, webs embebidas, fotos), se trababa. El círculo vuelve a su tamaño cero ya invisible */
     --mx: calc(100% - 2.5rem);
     --my: 2.5rem;
     clip-path: circle(0px at var(--mx) var(--my));
+    opacity: 0;
     visibility: hidden;
-    transition: clip-path 360ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 360ms;
+    transition: opacity 240ms ease-out, clip-path 0s linear 240ms, visibility 0s linear 240ms;
     pointer-events: none;
     overscroll-behavior: contain;
   }
@@ -233,8 +237,9 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   .link-movil { font-size: clamp(3rem, 15vw, 4.25rem); line-height: 0.95; }
   .menu-movil.abierto {
     clip-path: circle(150vmax at var(--mx) var(--my));
+    opacity: 1;
     visibility: visible;
-    transition: clip-path 600ms cubic-bezier(0.45, 0, 0.15, 1), visibility 0s;
+    transition: clip-path 600ms cubic-bezier(0.45, 0, 0.15, 1), opacity 0s, visibility 0s;
     pointer-events: auto;
   }
   /* Los links suben uno por uno desde atrás de su renglón, mientras el círculo se abre; el pie llega al final */
@@ -383,6 +388,7 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
         menuMovil.style.setProperty('--my', `${b.top + b.height / 2}px`);
       }
       nav.classList.toggle('menu-abierto', nuevoEstado);
+      nav.classList.toggle('menu-cerrando', !nuevoEstado);
       menuMovil.classList.toggle('abierto', nuevoEstado);
       botonHamburguesa.setAttribute('aria-expanded', String(nuevoEstado));
       botonHamburguesa.setAttribute('aria-label', (nuevoEstado ? botonHamburguesa.dataset.cerrar : botonHamburguesa.dataset.abrir) ?? '');
@@ -399,8 +405,8 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
         if (!nuevoEstado) menuMovil.inert = true;
         [...document.body.children].forEach((el) => { if (!el.contains(nav)) (el as HTMLElement).inert = nuevoEstado; });
         // Al cerrar, el scroll de la página vuelve recién ahora (también recalcula todo): mientras el círculo se cierra no hace falta
-        if (!nuevoEstado) { pausarScroll(false); document.body.style.removeProperty('overflow'); }
-      }, nuevoEstado ? 650 : 400);
+        if (!nuevoEstado) { pausarScroll(false); document.body.style.removeProperty('overflow'); nav.classList.remove('menu-cerrando'); }
+      }, nuevoEstado ? 650 : 300);
 
       // Bloquear scroll de fondo mientras el menú está abierto
       if (nuevoEstado) {

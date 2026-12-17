@@ -475,12 +475,6 @@ export const inicio = {
     abrir: 'Abrir la web entera',
   },
   niveles: {
-    datos: [
-      { nombre: 'Hablás con Giuli y Facu', texto: 'Del primer mensaje a la entrega, sin intermediarios.' },
-      { nombre: 'Cambios sin límite', texto: 'Sobre lo acordado, hasta que quede como la querés.' },
-      { nombre: 'Mitad y mitad', texto: 'La mitad al arrancar y la otra cuando te la entregamos.' },
-      { nombre: 'Todo a tu nombre', texto: 'El dominio, el hosting y la web son tuyos.' },
-    ],
     titulo: 'Cuánto sale tu web',
     proceso: 'Te escuchamos, te mostramos cómo va a quedar antes de hacerla, la hacemos y la publicamos. Cambios sin límite sobre lo acordado.',
     verDetalle: 'Ver qué incluye cada una',

@@ -422,12 +422,6 @@ export const inicio: typeof ES.inicio = {
     abrir: 'Abrir o site inteiro',
   },
   niveles: {
-    datos: [
-      { nombre: 'Você fala com Giuli e Facu', texto: 'Da primeira mensagem à entrega, sem intermediários.' },
-      { nombre: 'Ajustes sem limite', texto: 'Dentro do combinado, até ficar do jeito que você quer.' },
-      { nombre: 'Metade e metade', texto: 'Metade no começo e o resto na entrega.' },
-      { nombre: 'Tudo no seu nome', texto: 'O domínio, a hospedagem e o site são seus.' },
-    ],
     titulo: 'Quanto custa o seu site',
     proceso: 'Escutamos, mostramos como vai ficar antes de fazer, fazemos e publicamos. Alterações sem limite dentro do combinado.',
     verDetalle: 'Ver o que cada um inclui',
