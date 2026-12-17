@@ -373,6 +373,7 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   const menuMovil = document.getElementById('menu-movil');
 
   if (nav && botonHamburguesa && menuMovil) {
+    let esperaInert = 0;
     const toggleMenu = (abrir?: boolean) => {
       const nuevoEstado = typeof abrir === 'boolean' ? abrir : !nav.classList.contains('menu-abierto');
       // El círculo del menú nace en el centro del botón
@@ -385,19 +386,26 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
       menuMovil.classList.toggle('abierto', nuevoEstado);
       botonHamburguesa.setAttribute('aria-expanded', String(nuevoEstado));
       botonHamburguesa.setAttribute('aria-label', (nuevoEstado ? botonHamburguesa.dataset.cerrar : botonHamburguesa.dataset.abrir) ?? '');
-      // Con el menú abierto, el resto de la página no se puede tocar ni tabular; el foco entra al menú y, al cerrar, vuelve al botón
+      // Con el menú abierto, el resto de la página no se puede tocar ni tabular; el foco entra al menú y, al cerrar, vuelve al botón.
+      // Marcar o desmarcar toda la página como inert tarda (unos 200 ms en un celu lento) y trababa el círculo:
+      // se hace cuando la animación terminó. Mientras tanto la página de atrás está tapada (al abrir) o el menú ya no toma toques (al cerrar)
       const focoAdentro = menuMovil.contains(document.activeElement);
-      menuMovil.inert = !nuevoEstado;
-      [...document.body.children].forEach((el) => { if (!el.contains(nav)) (el as HTMLElement).inert = nuevoEstado; });
-      if (nuevoEstado) setTimeout(() => menuMovil.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true }), 30);
-      else if (focoAdentro) botonHamburguesa.focus({ preventScroll: true });
+      clearTimeout(esperaInert);
+      if (nuevoEstado) {
+        menuMovil.inert = false;
+        setTimeout(() => menuMovil.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true }), 30);
+      } else if (focoAdentro) botonHamburguesa.focus({ preventScroll: true });
+      esperaInert = window.setTimeout(() => {
+        if (!nuevoEstado) menuMovil.inert = true;
+        [...document.body.children].forEach((el) => { if (!el.contains(nav)) (el as HTMLElement).inert = nuevoEstado; });
+        // Al cerrar, el scroll de la página vuelve recién ahora (también recalcula todo): mientras el círculo se cierra no hace falta
+        if (!nuevoEstado) { pausarScroll(false); document.body.style.removeProperty('overflow'); }
+      }, nuevoEstado ? 650 : 400);
 
       // Bloquear scroll de fondo mientras el menú está abierto
-      pausarScroll(nuevoEstado);
       if (nuevoEstado) {
+        pausarScroll(true);
         document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.removeProperty('overflow');
       }
     };
 
@@ -418,11 +426,11 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
           if (target) {
             e.preventDefault();
             toggleMenu(false);
-            // Esperar que cierre el menú para que el cálculo de scroll sea 100% exacto
+            // Esperar que cierre el menú (y vuelva el scroll de la página, ver toggleMenu) para que el cálculo sea exacto
             setTimeout(() => {
               const y = target.getBoundingClientRect().top + window.scrollY - 15;
               window.scrollTo({ top: y, behavior: 'smooth' });
-            }, 60);
+            }, 450);
             return;
           }
         }
