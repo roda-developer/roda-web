@@ -76,8 +76,8 @@ const PROYECTOS_CODIGO: Proyecto[] = [
       {
         texto: 'Yo tenía la idea y ellos la recrearon a la perfección!! Me encantó chicos, un trabajo impecable',
         destacado: 'Yo tenía la idea y ellos la recrearon a la perfección!!',
-        nombre: 'Abril Wissinger Spinassi',
-        rol: 'Abril Wisspi',
+        nombre: 'Abril Wisspi',
+        rol: '',
       },
     ],
   },

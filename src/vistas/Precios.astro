@@ -23,11 +23,13 @@ type Opcion = { id: string; nombre: string; precio: number; ideal: string; clave
 const opcionesTienda: Opcion[] = [...planes.plataformas, { ...t.fichas.tienda, ...t.tienda.propia }];
 // Los montos en dólares dentro de un texto se marcan para que el interruptor de pesos los convierta
 const conUsd = (texto: string) => texto.split(/(US\$ \d+)/);
-// Las clientas hablan justo donde se decide (mucha gente entra directo a /precios): todos los comentarios,
-// empezando por el de Iara (Unik), que cuenta qué le cambió al negocio: "simplificó la llegada de nuevos clientes"
-const ORDEN_VOCES = ['Iara Robles', 'Agustín Marchetta', 'Camila Grondona', 'Macarena López'];
+// Las clientas hablan justo donde se decide (mucha gente entra directo a /precios): un comentario por marca, para que
+// el selector sea una línea corta de marcas y no una lista de nombres. Arranca Iara (Unik), que cuenta qué le cambió
+// al negocio: "simplificó la llegada de nuevos clientes". Camila (la otra de Unik) es la que se ve en la home.
+const ORDEN_VOCES = ['Iara Robles', 'Agustín Marchetta', 'Macarena López', 'Abril Wisspi'];
 const voces = proyectosEn(idioma).flatMap((x) => testimoniosDe(x))
-  .sort((a, b) => (ORDEN_VOCES.indexOf(a.nombre) + 1 || 99) - (ORDEN_VOCES.indexOf(b.nombre) + 1 || 99));
+  .sort((a, b) => (ORDEN_VOCES.indexOf(a.nombre) + 1 || 99) - (ORDEN_VOCES.indexOf(b.nombre) + 1 || 99))
+  .filter((t, i, todas) => todas.findIndex((o) => o.slug === t.slug) === i);
 const ejemploDe = (plan: string) => { const slug = EJEMPLOS[plan]; const mockup = slug ? capturas(slug).mockup : null; const titulo = proyectosEn(idiomaDe(Astro.currentLocale)).find((x) => x.slug === slug)?.titulo; return mockup && titulo ? { mockup, titulo } : null; };
 ---
 <Base titulo={metas.precios.titulo} descripcion={metas.precios.descripcion}>

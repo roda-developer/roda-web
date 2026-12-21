@@ -23,7 +23,7 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
         {
           texto: 'I had the idea and they recreated it perfectly!! I loved it, guys, flawless work',
           destacado: 'I had the idea and they recreated it perfectly!!',
-          rol: 'Abril Wisspi',
+          rol: '',
         },
       ],
     },
@@ -146,7 +146,7 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
         {
           texto: 'Eu tinha a ideia e eles a recriaram com perfeição!! Adorei, pessoal, um trabalho impecável',
           destacado: 'Eu tinha a ideia e eles a recriaram com perfeição!!',
-          rol: 'Abril Wisspi',
+          rol: '',
         },
       ],
     },

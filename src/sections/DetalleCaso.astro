@@ -79,7 +79,7 @@ const frase = p.testimonios?.[0];
       <!-- Lo que ganó el cliente, con sus palabras (nada inventado) -->
       <h2 class="frase-rotulo">{t.secciones.resultado}</h2>
       <blockquote class="frase-cita font-titulo">“{frase.destacado ?? frase.texto}”</blockquote>
-      <p>{frase.nombre}, {p.titulo}</p>
+      <p>{frase.nombre === p.titulo ? frase.nombre : `${frase.nombre}, ${p.titulo}`}</p>
     </section>
   )}
 </div>
