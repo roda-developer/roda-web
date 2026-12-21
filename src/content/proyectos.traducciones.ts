@@ -19,6 +19,13 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
       desafio: 'She has posters, books, records, card games, stationery and photos, and needed to show them in order without her work losing strength.',
       solucion: ['A portfolio in pink and crimson, with her halftone portrait, her work grouped into seven categories and a page for each one.'],
       destacados: ['Seven categories, each with its own page', 'Her printed pieces, on paper, right on the home page', 'Halftone portrait and grain texture'],
+      testimonios: [
+        {
+          texto: 'I had the idea and they recreated it perfectly!! I loved it, guys, flawless work',
+          destacado: 'I had the idea and they recreated it perfectly!!',
+          rol: 'Abril Wisspi',
+        },
+      ],
     },
     newave: {
       logline: 'Energy. Strength. Results.',
@@ -135,6 +142,13 @@ export const TRADUCCIONES: Record<'en' | 'pt', Record<string, TextosProyecto>> =
       desafio: 'Tem cartazes, livros, discos, cartas, papelaria e fotos, e precisava mostrá-los organizados sem que o trabalho perdesse força.',
       solucion: ['Um portfólio em rosa e carmim, com seu retrato em retícula, os trabalhos agrupados em sete categorias e uma página para cada uma.'],
       destacados: ['Sete categorias, cada uma com sua própria página', 'As peças impressas, em papel, logo na capa', 'Retrato em retícula e textura de grão'],
+      testimonios: [
+        {
+          texto: 'Eu tinha a ideia e eles a recriaram com perfeição!! Adorei, pessoal, um trabalho impecável',
+          destacado: 'Eu tinha a ideia e eles a recriaram com perfeição!!',
+          rol: 'Abril Wisspi',
+        },
+      ],
     },
     newave: {
       logline: 'Energia. Força. Resultados.',

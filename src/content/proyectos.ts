@@ -72,6 +72,14 @@ const PROYECTOS_CODIGO: Proyecto[] = [
     desafio: 'Tiene afiches, libros, discos, cartas, papelería y fotos, y necesitaba mostrarlos ordenados sin que su trabajo perdiera fuerza.',
     solucion: ['Un portfolio en rosa y carmesí, con su retrato en trama de puntos, sus trabajos agrupados en siete categorías y una página para cada una.'],
     destacados: ['Siete categorías, cada una con su propia página', 'Las piezas impresas, en papel, sobre la portada', 'Retrato en trama de puntos y textura de grano'],
+    testimonios: [
+      {
+        texto: 'Yo tenía la idea y ellos la recrearon a la perfección!! Me encantó chicos, un trabajo impecable',
+        destacado: 'Yo tenía la idea y ellos la recrearon a la perfección!!',
+        nombre: 'Abril Wissinger Spinassi',
+        rol: 'Abril Wisspi',
+      },
+    ],
   },
   {
     slug: 'newave',
