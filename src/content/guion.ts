@@ -59,6 +59,14 @@ export const nav = {
   atajo: 'Hablemos',
 };
 
+/** El menú «Servicios» (solo en español): reemplaza a Precios y separa las webs de marca y redes. */
+export const navServicios = {
+  titulo: 'Servicios',
+  webs: { nombre: 'Webs y sistemas', detalle: 'Landing, multisección, tienda y a medida' },
+  marca: { nombre: 'Marca y redes', detalle: 'Logo, Instagram y publicaciones' },
+  combos: { nombre: 'Combos', detalle: 'Armá el tuyo con web y marca' },
+};
+
 export const proyectosPagina = {
   titulo: 'Proyectos seleccionados',
   /** La palabra gigante del encabezado de /proyectos */
@@ -183,12 +191,6 @@ export const planes = {
       { nombre: 'Panel propio', detalle: 'Subís tus proyectos, productos y novedades sin depender de nadie', nota: 'Para Landing y Multisección. En Tienda ya viene incluido.', precio: 200 },
       { nombre: 'Turnos y reservas', detalle: 'Te reservan solos, a cualquier hora', precio: 135 },
       { nombre: 'Otro idioma', detalle: 'Tu web también en inglés, o el que necesites', nota: 'Precio por cada idioma. Incluye los textos de la web; los productos de una Tienda se traducen aparte.', precio: 110 },
-      {
-        nombre: 'Envíos automáticos',
-        detalle: 'El cliente calcula el envío con su código postal y la etiqueta se genera sola cuando paga.',
-        nota: 'Para Tienda desde cero. Se integra con el correo o la plataforma de envíos de tu país (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Cada envío lo paga el comprador al finalizar la compra. La cuenta en la plataforma de envíos va a tu nombre y necesita saldo para comprar las etiquetas.',
-        precio: 270,
-      },
     ],
   },
   /**
@@ -199,7 +201,7 @@ export const planes = {
     {
       id: 'shopify', nombre: 'Shopify', precio: 650,
       ideal: 'Ideal si querés vender también fuera de Argentina y crecer con el tiempo.',
-      clave: ['Diseño propio, hecho con código', 'Panel de Shopify para tus productos'],
+      clave: ['Diseño propio, hecho con código', 'Panel de Shopify para tus productos', 'Envíos configurados'],
       detalle: 'Tu tienda en Shopify con un diseño hecho para tu marca, no una plantilla. Te enseñamos a usar el panel.',
       aviso: 'No incluye el plan de Shopify, que pagás aparte a tu nombre.',
       enlace: { texto: 'Ver planes de Shopify', url: 'https://www.shopify.com/ar/precios' },
@@ -208,7 +210,7 @@ export const planes = {
     {
       id: 'tiendanube', nombre: 'Tiendanube', precio: 650,
       ideal: 'Ideal si vendés en Argentina y querés pagar todo en pesos.',
-      clave: ['Diseño propio, hecho con código', 'Panel de Tiendanube para tus productos'],
+      clave: ['Diseño propio, hecho con código', 'Panel de Tiendanube para tus productos', 'Envíos configurados'],
       detalle: 'Si ya vendés en Tiendanube, no te mudás: rediseñamos tu tienda y quedan tus productos, clientes y pedidos.',
       aviso: 'No incluye el plan de Tiendanube, que pagás aparte a tu nombre. Para el diseño propio hace falta un plan con acceso al código.',
       enlace: { texto: 'Ver planes de Tiendanube', url: 'https://www.tiendanube.com/planes-y-precios' },
@@ -254,7 +256,7 @@ export const preciosPagina = {
   fichas: {
     landing: { ideal: 'Ideal si estás arrancando o lanzás algo puntual.', clave: ['1 página que se recorre bajando'], mantenimiento: 27 },
     multiseccion: { ideal: 'Ideal si tenés varios servicios o trabajos para mostrar.', clave: ['Hasta 5 páginas con menú', 'Página extra US$ 40'], mantenimiento: 34 },
-    tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Cobro online', 'Panel para cargar tus productos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 48 },
+    tienda: { ideal: 'Ideal si vendés productos.', clave: ['Carrito', 'Cobro online', 'Panel para cargar tus productos', 'Envíos automáticos'], detalle: 'En el panel cargás tus productos, precios, fotos, talles o colores y stock. Te enseñamos a usarlo: nosotros la probamos con productos de ejemplo y los reales los cargás vos.', mantenimiento: 48 },
   },
   /** Tienda: tres formas de hacerla (desde cero, Shopify o Tiendanube). Cada una se explica en un modal. */
   tienda: {
@@ -311,6 +313,7 @@ export const preciosPagina = {
     { p: '¿Y si no me gusta cómo queda?', r: ['La cambiamos. No hay un límite de rondas de cambios sobre lo que acordamos: trabajamos hasta que quede perfecta para vos.', 'Si querés sumar algo nuevo (una sección, una página o una función que no estaba), te lo presupuestamos aparte antes de hacerlo.'] },
     { p: '¿Tengo que tener los textos y las fotos?', r: ['Lo ideal es que sí: nadie cuenta tu marca mejor que vos. Si no los tenés, podemos usar imágenes de internet y escribir los textos con inteligencia artificial.', 'En una Tienda, las fotos de los productos tienen que ser tuyas: la fotografía no está incluida.'] },
     { p: '¿La pasarela de pagos cobra algo?', r: ['Sí, una comisión por cada venta, que no es nuestra: según el país y el medio de pago, suele estar entre el 3% y el 7%. La cuenta (Mercado Pago, Stripe, PagSeguro u otra) la abrís vos, a tu nombre, y la plata de cada venta te llega directo.'] },
+    { p: '¿Cómo funcionan los envíos?', r: ['Están incluidos en la Tienda. Tu cliente calcula el envío con su código postal, lo paga al terminar la compra y la etiqueta se genera sola.', 'Se conecta con el correo o la plataforma de envíos de tu país (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). La cuenta va a tu nombre y necesita saldo para comprar las etiquetas.'] },
     {
       p: '¿Voy a aparecer primero en Google?',
       r: [
@@ -330,6 +333,79 @@ export const preciosPagina = {
 };
 
 /**
+ * La página /marca-y-redes (solo en español): lo que hace Abru. Va aparte de las webs para no mezclar los trabajos.
+ * Cada servicio arranca con la pregunta del cliente, que es lo que reconoce; el nombre del servicio viene después.
+ */
+export const marcaPagina = {
+  meta: { titulo: 'Marca y redes — Roda', descripcion: 'Te hacemos el logo, te arreglamos el Instagram y te armamos las publicaciones. Desde US$ 170.' },
+  titulo: ['Marca', 'y redes'],
+  bajada: 'Te hacemos el logo, te arreglamos el Instagram y, si querés, también te armamos las publicaciones.',
+  servicios: 'Servicios de marca y redes',
+  incluye: 'Qué incluye {nombre}',
+  lista: [
+    { id: 'identidad', pregunta: '¿Estás creando tu marca?', nombre: 'Identidad', precio: 290, periodo: '', incluye: ['Logo e isotipo', 'Los colores y las letras de tu marca', 'Un manual corto para que sepas cómo usar todo', 'Foto de perfil y 5 portadas de destacadas', 'Tu perfil de Instagram listo para arrancar'], nota: '' },
+    { id: 'perfil', pregunta: '¿Tenés marca pero no se nota?', nombre: 'Perfil', precio: 170, periodo: '', incluye: ['Tu perfil ordenado y con la imagen de tu marca', '10 portadas de destacadas', '5 plantillas que podés editar y publicar vos', 'Consejos para que lo que subas se vea bien'], nota: '' },
+    { id: 'contenido', pregunta: '¿Querés que tu marca crezca?', nombre: 'Contenido', precio: 290, periodo: 'por mes, mínimo 3 meses', incluye: ['Un plan de qué publicar y qué día', '4 carruseles y 4 reels por mes', 'Los textos de cada publicación'], nota: 'Si querés hacer anuncios, los presupuestamos aparte.' },
+  ],
+  pedir: 'Quiero este',
+  /** Cómo llega el mensaje, en el formulario */
+  mensaje: 'Hola, quiero saber más sobre {nombre}.',
+  aMedida: { pregunta: '¿No sabés por dónde empezar?', nombre: 'A medida', texto: 'Escribinos igual y vemos juntos qué te conviene hacer primero.', precio: 'A consulta', cta: 'Escribinos', mensaje: 'Hola, tengo una marca y no sé por dónde empezar.' },
+  quien: { nombre: 'Abru', rol: 'Diseño de comunicación visual', texto: 'Identidad, editorial, ilustración, UX/UI y fotografía', alt: 'Retrato de Abru en trama de puntos' },
+  condiciones: {
+    titulo: 'Pagos y cambios',
+    lista: [
+      ['Identidad y Perfil', 'Pagás la mitad al arrancar y la otra mitad cuando te lo entregamos. Podés pedir todos los cambios que quieras sobre lo que acordamos.'],
+      ['Contenido', 'Se paga al empezar cada mes. Podés pedir cambios hasta dos veces por publicación.'],
+    ],
+  },
+  final: { titulo: '¿Empezamos?', cta: 'Hablemos', whatsapp: 'o escribinos por WhatsApp', mensajeWhatsapp: 'Hola! Quiero consultar por marca y redes.', web: '¿También te falta la web?', verWebs: 'Mirá los combos' },
+};
+
+/** El staff, en /nosotros debajo de la foto de Giuli y Facu (solo en español). El texto es el de Abru, textual de su portfolio: no reescribirlo. */
+export const staff = {
+  titulo: 'Staff de Roda',
+  personas: [
+    { nombre: 'Abru', rol: 'Diseño de comunicación visual', texto: 'Me interesa abordar el diseño desde una perspectiva integral, aportando creatividad y pensamiento estratégico para que cada marca pueda transmitir su esencia y generar una identidad con la que las personas se sientan identificadas.', alt: 'Abru sonriendo, apoyada en una puerta de persianas', link: 'Ver marca y redes' },
+  ],
+};
+
+/**
+ * La página /combos (solo en español): cada uno elige su web y le suma lo de marca que necesite. El precio es la suma.
+ */
+export const combos = {
+  meta: { titulo: 'Combos — Roda', descripcion: 'Armá tu combo: elegí tu web, sumale identidad o perfil y mirá cuánto sale.' },
+  titulo: ['Web', 'marca'],
+  lector: 'Armá tu combo',
+  bajada: 'Elegí tu web y sumale lo que te falte. Cuanto más sumás, menos pagás por cada cosa.',
+  web: 'Tu web',
+  marca: 'Lo que le sumás',
+  /** Lo que viene elegido al entrar (ids de planes y de marcaPagina) */
+  inicial: { web: 'multiseccion', marca: ['identidad'] },
+  tuCombo: 'Tu combo',
+  /** El % de descuento sobre el total, según cuántas cosas de marca suman (0, 1 o 2) */
+  descuentos: [0, 10, 15],
+  /** Las tres tiendas, que se abren al tocar Tienda. corto: en la lista; nombre: en el total y el mensaje. Los precios salen de planes */
+  tiendas: {
+    pregunta: '¿Dónde querés tu tienda?',
+    shopify: { corto: 'Shopify', nombre: 'Tienda en Shopify' },
+    tiendanube: { corto: 'Tiendanube', nombre: 'Tienda en Tiendanube' },
+    cero: { corto: 'Desde cero', nombre: 'Tienda desde cero' },
+  },
+  /** Acá no se explica cada servicio: para eso están sus páginas */
+  verWebs: 'Ver qué incluye cada web',
+  verMarca: 'Ver qué incluye cada uno',
+  /** Contenido se paga todos los meses: no entra en el combo, se contrata aparte */
+  contenido: { pregunta: '¿También querés que te armemos las publicaciones?', link: 'Mirá Contenido, que es por mes' },
+  menos: '{n}% menos',
+  mensaje: 'Hola, quiero este combo: {combo}.',
+  pedir: 'Quiero este combo',
+  final: { titulo: '¿Empezamos?', cta: 'Hablemos', whatsapp: 'o escribinos por WhatsApp', mensajeWhatsapp: 'Hola! Quiero consultar por los combos de web y marca.' },
+  /** La línea que lleva a los combos desde /precios */
+  desdePrecios: { pregunta: '¿También te falta el logo o el Instagram?', link: 'Mirá los combos' },
+};
+
+/**
  * La página /contacto: un formulario corto para saber qué busca cada persona antes de hablar.
  * Se envía al mail de Roda con Web3Forms. Después de enviar, se puede agendar la llamada (Cal.com).
  */
@@ -340,18 +416,18 @@ export const contactoPagina = {
   tipos: {
     pregunta: '¿Qué estás buscando?',
     opciones: [
-      { id: 'landing', nombre: 'Landing' },
-      { id: 'multiseccion', nombre: 'Multisección' },
-      { id: 'tienda', nombre: 'Tienda online' },
-      { id: 'sistema', nombre: 'Sistema a medida' },
+      { id: 'web', nombre: 'Una web' },
+      { id: 'tienda', nombre: 'Una tienda online' },
+      { id: 'sistema', nombre: 'Un sistema' },
+      { id: 'marca', nombre: 'Marca y redes' },
+      { id: 'combo', nombre: 'Un combo' },
       { id: 'nose', nombre: 'Todavía no sé' },
     ],
   },
   ideas: { etiqueta: '¿Qué te gustaría resolver?', ayuda: 'Por ejemplo: hoy anoto los turnos en una planilla y se me pisan.' },
   nombre: { etiqueta: 'Tu nombre', placeholder: 'Cómo te llamás' },
-  marca: { etiqueta: 'Tu marca o negocio', placeholder: 'Opcional' },
+  marca: { etiqueta: 'Tu marca, web o Instagram', placeholder: 'Opcional' },
   contacto: { etiqueta: 'Tu WhatsApp o mail', placeholder: 'Para poder responderte' },
-  web: { etiqueta: 'Tu web o Instagram, si tenés', placeholder: 'Opcional' },
   mensaje: { etiqueta: 'Contanos un poco, o preguntanos lo que quieras', placeholder: 'Qué hacés, qué necesitás, qué dudas tenés…' },
   /** La llamada se agenda en el "¡Listo!", después de enviar (Cal.com) */
   agenda: {
@@ -363,7 +439,6 @@ export const contactoPagina = {
   faltan: { tipo: 'Elegí una opción.', nombre: 'Falta tu nombre.', contacto: 'Falta cómo responderte.' },
   enviarMail: 'Enviar',
   enviando: 'Enviando…',
-  avisoMail: 'Nos llega al toque. Te respondemos por WhatsApp o mail, como prefieras.',
   privacidad: { texto: 'Usamos tus datos solo para responderte.', link: 'Privacidad' },
   despues: {
     titulo: 'Qué pasa después',
@@ -387,7 +462,6 @@ export const contactoPagina = {
     holaMarca: ', de {marca}',
     busco: 'Busco: {tipo}.',
     resolver: 'Me gustaría resolver: {texto}',
-    web: 'Mi web o Instagram: {web}',
     contacto: 'Me contactan por: {dato}',
   },
 };
@@ -476,7 +550,7 @@ export const inicio = {
   },
   niveles: {
     titulo: 'Cuánto sale tu web',
-    proceso: 'Te escuchamos, te mostramos cómo va a quedar antes de hacerla, la hacemos y la publicamos. Cambios sin límite sobre lo acordado.',
+    proceso: 'Nos contás qué necesitás: una web, un logo o las dos cosas. Te mostramos cómo va a quedar antes de hacerlo y lo ajustamos con vos.',
     verDetalle: 'Ver qué incluye cada una',
   },
   final: { titulo: '¿Hacemos la tuya?', cta: 'Hablemos', whatsapp: 'o escribinos por WhatsApp' },

@@ -7,9 +7,11 @@ import Volver from '../components/Volver.astro';
 import { NOMBRE_IDIOMA, idiomaDe, ruta, textos } from '../i18n';
 import { AGENDA, WEB3FORMS, WHATSAPP } from '../content/contacto';
 const idioma = idiomaDe(Astro.currentLocale);
-const { contactoPagina: t, metas } = textos(idioma);
+const { contactoPagina: t, metas, planes } = textos(idioma);
+// Landing y Multisección llegan desde /precios: acá son «una web», con el plan al lado
+const planesWeb = Object.fromEntries(planes.lista.filter((p) => p.id !== 'tienda').map((p) => [p.id, p.nombre]));
 // Lo que necesita el script del navegador, ya en el idioma de la página (así no carga los tres guiones)
-const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando, enviarMail: t.enviarMail, errorEnvio: t.errorEnvio, exito: t.exito, agenda: t.agenda, lineas: t.lineas, idioma: NOMBRE_IDIOMA[idioma].largo, esEspanol: idioma === 'es' };
+const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando, enviarMail: t.enviarMail, errorEnvio: t.errorEnvio, exito: t.exito, agenda: t.agenda, lineas: t.lineas, planesWeb, idioma: NOMBRE_IDIOMA[idioma].largo, esEspanol: idioma === 'es' };
 
 ---
 <Base titulo={metas.contacto.titulo} descripcion={metas.contacto.descripcion}>
@@ -63,17 +65,13 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
           <p id="falta-nombre" class="falta-campo" data-falta-campo="nombre" hidden>{t.faltan.nombre}</p>
         </div>
         <div>
-          <label class="pregunta" for="marca">{t.marca.etiqueta}</label>
-          <input id="marca" name="marca" type="text" autocomplete="organization" class="campo" placeholder={t.marca.placeholder} />
-        </div>
-        <div class="md:col-span-2">
           <label class="pregunta" for="contacto">{t.contacto.etiqueta}</label>
           <input id="contacto" name="contacto" type="text" autocomplete="email" class="campo" placeholder={t.contacto.placeholder} aria-describedby="falta-contacto" required />
           <p id="falta-contacto" class="falta-campo" data-falta-campo="contacto" hidden>{t.faltan.contacto}</p>
         </div>
         <div class="md:col-span-2">
-          <label class="pregunta" for="web">{t.web.etiqueta}</label>
-          <input id="web" name="web" type="text" autocomplete="url" class="campo" placeholder={t.web.placeholder} />
+          <label class="pregunta" for="marca">{t.marca.etiqueta}</label>
+          <input id="marca" name="marca" type="text" autocomplete="organization" class="campo" placeholder={t.marca.placeholder} />
         </div>
         <div class="md:col-span-2">
           <label class="pregunta" for="mensaje">{t.mensaje.etiqueta}</label>
@@ -84,8 +82,7 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
       <div class="bloque">
         <p class="falta mono" role="alert" data-falta hidden>{t.falta}</p>
         <button type="submit" class="cta" data-enviar>{t.enviarMail}</button>
-        <p class="mt-4 max-w-[60ch] text-tinta">{t.avisoMail}</p>
-        <p class="mt-3 max-w-[60ch] text-tinta">{t.privacidad.texto} <a href={ruta(idioma, 'privacidad')} class="underline underline-offset-4">{t.privacidad.link}</a></p>
+        <p class="mt-4 max-w-[60ch] text-tinta">{t.privacidad.texto} <a href={ruta(idioma, 'privacidad')} class="underline underline-offset-4">{t.privacidad.link}</a></p>
       </div>
     </form>
 
@@ -226,6 +223,14 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
     const inicial = params.get('plan') ?? params.get('tipo');
     const radio = inicial ? form.querySelector<HTMLInputElement>(`input[name="tipo"][value="${CSS.escape(inicial)}"]`) : null;
     if (radio) radio.checked = true;
+    // Vino de un plan web: se marca «Una web» y se ve (y nos llega) cuál eligió
+    const planWeb = inicial ? t.planesWeb[inicial] : undefined;
+    const web = form.querySelector<HTMLInputElement>('input[name="tipo"][value="web"]');
+    if (planWeb && web) {
+      web.checked = true;
+      web.dataset.nombre = `${web.dataset.nombre} (${planWeb})`;
+      if (web.nextElementSibling) web.nextElementSibling.textContent = web.dataset.nombre;
+    }
     for (const campo of ['marca', 'mensaje']) {
       const v = params.get(campo);
       const el = form.elements.namedItem(campo) as HTMLInputElement | null;
@@ -265,7 +270,6 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
       const marca = valor('marca') ? rellenar(l.holaMarca, { marca: valor('marca') }) : '';
       const partes = [rellenar(l.hola, { nombre, marca }), rellenar(l.busco, { tipo: nombreTipo }), rellenar(l.contacto, { dato: contacto })];
       if (tipo.value === 'sistema' && valor('ideas')) partes.push(rellenar(l.resolver, { texto: valor('ideas') }));
-      if (valor('web')) partes.push(rellenar(l.web, { web: valor('web') }));
       if (valor('mensaje')) partes.push(valor('mensaje'));
       const texto = partes.join('\n\n');
 
@@ -316,8 +320,7 @@ const paraElNavegador = { falta: t.falta, faltan: t.faltan, enviando: t.enviando
             Nombre: nombre,
             Busca: nombreTipo,
             Contacto: contacto,
-            Marca: valor('marca'),
-            'Web o Instagram': valor('web'),
+            'Marca, web o Instagram': valor('marca'),
             'Quiere resolver': tipo.value === 'sistema' ? valor('ideas') : '',
             Mensaje: valor('mensaje'),
             botcheck: (form.elements.namedItem('botcheck') as HTMLInputElement | null)?.checked ?? false,

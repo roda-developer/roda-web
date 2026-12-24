@@ -7,6 +7,8 @@ import Pie from '../components/Pie.astro';
 import { proyectosEn } from '../content/proyectos';
 import { capturas } from '../content/capturas';
 import { idiomaDe, rellenar, ruta, textos } from '../i18n';
+import { staff } from '../content/guion';
+import abru from '../assets/nosotros/abru.jpg';
 import juntos from '../assets/nosotros/juntos.jpg';
 const idioma = idiomaDe(Astro.currentLocale);
 const { nosotros: t, metas, ui, inicio } = textos(idioma);
@@ -23,7 +25,7 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
     <!-- La apertura, como la de la home: el texto arriba y la palabra de borde a borde, apoyada abajo -->
     <section class="apertura" aria-labelledby="sobre-titulo">
       <p class="bajada" data-revelar="2">{t.bajada}</p>
-      <h1 id="sobre-titulo" class="palabra font-titulo" data-titulo="o">{t.grande}</h1>
+      <h1 id="sobre-titulo" class="palabra font-titulo" style={idioma === 'pt' ? '--veces: 3.41' : undefined} data-titulo="o">{t.grande}</h1>
     </section>
 
     <!-- La foto se abre desde un círculo al bajar, como la O de la home. Cada nombre, del lado donde está en la foto -->
@@ -40,6 +42,24 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
         <p class="rol">{giuli.rol}</p>
       </div>
     </section>
+
+    <!-- El staff, debajo de la foto de los dos y más chico. -->
+    {idioma === 'es' && (
+      <section class="bloque" aria-labelledby="staff-titulo">
+        <h2 id="staff-titulo" class="etiqueta font-titulo" data-titulo="palabras">{staff.titulo}</h2>
+        {staff.personas.map((p) => (
+          <div class="integrante" data-revelar="2">
+            <div class="integrante-foto"><Image src={abru} alt={p.alt} widths={[320, 576, 800]} sizes="(min-width: 900px) 22vw, 60vw" quality={90} loading="lazy" /></div>
+            <div>
+              <h3 class="nombre font-titulo">{p.nombre}</h3>
+              <p class="rol">{p.rol}</p>
+              <p class="integrante-texto">{p.texto}</p>
+              <a href={ruta(idioma, 'marca')} class="ver-todos">{p.link}</a>
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
 
     <section class="bloque" aria-labelledby="proceso-titulo">
       <h2 id="proceso-titulo" class="etiqueta font-titulo" data-titulo="palabras">{t.proceso}</h2>
@@ -69,9 +89,7 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
 
     <!-- El cierre: la pregunta y el botón -->
     <section class="flex flex-col items-center gap-10 px-5 py-28 text-center md:py-40" aria-label={ui.contacto}>
-      <p class="font-titulo text-[clamp(2.8rem,9vw,6.5rem)] leading-[0.92] tracking-[-0.01em]">
-        {t.filmamos[0]}<br />{t.filmamos[1]}
-      </p>
+      <h2 class="cierre-pregunta font-titulo" data-titulo="codigo">{t.filmamos.join(" ")}</h2>
       <a href={link} class="cta">{t.cta}</a>
     </section>
   </main>
@@ -84,10 +102,10 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
   .apertura { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.5rem, 4svh, 2.5rem); min-height: 62svh; padding: 6.5rem 1.25rem 0; overflow: hidden; }
   .bajada { max-width: 34ch; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.32; font-weight: 500; letter-spacing: -0.01em; }
   /* NOSOTROS mide 3,235 veces su tamaño de letra: así llena justo el ancho entre márgenes */
-  .palabra { font-size: calc((100vw - 2.5rem) / 3.235); font-weight: 800; line-height: 0.8; white-space: nowrap; }
+  .palabra { font-size: calc((100vw - 2.5rem) / var(--veces, 3.235)); font-weight: 800; line-height: 0.8; white-space: nowrap; }
   @media (min-width: 768px) {
     .apertura { min-height: calc(100svh - 2rem); padding-inline: clamp(1.5rem, 3.5vw, 3rem); }
-    .palabra { font-size: calc((100vw - 2 * clamp(1.5rem, 3.5vw, 3rem)) / 3.235); }
+    .palabra { font-size: calc((100vw - 2 * clamp(1.5rem, 3.5vw, 3rem)) / var(--veces, 3.235)); }
   }
 
   /* La foto entera, con un nombre a cada lado */
@@ -116,6 +134,14 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
     .parrafo { grid-column: 6 / span 7; }
   }
 
+  .integrante { display: grid; gap: 1.5rem; }
+  .integrante-foto { width: min(60vw, 16rem); overflow: hidden; }
+  .integrante-foto :global(img) { display: block; width: 100%; height: auto; }
+  .integrante-texto { margin-top: 1.25rem; max-width: 38ch; font-size: 1.125rem; line-height: 1.4; }
+  .integrante .ver-todos { margin-top: 0.5rem; }
+  @media (min-width: 600px) { .integrante { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); column-gap: 2rem; align-items: end; } .integrante-foto { width: 100%; } }
+  @media (min-width: 900px) { .integrante { grid-column: 6 / span 7; } }
+
   /* Lo que ya hicimos: cuatro mockups, enteros */
   .hechas { display: grid; gap: 2rem; justify-items: start; padding: clamp(5rem, 12svh, 8rem) 1.25rem 0; }
   .hechas > .bloque { width: 100%; }
@@ -129,6 +155,8 @@ const elegidos = ['emme', 'craft', 'eber', 'newave'].flatMap((slug) => proyectos
     .hechas { padding-inline: clamp(1.5rem, 3.5vw, 3rem); }
     .hechas-fila { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
   }
+  /* La pregunta del cierre: siempre en un solo renglón, en cualquier pantalla */
+  .cierre-pregunta { font-size: min(14vw, 11rem); line-height: 0.92; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .hecha :global(img) { transition: none; } }
 </style>
 

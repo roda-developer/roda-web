@@ -168,19 +168,13 @@ export const planes: typeof ES.planes = {
       { nombre: 'Painel próprio', detalle: 'Você sobe seus projetos, produtos e novidades sem depender de ninguém', nota: 'Para Landing e Multipágina. Na Loja já vem incluído.', precio: 200 },
       { nombre: 'Agendamentos', detalle: 'Reservam sozinhos, a qualquer hora', precio: 135 },
       { nombre: 'Outro idioma', detalle: 'Seu site também em inglês ou espanhol, ou no que você precisar', nota: 'Preço por idioma. Inclui os textos do site; os produtos de uma Loja são traduzidos à parte.', precio: 110 },
-      {
-        nombre: 'Envios automáticos',
-        detalle: 'O cliente calcula o frete pelo CEP e a etiqueta é gerada sozinha quando ele paga.',
-        nota: 'Para a Loja do zero. Integra com os Correios ou a plataforma de envios do seu país (Correios/Melhor Envio, Correo Argentino, Andreani etc.). O frete de cada envio é pago pelo comprador ao finalizar a compra. A conta na plataforma de envios fica no seu nome e precisa de saldo para comprar as etiquetas.',
-        precio: 270,
-      },
     ],
   },
   plataformas: [
     {
       id: 'shopify', nombre: 'Shopify', precio: 650,
       ideal: 'Ideal se você quer vender também fora do Brasil e crescer com o tempo.',
-      clave: ['Design próprio, feito com código', 'Painel da Shopify para seus produtos'],
+      clave: ['Design próprio, feito com código', 'Painel da Shopify para seus produtos', 'Envios configurados'],
       detalle: 'Sua loja na Shopify com um design feito para a sua marca, não um modelo pronto. A gente te ensina a usar o painel.',
       aviso: 'Não inclui o plano da Shopify, que você paga à parte, no seu nome.',
       enlace: { texto: 'Ver planos da Shopify', url: 'https://www.shopify.com/br/precos' },
@@ -189,7 +183,7 @@ export const planes: typeof ES.planes = {
     {
       id: 'tiendanube', nombre: 'Nuvemshop', precio: 650,
       ideal: 'Ideal se você vende no Brasil e quer pagar tudo em reais.',
-      clave: ['Design próprio, feito com código', 'Painel da Nuvemshop para seus produtos'],
+      clave: ['Design próprio, feito com código', 'Painel da Nuvemshop para seus produtos', 'Envios configurados'],
       detalle: 'Se você já vende na Nuvemshop, não precisa mudar: redesenhamos a sua loja e ficam seus produtos, clientes e pedidos.',
       aviso: 'Não inclui o plano da Nuvemshop, que você paga à parte, no seu nome. Para o design próprio é preciso um plano com acesso ao código.',
       enlace: { texto: 'Ver planos da Nuvemshop', url: 'https://www.nuvemshop.com.br/planos-e-precos' },
@@ -229,7 +223,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
   fichas: {
     landing: { ideal: 'Ideal se você está começando ou lançando algo pontual.', clave: ['1 página que você percorre rolando'], mantenimiento: 27 },
     multiseccion: { ideal: 'Ideal se você tem vários serviços ou trabalhos para mostrar.', clave: ['Até 5 páginas com menu', 'Página extra US$ 40'], mantenimiento: 34 },
-    tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Pagamento online', 'Painel para cadastrar seus produtos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 48 },
+    tienda: { ideal: 'Ideal se você vende produtos.', clave: ['Carrinho', 'Pagamento online', 'Painel para cadastrar seus produtos', 'Envios automáticos'], detalle: 'No painel você cadastra seus produtos, preços, fotos, tamanhos ou cores e estoque. A gente te ensina a usar: testamos com produtos de exemplo e os reais você cadastra.', mantenimiento: 48 },
   },
   tienda: {
     opciones: 'Três formas de fazer',
@@ -278,6 +272,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
     { p: 'E se eu não gostar de como ficou?', r: ['A gente muda. Não tem limite de rodadas de ajustes sobre o que combinamos: trabalhamos até ficar perfeito para você.', 'Se você quiser incluir algo novo (uma seção, uma página ou uma função que não estava prevista), a gente orça à parte antes de fazer.'] },
     { p: 'Preciso ter os textos e as fotos?', r: ['O ideal é que sim: ninguém conta a sua marca melhor do que você. Se não tiver, podemos usar imagens da internet e escrever os textos com inteligência artificial.', 'Numa Loja, as fotos dos produtos precisam ser suas: a fotografia não está incluída.'] },
     { p: 'O meio de pagamento cobra alguma coisa?', r: ['Sim, uma taxa por venda, que não é nossa: dependendo do país e da forma de pagamento, costuma ficar entre 3% e 7%. A conta (Mercado Pago, Stripe, PagSeguro ou outra) é aberta por você, no seu nome, e o dinheiro de cada venda cai direto para você.'] },
+    { p: 'Como funcionam os envios?', r: ['Estão incluídos na Loja. Seu cliente calcula o frete pelo CEP, paga ao finalizar a compra e a etiqueta é gerada sozinha.', 'Integra com os Correios ou a plataforma de envios do seu país (Correios/Melhor Envio, Correo Argentino, Andreani etc.). A conta fica no seu nome e precisa de saldo para comprar as etiquetas.'] },
     {
       p: 'Vou aparecer em primeiro no Google?',
       r: [
@@ -303,18 +298,16 @@ export const contactoPagina: typeof ES.contactoPagina = {
   tipos: {
     pregunta: 'O que você procura?',
     opciones: [
-      { id: 'landing', nombre: 'Landing' },
-      { id: 'multiseccion', nombre: 'Site multipágina' },
-      { id: 'tienda', nombre: 'Loja online' },
-      { id: 'sistema', nombre: 'Sistema sob medida' },
+      { id: 'web', nombre: 'Um site' },
+      { id: 'tienda', nombre: 'Uma loja online' },
+      { id: 'sistema', nombre: 'Um sistema sob medida' },
       { id: 'nose', nombre: 'Ainda não sei' },
     ],
   },
   ideas: { etiqueta: 'O que você gostaria de resolver?', ayuda: 'Por exemplo: hoje anoto os agendamentos numa planilha e eles se atropelam.' },
   nombre: { etiqueta: 'Seu nome', placeholder: 'Como você se chama' },
-  marca: { etiqueta: 'Sua marca ou negócio', placeholder: 'Opcional' },
+  marca: { etiqueta: 'Sua marca, site ou Instagram', placeholder: 'Opcional' },
   contacto: { etiqueta: 'Seu WhatsApp ou e-mail', placeholder: 'Para podermos responder' },
-  web: { etiqueta: 'Seu site ou Instagram, se tiver', placeholder: 'Opcional' },
   mensaje: { etiqueta: 'Conte um pouco, ou pergunte o que quiser', placeholder: 'O que você faz, o que precisa, quais dúvidas tem…' },
   agenda: {
     cta: 'Agendar uma conversa',
@@ -325,7 +318,6 @@ export const contactoPagina: typeof ES.contactoPagina = {
   faltan: { tipo: 'Escolha uma opção.', nombre: 'Falta seu nome.', contacto: 'Falta como te responder.' },
   enviarMail: 'Enviar',
   enviando: 'Enviando…',
-  avisoMail: 'Chega na hora pra gente. Respondemos por WhatsApp ou e-mail, como você preferir.',
   privacidad: { texto: 'Usamos seus dados só para responder você.', link: 'Privacidade' },
   despues: {
     titulo: 'O que acontece depois',
@@ -348,7 +340,6 @@ export const contactoPagina: typeof ES.contactoPagina = {
     holaMarca: ', da {marca}',
     busco: 'Procuro: {tipo}.',
     resolver: 'Gostaria de resolver: {texto}',
-    web: 'Meu site ou Instagram: {web}',
     contacto: 'Podem falar comigo por: {dato}',
   },
 };

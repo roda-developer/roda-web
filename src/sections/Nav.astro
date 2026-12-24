@@ -1,17 +1,25 @@
 ---
 import Marca from '../components/Marca.astro';
+import { navServicios } from '../content/guion';
 import { IDIOMAS, NOMBRE_IDIOMA, equivalente, idiomaDe, rellenar, ruta, textos } from '../i18n';
 
 interface Props {
   /** En la home el logo no es link (ya estás ahí); en las otras páginas vuelve a la home */
   enHome?: boolean;
   /** La página en la que estás: su link queda marcado */
-  actual?: 'proyectos' | 'nosotros' | 'precios' | 'contacto';
+  actual?: 'proyectos' | 'nosotros' | 'precios' | 'marca' | 'combos' | 'contacto';
 }
 const { enHome = true, actual } = Astro.props;
 const aqui = (pagina: string) => (actual === pagina ? 'page' : undefined);
 const idioma = idiomaDe(Astro.currentLocale);
 const { nav, ui } = textos(idioma);
+// «Servicios» separa las webs de marca y redes. Solo en español: en los otros idiomas sigue el link a Precios.
+const servicios = idioma === 'es' ? [
+  { ...navServicios.webs, pagina: 'precios' as const },
+  { ...navServicios.marca, pagina: 'marca' as const },
+  { ...navServicios.combos, pagina: 'combos' as const },
+] : null;
+const enServicios = actual === 'precios' || actual === 'marca' || actual === 'combos';
 // El selector de idioma lleva a esta misma página en el otro idioma
 const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l), ...NOMBRE_IDIOMA[l] }));
 ---
@@ -43,9 +51,28 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
         )}
       </div>
 
-      <!-- Desktop Derecha: Precios, Hablemos y el idioma -->
-      <div class="hidden md:flex min-w-0 items-center justify-end gap-5 md:gap-8 whitespace-nowrap">
-        <a href={ruta(idioma, 'precios')} class="enlace inline-flex min-h-11 items-center" aria-current={aqui('precios')}>{nav.precios}</a>
+      <!-- Desktop Derecha: Servicios (o Precios en otros idiomas), Hablemos y el idioma -->
+      <div class="hidden md:flex min-w-0 items-center justify-end gap-4 lg:gap-8 whitespace-nowrap">
+        {servicios ? (
+          <div class="servicios" data-servicios>
+            <button type="button" class:list={['enlace servicios-boton inline-flex min-h-11 items-center', { activo: enServicios }]} aria-expanded="false" aria-controls="menu-servicios" data-servicios-boton>
+              {navServicios.titulo}
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.2 6 8l4-3.8" /></svg>
+            </button>
+            <ul id="menu-servicios" class="servicios-panel" data-servicios-panel inert>
+              {servicios.map((s) => (
+                <li>
+                  <a href={ruta(idioma, s.pagina)} class="servicio" aria-current={aqui(s.pagina)}>
+                    <span class="servicio-nombre font-titulo">{s.nombre}</span>
+                    <span class="servicio-detalle">{s.detalle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <a href={ruta(idioma, 'precios')} class="enlace inline-flex min-h-11 items-center" aria-current={aqui('precios')}>{nav.precios}</a>
+        )}
         <a href={ruta(idioma, 'contacto')} class="enlace inline-flex min-h-11 items-center" aria-current={aqui('contacto')} data-atajo-nav>({nav.atajo})</a>
         <button type="button" class="boton-sonido hidden md:inline-flex" aria-pressed="true" aria-label={ui.sonido} data-sonido-boton data-sonido-propio>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,7 +87,7 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
       </div>
 
       <!-- Mobile Derecha: Botón Hamburguesa asimétrico (una raya más larga, otra más corta) -->
-      <div class="flex md:hidden min-w-0 items-center justify-end gap-1 [&>*]:shrink-0">
+      <div class="flex md:hidden min-w-0 items-center justify-end gap-1 max-[359px]:gap-0 [&>*]:shrink-0">
         <button type="button" class="boton-sonido inline-flex md:hidden" aria-pressed="true" aria-label={ui.sonido} data-sonido-boton data-sonido-propio>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none" />
@@ -96,10 +123,21 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
           <a href={ruta(idioma, 'nosotros')} aria-current={aqui('nosotros')} style="--i: 1" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
             <span class="enlace-movil">{nav.nosotros}</span>
           </a>
-          <a href={ruta(idioma, 'precios')} aria-current={aqui('precios')} style="--i: 2" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
-            <span class="enlace-movil">{nav.precios}</span>
-          </a>
-          <a href={ruta(idioma, 'contacto')} aria-current={aqui('contacto')} style="--i: 3" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
+          {servicios ? (
+            <div role="group" aria-labelledby="servicios-movil">
+              <p id="servicios-movil" style="--i: 2" class="link-movil font-titulo font-bold tracking-tight"><span class="enlace-movil">{navServicios.titulo}</span></p>
+              <ul class="sub-movil">
+                {servicios.map((s, k) => (
+                  <li><a href={ruta(idioma, s.pagina)} aria-current={aqui(s.pagina)} style={`--i: ${3 + k}`} class="link-movil link-sub"><span class="enlace-movil">{s.nombre}</span></a></li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <a href={ruta(idioma, 'precios')} aria-current={aqui('precios')} style="--i: 2" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
+              <span class="enlace-movil">{nav.precios}</span>
+            </a>
+          )}
+          <a href={ruta(idioma, 'contacto')} aria-current={aqui('contacto')} style="--i: 6" class="link-movil group inline-flex min-h-11 items-baseline gap-3 font-titulo font-bold tracking-tight">
             <span class="enlace-movil">({nav.atajo})</span>
           </a>
         </div>
@@ -158,7 +196,7 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   }
 
   /* Al bajar se esconde; al subir vuelve */
-  .nav.escondida:not(.menu-abierto):not(.cc-abierto) {
+  .nav.escondida:not(.menu-abierto):not(.cc-abierto):not(.servicios-abierto) {
     transform: translateY(-100%);
   }
 
@@ -288,6 +326,8 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   .boton-cc[aria-expanded='true'] { opacity: 1; }
   /* El parlante: con ondas cuando suena, tachado cuando está apagado */
   .boton-sonido { min-width: 2.75rem; min-height: 2.75rem; align-items: center; justify-content: center; color: inherit; transition: transform 160ms var(--ease-ui), opacity 160ms ease; }
+  /* En los celus más chicos no entran los tres botones de 44 px sin pisar el logo */
+  @media (max-width: 359px) { .boton-sonido { min-width: 2rem; } .nav .boton-cc { min-width: 2.25rem; padding-inline: 0; } }
   .boton-sonido svg { width: 1.25rem; height: 1.25rem; }
   .boton-sonido:active { transform: scale(0.94); }
   .boton-sonido .tachado { display: none; }
@@ -334,7 +374,44 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
   @media (prefers-reduced-motion: reduce) {
     .panel-cc, .velo-cc { transition: none; }
   }
-  .enlace[aria-current='page']::after { transform: scaleX(1); }
+  .enlace[aria-current='page']::after, .servicios-boton.activo::after { transform: scaleX(1); }
+
+  /* Servicios: una lengua que baja del menú. Mismo papel, sin borde ni esquinas arriba: solo se redondea abajo.
+     Con la lengua afuera, la barra se vuelve papel sólido para que las dos sean una sola pieza */
+  .nav.servicios-abierto {
+    background-color: var(--color-papel) !important; color: var(--color-tinta) !important;
+    backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.22);
+  }
+  .servicios { position: relative; }
+  .servicios-boton { gap: 0.4rem; cursor: pointer; }
+  .servicios-boton svg { transition: transform 200ms var(--ease-ui); }
+  .servicios-boton[aria-expanded='true'] svg { transform: rotate(180deg); }
+  /* Baja destapándose desde la barra (clip-path). El recorte de arriba en 0 también corta la sombra ahí: no se ve la unión.
+     0.375rem es el aire de abajo de la barra: la lengua arranca justo donde ella termina */
+  .servicios-panel {
+    position: absolute; top: calc(100% + 0.375rem); right: -1.25rem; width: 21rem; padding: 0.25rem 0.5rem 0.75rem;
+    background: var(--color-papel); color: var(--color-tinta); white-space: normal;
+    border-radius: 0 0 1.5rem 1.5rem; box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.22);
+    clip-path: inset(0 -3rem 100% -3rem); visibility: hidden;
+    transition: clip-path 200ms var(--ease-ui), visibility 0s linear 200ms;
+  }
+  .servicios-panel.abierto { clip-path: inset(0 -3rem -3rem -3rem); visibility: visible; transition: clip-path 280ms var(--ease-ui), visibility 0s; }
+  .servicio { display: grid; gap: 0.3rem; padding: 0.8rem 0.75rem; border-radius: 0.9rem; transition: background-color 160ms ease, transform 160ms var(--ease-ui); }
+  .servicio:active { transform: scale(0.98); }
+  .servicio[aria-current='page'] { background: var(--color-papel-hondo); }
+  .servicio-nombre { font-size: 1.75rem; line-height: 1; }
+  .servicio-detalle { line-height: 1.35; color: color-mix(in oklab, var(--color-tinta) 75%, var(--color-papel)); }
+  @media (hover: hover) and (pointer: fine) { .servicio:hover { background: var(--color-papel-hondo); } }
+  /* Las webs son lo principal del estudio: mismo tamaño que la otra, con un poco de rosa */
+  li:first-child > .servicio { background: color-mix(in oklab, var(--color-tc-rosa) 30%, var(--color-papel)); }
+  li:first-child > .servicio[aria-current='page'] { background: color-mix(in oklab, var(--color-tc-rosa) 48%, var(--color-papel)); }
+  @media (hover: hover) and (pointer: fine) { li:first-child > .servicio:hover { background: color-mix(in oklab, var(--color-tc-rosa) 60%, var(--color-papel)); } }
+  li + li > .servicio { margin-top: 0.25rem; }
+  @media (prefers-reduced-motion: reduce) { .servicios-panel, .servicios-panel.abierto { transition: none; } }
+  /* En el celu, los dos servicios van a la vista debajo de la palabra, sin nada que desplegar */
+  .sub-movil { display: grid; justify-items: start; margin-top: 0.5rem; }
+  .link-sub { display: inline-flex; min-height: 2.75rem; align-items: center; margin-block: 0; padding-block: 0; font-size: 1.375rem; line-height: 1.2; font-weight: 500; }
+  li:first-child > .link-sub { color: var(--color-tc-rosa); }
   @media (hover: hover) and (pointer: fine) {
     .enlace:hover::after { transform: scaleX(1); }
   }
@@ -484,6 +561,39 @@ const idiomas = IDIOMAS.map((l) => ({ l, href: equivalente(Astro.url.pathname, l
     }));
     document.addEventListener('click', (e) => { if (estaAbierto() && !panelCC.contains(e.target as Node)) abrirCC(null); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && estaAbierto()) abrirCC(null); });
+  }
+
+  // ── Servicios: abrir y cerrar (pasar el mouse, botón, Esc, tocar afuera o salir con Tab) ──
+  const cajaServicios = document.querySelector<HTMLElement>('[data-servicios]');
+  const botonServicios = cajaServicios?.querySelector<HTMLButtonElement>('[data-servicios-boton]');
+  const panelServicios = cajaServicios?.querySelector<HTMLElement>('[data-servicios-panel]');
+  if (cajaServicios && botonServicios && panelServicios) {
+    const abrirServicios = (abrir: boolean) => {
+      botonServicios.setAttribute('aria-expanded', String(abrir));
+      panelServicios.classList.toggle('abierto', abrir);
+      panelServicios.inert = !abrir;
+      // Mientras está abierto, el nav no se esconde
+      nav?.classList.toggle('servicios-abierto', abrir);
+    };
+    const abierto = () => botonServicios.getAttribute('aria-expanded') === 'true';
+    // Con mouse se abre al pasar por encima y espera un poquito antes de cerrarse, para llegar cómodo a las opciones
+    let espera = 0;
+    let conMouse = false;
+    cajaServicios.addEventListener('pointerenter', (e) => {
+      conMouse = e.pointerType === 'mouse';
+      if (conMouse) { clearTimeout(espera); abrirServicios(true); }
+    });
+    cajaServicios.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') espera = window.setTimeout(() => abrirServicios(false), 220);
+    });
+    // Con el dedo o el teclado (detail 0), el botón abre y cierra. Con el mouse ya está abierto: el clic no lo cierra
+    botonServicios.addEventListener('click', (e) => abrirServicios(conMouse && e.detail > 0 ? true : !abierto()));
+    // En captura: el botón de idioma frena la propagación de su clic
+    document.addEventListener('click', (e) => { if (abierto() && !cajaServicios.contains(e.target as Node)) abrirServicios(false); }, true);
+    cajaServicios.addEventListener('focusout', (e) => { if (e.relatedTarget && !cajaServicios.contains(e.relatedTarget as Node)) abrirServicios(false); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto()) { abrirServicios(false); botonServicios.focus({ preventScroll: true }); } });
+    // Al volver con «atrás», el navegador puede traer la página como quedó: con el panel cerrado
+    window.addEventListener('pageshow', (e) => { if (e.persisted) abrirServicios(false); });
   }
 
   // Cuando algo oscuro (data-nav-oscuro, la pantalla del tráiler) pasa por debajo del menú, el menú pasa a papel.

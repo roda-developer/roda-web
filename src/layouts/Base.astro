@@ -6,7 +6,7 @@ import '../styles/global.css';
 // La letra de todo el texto se pide antes que nada: sin esto, el navegador la descubre recién al leer el CSS
 import interTight from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import { FUNDADORES, INSTAGRAM, MAIL, VERIFICACION_GOOGLE, WHATSAPP } from '../content/contacto';
-import { HTML_LANG, IDIOMAS, OG_LOCALE, equivalente, idiomaDe, textos } from '../i18n';
+import { HTML_LANG, IDIOMAS, OG_LOCALE, equivalente, existeEn, idiomaDe, textos } from '../i18n';
 
 interface Props {
   titulo?: string;
@@ -23,7 +23,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 // La misma página en los otros idiomas, para que Google muestre la versión de cada país (hreflang)
 // Con la barra final, igual que la canónica y el sitemap
 const conBarra = (ruta: string) => (ruta.endsWith('/') ? ruta : ruta + '/');
-const alternativas = IDIOMAS.map((l) => ({ hreflang: HTML_LANG[l], href: new URL(conBarra(equivalente(Astro.url.pathname, l)), Astro.site ?? Astro.url).href }));
+const idiomasDeEsta = IDIOMAS.filter((l) => existeEn(Astro.url.pathname, l));
+const alternativas = idiomasDeEsta.map((l) => ({ hreflang: HTML_LANG[l], href: new URL(conBarra(equivalente(Astro.url.pathname, l)), Astro.site ?? Astro.url).href }));
 const porDefecto = new URL(conBarra(equivalente(Astro.url.pathname, 'es')), Astro.site ?? Astro.url).href;
 // Los datos de la empresa para Google (schema.org)
 const empresa = {
@@ -67,7 +68,7 @@ const empresa = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonica} />
     <meta property="og:locale" content={OG_LOCALE[idioma]} />
-    {IDIOMAS.filter((l) => l !== idioma).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    {idiomasDeEsta.filter((l) => l !== idioma).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta property="og:image" content={imagen} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

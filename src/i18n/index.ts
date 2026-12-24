@@ -34,6 +34,9 @@ export const RUTAS = {
   nosotros: { es: 'nosotros', en: 'about', pt: 'sobre' },
   proyectos: { es: 'proyectos', en: 'work', pt: 'projetos' },
   privacidad: { es: 'privacidad', en: 'privacy', pt: 'privacidade' },
+  /** Solo en español por ahora (null = no existe en ese idioma): sus links llevan a los precios de ese idioma */
+  marca: { es: 'marca-y-redes', en: null, pt: null },
+  combos: { es: 'combos', en: null, pt: null },
 } as const;
 export type Pagina = keyof typeof RUTAS;
 
@@ -42,7 +45,9 @@ export type Pagina = keyof typeof RUTAS;
  * Con la barra final, como las sirve Cloudflare: sin ella, cada link pasa por una redirección 307.
  */
 export function ruta(idioma: Idioma, pagina: Pagina, resto = ''): string {
-  const partes = [idioma === 'es' ? '' : idioma, RUTAS[pagina][idioma], resto].filter(Boolean);
+  const tramo = RUTAS[pagina][idioma];
+  if (tramo === null) return ruta(idioma, 'precios');
+  const partes = [idioma === 'es' ? '' : idioma, tramo, resto].filter(Boolean);
   return partes.length ? '/' + partes.join('/') + '/' : '/';
 }
 
@@ -55,6 +60,12 @@ export function equivalente(pathname: string, destino: Idioma): string {
   const pagina = (Object.keys(RUTAS) as Pagina[]).find((p) => RUTAS[p][origen] === primero) ?? 'inicio';
   return ruta(destino, pagina, pagina === 'inicio' ? '' : resto.join('/'));
 }
+
+/** Si la página de esta dirección existe en ese idioma (para no decirle a Google que hay una traducción que no hay) */
+export const existeEn = (pathname: string, idioma: Idioma) => {
+  const pagina = (Object.keys(RUTAS) as Pagina[]).find((p) => ruta('es', p) === equivalente(pathname, 'es'));
+  return !pagina || RUTAS[pagina][idioma] !== null;
+};
 
 /** Completa una plantilla: rellenar('Hoy: $ {pesos}', { pesos: '462.000' }) → 'Hoy: $ 462.000' */
 export const rellenar = (plantilla: string, valores: Record<string, string | number>) =>

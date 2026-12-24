@@ -2,6 +2,7 @@
 /** El pie: en la home, completo (quiénes somos, la ficha y cómo escribirnos); en las otras páginas, una sola franja (corto). */
 import Marca from './Marca.astro';
 import { idiomaDe, ruta, textos } from '../i18n';
+import { navServicios } from '../content/guion';
 import { INSTAGRAM, MAIL } from '../content/contacto';
 const idioma = idiomaDe(Astro.currentLocale);
 const { creditos, nav, ui } = textos(idioma);
@@ -20,7 +21,7 @@ const { corto = false } = Astro.props;
       <a class="enlace-pie" href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener">@{INSTAGRAM}</a>
       <a class="enlace-pie" href={ruta(idioma, 'proyectos')}>{nav.proyectos}</a>
       <a class="enlace-pie" href={ruta(idioma, 'nosotros')}>{nav.nosotros}</a>
-      <a class="enlace-pie" href={ruta(idioma, 'precios')}>{nav.precios}</a>
+      <a class="enlace-pie" href={ruta(idioma, 'precios')}>{nav.precios}</a>{idioma === 'es' && <><a class="enlace-pie" href={ruta(idioma, 'marca')}>{navServicios.marca.nombre}</a><a class="enlace-pie" href={ruta(idioma, 'combos')}>{navServicios.combos.nombre}</a></>}
       <a class="enlace-pie" href={ruta(idioma, 'contacto')}>{ui.contacto}</a>
       <span class="text-gris">© {new Date().getFullYear()}</span>
     </div>
@@ -49,7 +50,7 @@ const { corto = false } = Astro.props;
         ? <a class="enlace-pie mail-pie" href={`mailto:${MAIL}`}>{MAIL}</a>
         : <a class="enlace-pie" href={ruta(idioma, 'contacto')}>{ui.contacto}</a>}</p>
       <p><span class="block text-gris">{ui.seguinos}</span><a class="enlace-pie" href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener">@{INSTAGRAM}</a></p>
-      <p><span class="block text-gris">{ui.mira}</span><span class="flex flex-wrap gap-x-4"><a class="enlace-pie" href={ruta(idioma, 'proyectos')}>{nav.proyectos}</a><a class="enlace-pie" href={ruta(idioma, 'nosotros')}>{nav.nosotros}</a><a class="enlace-pie" href={ruta(idioma, 'precios')}>{nav.precios}</a><a class="enlace-pie" href={ruta(idioma, 'contacto')}>{ui.contacto}</a></span></p>
+      <p><span class="block text-gris">{ui.mira}</span><span class="flex flex-wrap gap-x-4"><a class="enlace-pie" href={ruta(idioma, 'proyectos')}>{nav.proyectos}</a><a class="enlace-pie" href={ruta(idioma, 'nosotros')}>{nav.nosotros}</a><a class="enlace-pie" href={ruta(idioma, 'precios')}>{nav.precios}</a>{idioma === 'es' && <><a class="enlace-pie" href={ruta(idioma, 'marca')}>{navServicios.marca.nombre}</a><a class="enlace-pie" href={ruta(idioma, 'combos')}>{navServicios.combos.nombre}</a></>}<a class="enlace-pie" href={ruta(idioma, 'contacto')}>{ui.contacto}</a></span></p>
     </div>
   </div>
   <div class="mt-12 flex items-end justify-between gap-6">

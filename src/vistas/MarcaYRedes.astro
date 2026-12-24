@@ -1,0 +1,169 @@
+---
+/**
+ * /marca-y-redes: lo que hace Abru (identidad, perfil y contenido). Página aparte de las webs, con el mismo sistema de /precios:
+ * una franja por servicio con la pregunta del cliente, lo que incluye y el precio, siempre a la vista.
+ * Todavía no hay trabajos de este servicio para mostrar: no se inventan ni se usan los de las webs.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Motion from '../components/Motion.astro';
+import Moneda from '../components/Moneda.astro';
+import Nav from '../sections/Nav.astro';
+import Pie from '../components/Pie.astro';
+import Volver from '../components/Volver.astro';
+import { WHATSAPP } from '../content/contacto';
+import { marcaPagina as t, planes, preciosPagina } from '../content/guion';
+import { rellenar, ruta } from '../i18n';
+import abru from '../assets/marca/abru.png';
+
+const { moneda } = planes;
+const contacto = (mensaje: string) => `${ruta('es', 'contacto')}?tipo=marca&mensaje=${encodeURIComponent(mensaje)}`;
+---
+<Base titulo={t.meta.titulo} descripcion={t.meta.descripcion}>
+  <Nav enHome={false} actual="marca" />
+  <main class="relative z-10">
+    <!-- La apertura, como la de Nosotros: el texto arriba y el nombre de borde a borde -->
+    <section class="apertura" aria-labelledby="marca-titulo">
+      <p class="volver mono"><Volver /></p>
+      <p class="bajada" data-revelar="2">{t.bajada}</p>
+      <h1 id="marca-titulo" class="palabra font-titulo" data-titulo="giro"><span>{t.titulo[0]}</span> <span>{t.titulo[1]}</span></h1>
+    </section>
+
+    <section class="servicios" aria-labelledby="marca-servicios">
+      <h2 id="marca-servicios" class="sr-only">{t.servicios}</h2>
+      <div class="cambio"><Moneda /></div>
+      <ul>
+        {t.lista.map((s) => (
+          <li id={`servicio-${s.id}`} class="fila" data-revelar>
+            <h3 class="pregunta font-titulo">{s.pregunta}</h3>
+            <div class="info">
+              <p class="nombre">{s.nombre}</p>
+              <ul class="incluye" aria-label={rellenar(t.incluye, { nombre: s.nombre })}>{s.incluye.map((c) => <li>{c}</li>)}</ul>
+              {s.nota && <p class="nota">{s.nota}</p>}
+              <a href={contacto(rellenar(t.mensaje, { nombre: s.nombre }))} class="cta">{t.pedir}<span class="sr-only"> ({s.nombre})</span></a>
+            </div>
+            <div class="precio">
+              <p data-precio-usd={s.precio}><span class="sr-only">{rellenar(preciosPagina.precio, { moneda, precio: s.precio })}</span><span class="precio-moneda" aria-hidden="true">{moneda}</span><span class="precio-num" aria-hidden="true">{s.precio}</span></p>
+              {s.periodo && <p class="periodo">{s.periodo}</p>}
+              <p class="periodo" data-hoy={s.precio} hidden></p>
+            </div>
+          </li>
+        ))}
+        <li id="servicio-a-medida" class="fila medida" data-revelar>
+          <h3 class="pregunta font-titulo">{t.aMedida.pregunta}</h3>
+          <div class="info">
+            <p class="nombre">{t.aMedida.nombre}</p>
+            <p class="texto">{t.aMedida.texto}</p>
+            <a href={contacto(t.aMedida.mensaje)} class="cta">{t.aMedida.cta}</a>
+          </div>
+          <p class="precio consulta">{t.aMedida.precio}</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Quién lo hace: el único bloque de color de la página -->
+    <section class="quien" aria-labelledby="marca-quien">
+      <div class="quien-texto">
+        <h2 id="marca-quien" class="quien-nombre font-titulo" data-titulo="estirar">{t.quien.nombre}</h2>
+        <p class="quien-rol" data-revelar="2">{t.quien.rol}</p>
+        <p class="quien-detalle" data-revelar="4">{t.quien.texto}</p>
+      </div>
+      <div class="quien-foto" data-revelar="3"><Image src={abru} alt={t.quien.alt} widths={[480, 819]} sizes="(min-width: 768px) 40vw, 86vw" quality={90} loading="lazy" /></div>
+    </section>
+
+    <section class="condiciones" aria-labelledby="marca-condiciones">
+      <h2 id="marca-condiciones" class="font-titulo" data-titulo="palabras">{t.condiciones.titulo}</h2>
+      <dl data-revelar="2">
+        {t.condiciones.lista.map(([que, como]) => <div><dt>{que}</dt><dd>{como}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="cierre" aria-labelledby="marca-final">
+      <h2 id="marca-final" class="font-titulo" data-titulo="codigo">{t.final.titulo}</h2>
+      <div class="botones" data-revelar="3">
+        <a href={`${ruta('es', 'contacto')}?tipo=marca`} class="cta">{t.final.cta}</a>
+        <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.final.mensajeWhatsapp)}`} target="_blank" rel="noopener" class="enlace-texto">{t.final.whatsapp}</a>
+      </div>
+      <p class="cruce">{t.final.web} <a href={ruta('es', 'combos')} class="enlace-texto">{t.final.verWebs}</a></p>
+    </section>
+  </main>
+  <Pie corto />
+  <Motion />
+</Base>
+
+<style>
+  main { --margen: 1.25rem; }
+  @media (min-width: 768px) { main { --margen: clamp(1.5rem, 3.5vw, 3rem); } }
+
+  /* La apertura: en celu, el nombre en dos renglones; en compu, en uno de borde a borde.
+     --veces: cuánto mide el renglón más largo respecto de su tamaño de letra */
+  .apertura { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(1.75rem, 5svh, 3rem); padding: 7rem var(--margen) 0; overflow: hidden; }
+  /* Volver queda arriba, a la misma altura que en /precios; el resto se apoya abajo */
+  .volver { margin-bottom: auto; }
+  .bajada { max-width: 34ch; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.32; font-weight: 500; letter-spacing: -0.01em; }
+  .palabra { --veces: 2.45; font-size: calc((100vw - 2 * var(--margen)) / var(--veces)); font-weight: 800; line-height: 0.86; white-space: nowrap; }
+  .palabra > span { display: block; }
+  @media (min-width: 768px) {
+    .apertura { min-height: 74svh; padding-top: 8rem; }
+    .palabra { --veces: 4.88; }
+    .palabra > span { display: inline; }
+  }
+
+  /* Los servicios: las mismas franjas de /precios, pero lo grande es la pregunta */
+  .servicios { margin-top: clamp(2.5rem, 7svh, 4rem); }
+  .cambio { margin-bottom: 1.5rem; padding-inline: var(--margen); }
+  .fila { display: grid; gap: 1.5rem; padding: 2.5rem var(--margen); scroll-margin-top: 6rem; }
+  .fila:nth-child(odd) { background: var(--color-papel-hondo); }
+  /* Nunca más de dos renglones: el tamaño sale de lo que mide la pregunta más larga */
+  .pregunta { font-size: clamp(2.75rem, 4.7vw, 4.5rem); line-height: 1.12; text-wrap: balance; }
+  .info { display: grid; justify-items: start; gap: 1rem; }
+  .nombre { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+  .incluye { width: 100%; font-size: 1.0625rem; line-height: 1.4; }
+  .incluye li { padding-block: 0.6rem; border-top: 1px solid color-mix(in oklab, var(--color-tinta) 16%, transparent); }
+  .texto { max-width: 40ch; font-size: 1.0625rem; line-height: 1.45; }
+  .nota, .periodo { font-family: var(--font-texto); font-size: 0.9375rem; font-weight: 400; line-height: 1.35; }
+  .info .cta { margin-top: 0.5rem; }
+  .precio { font-family: var(--font-titulo); font-weight: 800; font-size: clamp(3.25rem, 7vw, 5.5rem); line-height: 0.86; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .precio-moneda { margin-right: 0.15em; font-size: 0.36em; vertical-align: 0.95em; }
+  .periodo { margin-top: 0.6rem; }
+  .periodo[hidden] { display: none; }
+  /* En celu el precio va pegado a la pregunta, antes de la lista: es lo segundo que se busca */
+  .precio { grid-row: 2; }
+  @media (min-width: 1024px) {
+    .fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(14rem, auto); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; padding-block: 3rem; }
+    .precio { grid-row: 1; grid-column: 3; text-align: right; }
+    .info { grid-row: 1; grid-column: 2; }
+  }
+  .fila.medida { background: var(--color-tinta); color: var(--color-papel); }
+  .medida .cta { background: var(--color-papel); color: var(--color-tinta); }
+  .consulta { color: var(--color-tc-rosa); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1; }
+
+  /* Abru: su retrato en trama, en tinta sobre el rosa de Roda, apoyado en el borde de abajo */
+  .quien { display: grid; margin-top: clamp(5rem, 14svh, 9rem); padding: 3.5rem var(--margen) 0; background: var(--color-tc-rosa); overflow: hidden; }
+  .quien-nombre { font-size: clamp(7rem, 42vw, 11rem); font-weight: 800; line-height: 0.8; }
+  .quien-rol { margin-top: 1.5rem; font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; }
+  .quien-detalle { margin-top: 0.4rem; max-width: 32ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.4; }
+  .quien-foto { justify-self: center; width: min(86vw, 24rem); margin-top: 2rem; }
+  .quien-foto :global(img) { display: block; width: 100%; height: auto; }
+  @media (min-width: 768px) {
+    .quien { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 2rem; align-items: end; padding-top: 4rem; }
+    .quien-texto { align-self: center; padding-bottom: 4rem; }
+    .quien-nombre { font-size: clamp(11rem, 25vw, 24rem); }
+    .quien-foto { justify-self: end; width: min(100%, 32rem); margin-top: 0; }
+  }
+
+  .condiciones { display: grid; gap: 2rem; padding: clamp(5rem, 14svh, 9rem) var(--margen) 0; }
+  .condiciones h2 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 0.9; }
+  .condiciones dl > div { display: grid; gap: 0.25rem; padding-block: 1.1rem; border-top: 1px solid color-mix(in oklab, var(--color-tinta) 16%, transparent); }
+  .condiciones dt { font-weight: 600; font-size: 1.125rem; }
+  .condiciones dd { font-size: 1.0625rem; line-height: 1.4; }
+  @media (min-width: 768px) { .condiciones dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 2rem; align-items: baseline; } }
+  @media (min-width: 1024px) { .condiciones { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); column-gap: 4rem; } }
+
+  .cierre { display: grid; justify-items: center; gap: clamp(1.5rem, 4svh, 2.5rem); padding: clamp(6rem, 16svh, 11rem) var(--margen) 2rem; text-align: center; }
+  .cierre h2 { font-size: min(20vw, 15rem); line-height: 0.88; white-space: nowrap; }
+  .botones { display: grid; justify-items: center; gap: 0.75rem; }
+  .botones .cta { min-height: 4rem; padding-inline: 2.5rem; font-size: 1.25rem; }
+  .enlace-texto { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 4px; }
+  .cruce { font-size: 1.0625rem; }
+</style>

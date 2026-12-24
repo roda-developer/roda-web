@@ -168,19 +168,13 @@ export const planes: typeof ES.planes = {
       { nombre: 'Your own dashboard', detalle: 'Upload your projects, products and news without depending on anyone', nota: 'For Landing and Multi-page. The Store already includes it.', precio: 200 },
       { nombre: 'Bookings', detalle: 'People book on their own, at any time', precio: 135 },
       { nombre: 'Another language', detalle: 'Your website in Spanish too, or whichever you need', nota: 'Price per language. Includes the website copy; a Store’s products are translated separately.', precio: 110 },
-      {
-        nombre: 'Automatic shipping',
-        detalle: 'Customers calculate shipping with their postal code, and the label is created on its own when they pay.',
-        nota: 'For a Store from scratch. It connects with your country’s postal service or shipping platform (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). Each shipment is paid by the buyer at checkout. The shipping platform account is in your name and needs credit to buy the labels.',
-        precio: 270,
-      },
     ],
   },
   plataformas: [
     {
       id: 'shopify', nombre: 'Shopify', precio: 650,
       ideal: 'Ideal if you want to sell internationally and grow over time.',
-      clave: ['Custom design, built with code', 'Shopify dashboard for your products'],
+      clave: ['Custom design, built with code', 'Shopify dashboard for your products', 'Shipping set up'],
       detalle: 'Your Shopify store with a design made for your brand, not a template. We teach you how to use the dashboard.',
       aviso: 'Doesn’t include the Shopify plan, which you pay separately, in your name.',
       enlace: { texto: 'See Shopify plans', url: 'https://www.shopify.com/pricing' },
@@ -189,7 +183,7 @@ export const planes: typeof ES.planes = {
     {
       id: 'tiendanube', nombre: 'Tiendanube', precio: 650,
       ideal: 'Ideal if you sell in Latin America and want to pay in local currency.',
-      clave: ['Custom design, built with code', 'Tiendanube dashboard for your products'],
+      clave: ['Custom design, built with code', 'Tiendanube dashboard for your products', 'Shipping set up'],
       detalle: 'If you already sell on Tiendanube, you don’t have to move: we redesign your store and keep your products, customers and orders.',
       aviso: 'Doesn’t include the Tiendanube plan, which you pay separately, in your name. A custom design needs a plan with code access.',
       enlace: { texto: 'See Tiendanube plans', url: 'https://www.tiendanube.com/planes-y-precios' },
@@ -229,7 +223,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
   fichas: {
     landing: { ideal: 'Ideal if you’re starting out or launching something specific.', clave: ['1 page you scroll through'], mantenimiento: 27 },
     multiseccion: { ideal: 'Ideal if you have several services or projects to show.', clave: ['Up to 5 pages with a menu', 'Extra page US$ 40'], mantenimiento: 34 },
-    tienda: { ideal: 'Ideal if you sell products.', clave: ['Cart', 'Online payments', 'Dashboard to manage your products'], detalle: 'In the dashboard you manage your products, prices, photos, sizes or colors and stock. We teach you how: we test it with sample products and you add the real ones.', mantenimiento: 48 },
+    tienda: { ideal: 'Ideal if you sell products.', clave: ['Cart', 'Online payments', 'Dashboard to manage your products', 'Automatic shipping'], detalle: 'In the dashboard you manage your products, prices, photos, sizes or colors and stock. We teach you how: we test it with sample products and you add the real ones.', mantenimiento: 48 },
   },
   tienda: {
     opciones: 'Three ways to build it',
@@ -278,6 +272,7 @@ export const preciosPagina: typeof ES.preciosPagina = {
     { p: 'What if I don’t like how it looks?', r: ['We change it. There’s no limit on rounds of changes within what we agreed: we work until it’s perfect for you.', 'If you want to add something new (a section, a page or a feature that wasn’t planned), we quote it separately before doing it.'] },
     { p: 'Do I need to have the copy and photos?', r: ['Ideally, yes: nobody tells your brand’s story better than you. If you don’t have them, we can use images from the internet and write the copy with artificial intelligence.', 'For a Store, product photos need to be yours: photography isn’t included.'] },
     { p: 'Does the payment gateway charge anything?', r: ['Yes, a fee on each sale, which isn’t ours: depending on the country and payment method, it’s usually between 3% and 7%. You open the account (Stripe, Mercado Pago or another) in your name, and the money from each sale goes straight to you.'] },
+    { p: 'How does shipping work?', r: ['It’s included in the Store. Your customer calculates shipping with their postal code, pays for it at checkout, and the label is created on its own.', 'It connects with your country’s postal service or shipping platform (Correo Argentino, Andreani, Correios/Melhor Envio, etc.). The account is in your name and needs credit to buy the labels.'] },
     {
       p: 'Will I show up first on Google?',
       r: [
@@ -303,18 +298,16 @@ export const contactoPagina: typeof ES.contactoPagina = {
   tipos: {
     pregunta: 'What are you looking for?',
     opciones: [
-      { id: 'landing', nombre: 'Landing page' },
-      { id: 'multiseccion', nombre: 'Multi-page site' },
-      { id: 'tienda', nombre: 'Online store' },
-      { id: 'sistema', nombre: 'Custom system' },
+      { id: 'web', nombre: 'A website' },
+      { id: 'tienda', nombre: 'An online store' },
+      { id: 'sistema', nombre: 'A custom system' },
       { id: 'nose', nombre: 'Not sure yet' },
     ],
   },
   ideas: { etiqueta: 'What would you like to solve?', ayuda: 'For example: I track bookings in a spreadsheet and they keep overlapping.' },
   nombre: { etiqueta: 'Your name', placeholder: 'What should we call you?' },
-  marca: { etiqueta: 'Your brand or business', placeholder: 'Optional' },
+  marca: { etiqueta: 'Your brand, website or Instagram', placeholder: 'Optional' },
   contacto: { etiqueta: 'Your WhatsApp or email', placeholder: 'So we can reply' },
-  web: { etiqueta: 'Your website or Instagram, if you have one', placeholder: 'Optional' },
   mensaje: { etiqueta: 'Tell us a bit, or ask us anything', placeholder: 'What you do, what you need, any questions…' },
   agenda: {
     cta: 'Book a call',
@@ -325,7 +318,6 @@ export const contactoPagina: typeof ES.contactoPagina = {
   faltan: { tipo: 'Choose one option.', nombre: 'Your name is missing.', contacto: 'We need a way to reach you.' },
   enviarMail: 'Send',
   enviando: 'Sending…',
-  avisoMail: 'It reaches us right away. We’ll reply on WhatsApp or by email, whichever you prefer.',
   privacidad: { texto: 'We only use your details to reply to you.', link: 'Privacy' },
   despues: {
     titulo: 'What happens next',
@@ -348,7 +340,6 @@ export const contactoPagina: typeof ES.contactoPagina = {
     holaMarca: ', from {marca}',
     busco: 'I’m looking for: {tipo}.',
     resolver: 'I’d like to solve: {texto}',
-    web: 'My website or Instagram: {web}',
     contacto: 'You can reach me at: {dato}',
   },
 };
